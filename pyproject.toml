@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lol-match-ledger"
+version = "0.1.0"
+description = "AI-assisted LoL match records, series statistics and Tencent Docs sharing"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+lol-ledger = "lol_match_ledger.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["lol_match_ledger*"]

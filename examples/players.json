@@ -1,0 +1,14 @@
+{
+  "players": [
+    {"id": "p01", "name": "小王", "accounts": ["Demo01"]},
+    {"id": "p02", "name": "小李", "accounts": ["Demo02"]},
+    {"id": "p03", "name": "小张", "accounts": ["Demo03"]},
+    {"id": "p04", "name": "小赵", "accounts": ["Demo04"]},
+    {"id": "p05", "name": "小陈", "accounts": ["Demo05"]},
+    {"id": "p06", "name": "小刘", "accounts": ["Demo06"]},
+    {"id": "p07", "name": "小周", "accounts": ["Demo07"]},
+    {"id": "p08", "name": "小吴", "accounts": ["Demo08"]},
+    {"id": "p09", "name": "小孙", "accounts": ["Demo09"]},
+    {"id": "p10", "name": "小徐", "accounts": ["Demo10"]}
+  ]
+}

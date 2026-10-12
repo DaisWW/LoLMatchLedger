@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LoLMatchLedger game input",
+  "type": "object",
+  "required": ["series_id", "game_number", "winner", "source", "players"],
+  "properties": {
+    "series_id": {"type": "string", "minLength": 1},
+    "game_number": {"type": "integer", "minimum": 1, "maximum": 5},
+    "winner": {"type": "string", "minLength": 1},
+    "source": {"type": "string", "minLength": 1},
+    "players": {
+      "type": "array", "minItems": 10, "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": ["account", "team", "champion", "kills", "deaths", "assists"],
+        "properties": {
+          "account": {"type": "string", "minLength": 1},
+          "team": {"type": "string", "minLength": 1},
+          "champion": {"type": "string", "minLength": 1},
+          "kills": {"type": "integer", "minimum": 0},
+          "deaths": {"type": "integer", "minimum": 0},
+          "assists": {"type": "integer", "minimum": 0}
+        }
+      }
+    }
+  }
+}
