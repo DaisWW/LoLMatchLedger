@@ -19,6 +19,9 @@ def parser():
     root.add_argument("--target", default="data/tencent-target.json", help="腾讯目标表格配置路径")
     commands = root.add_subparsers(dest="command", required=True)
     commands.add_parser("init", help="初始化本地内部账本")
+    ui = commands.add_parser("ui", help="启动本机人工录入网页")
+    ui.add_argument("--port", type=int, default=8765, help="本机端口，默认 8765")
+    ui.add_argument("--no-browser", action="store_true", help="不自动打开浏览器")
     for name, help_text in (("players", "登记人员与账号"), ("series", "登记 BO3/BO5 比赛"), ("import", "录入一个小局或小局数组")):
         command = commands.add_parser(name, help=help_text)
         command.add_argument("file", help="JSON 文件路径")
@@ -74,7 +77,10 @@ def main(argv=None):
     ledger = None
     local_saved = False
     try:
-        if args.command == "auth":
+        if args.command == "ui":
+            from .ui import serve
+            return serve(args)
+        elif args.command == "auth":
             result = authorize(args.credentials, args.client_id, args.redirect_uri)
         elif args.command == "refresh":
             result = refresh(args.credentials)

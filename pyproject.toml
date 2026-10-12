@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lol-match-ledger"
-version = "0.1.0"
+version = "0.2.0"
 description = "AI-assisted LoL match records, series statistics and Tencent Docs sharing"
 requires-python = ">=3.11"
 dependencies = []
@@ -14,3 +14,6 @@ lol-ledger = "lol_match_ledger.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["lol_match_ledger*"]
+
+[tool.setuptools.package-data]
+lol_match_ledger = ["web.html"]
