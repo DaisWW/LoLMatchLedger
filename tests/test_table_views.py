@@ -113,15 +113,45 @@ class TableViewTests(unittest.TestCase):
             self.assertEqual(content, tables(public_report(internal)))
             self.assertEqual(internal, original)
         rows = content["比赛记录"]
-        self.assertEqual(rows[0], ["比赛ID", "日期", "赛制", "A队队员", "B队队员", "A胜局", "B胜局", "胜方", "每人奖金(元)"])
+        self.assertEqual(rows[0], ["日期", "赛制", "A队队员", "B队队员", "A胜局", "B胜局", "胜方", "每人奖金(元)"])
         indexed = {row[0]: row for row in rows[1:]}
-        self.assertEqual(indexed["s1"][3], "、".join(sorted(f"选手{i}" for i in [0, 1, 2, 3, 4, 10])))
-        self.assertEqual(indexed["s1"][4], "、".join(sorted(f"选手{i}" for i in range(5, 10))))
-        self.assertEqual(indexed["s1"][5:], [2, 1, "A队", 500.0])
-        self.assertEqual(indexed["s2"][3], indexed["s1"][4])
-        self.assertEqual(indexed["s2"][4], "、".join(sorted(f"选手{i}" for i in range(5))))
-        self.assertEqual(indexed["s2"][5:], [0, 2, "B队", "选手0：0.00\n选手1：12.34"])
-        self.assertEqual(indexed["s3"][5:], [0, 1, "", ""])
+        self.assertEqual(indexed["2026-10-12"][2], "、".join(sorted(f"选手{i}" for i in [0, 1, 2, 3, 4, 10])))
+        self.assertEqual(indexed["2026-10-12"][3], "、".join(sorted(f"选手{i}" for i in range(5, 10))))
+        self.assertEqual(indexed["2026-10-12"][4:], [2, 1, "A队", 500.0])
+        self.assertEqual(indexed["2026-10-13"][2], indexed["2026-10-12"][3])
+        self.assertEqual(indexed["2026-10-13"][3], "、".join(sorted(f"选手{i}" for i in range(5))))
+        self.assertEqual(indexed["2026-10-13"][4:], [0, 2, "B队", "选手0：0.00\n选手1：12.34"])
+        self.assertEqual(indexed["2026-10-14"][4:], [0, 1, "", ""])
+
+    def test_screenshots_form_one_row_per_series_without_merging_same_day_matches(self):
+        with tempfile.TemporaryDirectory() as directory, Ledger(Path(directory) / "ledger.sqlite3") as ledger:
+            ledger.import_players(roster())
+            for sid, date, mode in (("2026-10-10", "2026-10-10", "BO3"), ("early", "2026-10-12", "BO3"),
+                                    ("late", "2026-10-12", "BO5"), ("empty", "2026-10-13", "BO5")):
+                ledger.add_series({"id": sid, "date": date, "format": mode, "teams": ["甲队", "乙队"]})
+            entries = []
+            for sid, wins in (("2026-10-10", ["甲队", "甲队"]), ("early", ["甲队"]),
+                              ("late", ["甲队", "乙队", "甲队", "乙队", "甲队"])):
+                for number, winner in enumerate(wins, 1):
+                    source = "人工录入" if sid == "early" else f"{sid}-{number}.png"
+                    entries.append({**game(number, winner, series_id=sid), "source": source})
+            ledger.import_games(entries)
+            raw = ledger.report()
+            original = copy.deepcopy(raw)
+            content = tables(raw)
+            public = public_report(raw)
+            self.assertEqual(content, tables(public))
+            self.assertEqual(raw, original)
+        self.assertEqual(content["小局明细"], [
+            ["日期", "第1局", "第2局", "第3局", "第4局", "第5局"],
+            ["2026-10-12\nlate", *[{"image": f"late-{number}.png"} for number in range(1, 6)]],
+            ["2026-10-12\nearly", "未提供原图", "", "", "", ""],
+            ["2026-10-10", {"image": "2026-10-10-1.png"}, {"image": "2026-10-10-2.png"}, "", "", ""],
+        ])
+        self.assertEqual([row[0] for row in content["比赛记录"][1:]],
+                         ["2026-10-10", "2026-10-12\nearly", "2026-10-12\nlate", "2026-10-13"])
+        self.assertEqual(public["series_labels"], {"2026-10-10": "2026-10-10", "early": "2026-10-12\nearly",
+                                                   "late": "2026-10-12\nlate", "empty": "2026-10-13"})
 
     def test_series_rewards_recalculate_amount_changes_and_distinguish_zero_from_unregistered(self):
         with tempfile.TemporaryDirectory() as directory, Ledger(Path(directory) / "ledger.sqlite3") as ledger:

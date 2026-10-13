@@ -36,7 +36,7 @@ class CliTests(unittest.TestCase):
         self.assertNotIn("id", player)
         self.assertEqual((player["games"], player["kda"], player["reward"]), (3, 5, "30.00"))
         preview = self.run_cli("sync-preview")
-        self.assertEqual(len(preview["tables"]["小局明细"]), 4)
+        self.assertEqual(len(preview["tables"]["小局明细"]), 2)
         failed = self.run_cli("import", "examples/games.json", "--sync", expected=1)
         self.assertTrue(failed["local_saved"])
         self.assertFalse(failed["synced"])

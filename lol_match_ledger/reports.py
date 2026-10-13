@@ -1,7 +1,7 @@
 """Reports are recalculated from raw rows in a single SQLite snapshot."""
 
 import json
-from collections import defaultdict
+from collections import Counter, defaultdict
 from decimal import Decimal
 from sqlite3 import Connection
 
@@ -85,6 +85,12 @@ def build_report(players: list, accounts: list, series: list, details: list, rew
                          "amount": money(row["amount_cents"])} for row in rewards]}
 
 
+def series_date_labels(series: list) -> dict:
+    counts = Counter(row["played_on"] for row in series)
+    return {row["id"]: row["played_on"] if counts[row["played_on"]] == 1 else f'{row["played_on"]}\n{row["id"]}'
+            for row in series}
+
+
 def series_reward_values(report: dict) -> dict:
     """Display registered per-person amounts without inferring recipients or allocations."""
     grouped = defaultdict(list)
@@ -108,6 +114,7 @@ def public_report(report: dict) -> dict:
                    for p in raw["players"]]
         screenshots.append({**row, "screenshot": {**raw, "players": players}})
     return {**report,
+            "series_labels": series_date_labels(report["series"]),
             "series_rewards": series_reward_values(report),
             "players": [{k: v for k, v in p.items() if k != "id"} for p in report["players"]],
             "games": [{k: v for k, v in p.items() if k != "player_id"} for p in report["games"]],

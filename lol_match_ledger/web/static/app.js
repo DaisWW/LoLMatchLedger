@@ -86,8 +86,8 @@ async function reload() {
     teams.get(g.team).add(g.name);
   });
   const members = (s, team) => [...(teamMembers.get(s.id)?.get(team) || [])].sort().join("、");
-  table("series-stats", ["比赛", "日期", "赛制", "A队队员", "B队队员", "A胜局", "B胜局", "胜方", "每人奖金（元）"], [...series].reverse().map(s =>
-    [s.id, s.played_on, s.format, members(s, s.team_a), members(s, s.team_b), s.score_a, s.score_b,
+  table("series-stats", ["日期", "赛制", "A队队员", "B队队员", "A胜局", "B胜局", "胜方", "每人奖金（元）"], [...series].reverse().map(s =>
+    [state.report.series_labels[s.id], s.format, members(s, s.team_a), members(s, s.team_b), s.score_a, s.score_b,
       s.winner === s.team_a ? "A队" : s.winner === s.team_b ? "B队" : "", state.report.series_rewards[s.id] ?? ""]));
   table("roster", ["姓名", "游戏ID"], players.map(p => [p.name, p.game_ids.join("\n")]));
   options($("person-select"), [["new", "＋ 登记新人员"], ...players.map(p => ["person:" + state.player_refs[p.name], p.name])], "请选择", $("person-select").value || "new");

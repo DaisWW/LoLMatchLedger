@@ -17,7 +17,7 @@ function element(id) {
 }
 let server = {
   report: {
-    players: [], rewards: [], series_rewards: {},
+    players: [], rewards: [], series_rewards: {}, series_labels: {s1:"2026-10-12"},
     series: [{id: "s1", team_a: "A", team_b: "B", games: 1, score_a: 1, score_b: 0,
               format: "BO3", winner: null, status: "in_progress"}],
     games: [{series_id: "s1", game_number: 1, team: "A", account: "a", champion: "Garen",
@@ -245,17 +245,21 @@ async function run() {
       const changed=renderedRows("player-stats").find(row=>row[0]==="game-low");
       assert.deepEqual(changed.slice(12),["0.60","0.30","0.80","13.23","1","0","33.33%"]);
       const seriesRows=renderedRows("series-stats");
-      assert.deepEqual(seriesRows[0],["比赛","日期","赛制","A队队员","B队队员","A胜局","B胜局","胜方","每人奖金（元）"]);
-      assert.deepEqual(seriesRows[1].slice(3),["替补甲、队员甲","队员乙","1","2","B队","500"]);
+      assert.deepEqual(seriesRows[0],["日期","赛制","A队队员","B队队员","A胜局","B胜局","胜方","每人奖金（元）"]);
+      assert.deepEqual(seriesRows[1],["2026-10-12","BO3","替补甲、队员甲","队员乙","1","2","B队","500"]);
       assert.doesNotMatch(element("series-stats").innerHTML,/进行中|已结束/);
       for (const [amount, displayed] of [[0, "0"], [12.34, "12.34"],
         ["队员乙：200.00\n替补甲：100.00", "队员乙：200.00<br>替补甲：100.00"],
         ["<img onerror=alert(1)>：200.00", "&lt;img onerror=alert(1)&gt;：200.00"], [null, ""]]) {
         server.report.series_rewards.s1=amount;
         await refresh();
-        assert.equal(renderedRows("series-stats")[1][8],displayed);
+        assert.equal(renderedRows("series-stats")[1][7],displayed);
         assert.doesNotMatch(element("series-stats").innerHTML,/<img/);
       }
+      server.report.series_labels.s1="2026-10-12\n<img onerror=alert(1)>";
+      await refresh();
+      assert.equal(renderedRows("series-stats")[1][0],"2026-10-12<br>&lt;img onerror=alert(1)&gt;");
+      assert.doesNotMatch(element("series-stats").innerHTML,/<img/);
       server.report.players.reverse();
       await refresh();
       assert.deepEqual(renderedRows("player-stats").slice(1).map(row=>row[0]),expected);

@@ -201,9 +201,9 @@ class TencentMcpClient:
     def delete_sheet(self, file_id, sheet_id):
         self._sheet.call("delete_sheet", {"file_id": file_id, "sheet_id": sheet_id})
 
-    def clear_image_cells(self, file_id, sheet_id, end_row):
+    def clear_image_cells(self, file_id, sheet_id, end_row, end_col):
         self._sheet.call("clear_range_cells", {"file_id": file_id, "sheet_id": sheet_id,
-                         "start_row": 1, "end_row": end_row, "start_col": 3, "end_col": 3})
+                         "start_row": 1, "end_row": end_row, "start_col": 1, "end_col": end_col})
 
     def insert_image(self, file_id, sheet_id, row, column, content):
         self._sheet.call("insert_image", {"file_id": file_id, "sheet_id": sheet_id,

@@ -105,7 +105,7 @@ def _sync_tables(client, file_id, report, state_path):
         state["complete"] = False
         save_json(state_path, state)
         if title == "小局明细" and client.supports_images and row_count > 1:
-            client.clear_image_cells(file_id, meta["sheetId"], row_count - 1)
+            client.clear_image_cells(file_id, meta["sheetId"], row_count - 1, col_count - 1)
         requests = []
         chunk_size = min(MAX_ROWS, MAX_CELLS // col_count)
         for start in range(0, row_count, chunk_size):
@@ -131,9 +131,15 @@ def _sync_tables(client, file_id, report, state_path):
             client.update(file_id, requests)
         if title == "小局明细" and client.supports_images:
             dimensions = [{"dimension_type": "col", "index": column, "size": width}
-                          for column, width in enumerate((120, 160, 65, IMAGE_WIDTH))]
-            dimensions += [{"dimension_type": "row", "index": row, "size": images[title, row, 3]["height"]}
-                           if (title, row, 3) in images else {"dimension_type": "row", "index": row, "is_clear": True}
+                          for column, width in enumerate([120] + [IMAGE_WIDTH] * 5)]
+            dimensions += [{"dimension_type": "col", "index": column, "is_clear": True}
+                           for column in range(len(rows[0]), col_count)]
+            heights = {}
+            for (image_title, row, column), image in images.items():
+                if image_title == title:
+                    heights[row] = max(heights.get(row, 0), image["height"])
+            dimensions += [{"dimension_type": "row", "index": row, "size": heights[row]}
+                           if row in heights else {"dimension_type": "row", "index": row, "is_clear": True}
                            for row in range(row_count)]
             for start in range(0, len(dimensions), MAX_ROWS):
                 client.set_dimensions(file_id, meta["sheetId"], dimensions[start:start + MAX_ROWS])

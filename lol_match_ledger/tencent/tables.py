@@ -3,7 +3,7 @@
 from decimal import Decimal
 from pathlib import Path
 
-from ..reports import series_reward_values
+from ..reports import series_date_labels, series_reward_values
 
 
 def tables(report):
@@ -22,20 +22,24 @@ def tables(report):
     for g in report["games"]:
         team_players.setdefault((g["series_id"], g["team"]), set()).add(g["name"])
     rewards = series_reward_values(report)
-    series = [["比赛ID", "日期", "赛制", "A队队员", "B队队员", "A胜局", "B胜局", "胜方", "每人奖金(元)"]]
+    labels = series_date_labels(report["series"])
+    series = [["日期", "赛制", "A队队员", "B队队员", "A胜局", "B胜局", "胜方", "每人奖金(元)"]]
     for s in report["series"]:
         members = ["、".join(sorted(team_players.get((s["id"], s[key]), []))) for key in ("team_a", "team_b")]
         winner = {s["team_a"]: "A队", s["team_b"]: "B队"}.get(s["winner"], "")
-        series.append([s["id"], s["played_on"], s["format"], *members, s["score_a"], s["score_b"], winner,
+        series.append([labels[s["id"]], s["format"], *members, s["score_a"], s["score_b"], winner,
                        rewards.get(s["id"], "")])
-    dates = {s["id"]: s["played_on"] for s in report["series"]}
     unique_games = {}
     for g in report["games"]:
         unique_games.setdefault((g["series_id"], g["game_number"]), g)
-    games = [["日期", "比赛ID", "小局", "原始截图"]]
-    for g in sorted(unique_games.values(), key=lambda g: (dates[g["series_id"]], g["series_id"], -g["game_number"]), reverse=True):
+    screenshots = {}
+    for g in unique_games.values():
         image = {"image": g["source"]} if Path(g["source"]).suffix.casefold() in (".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp") else "未提供原图"
-        games.append([dates[g["series_id"]], g["series_id"], g["game_number"], image])
+        screenshots.setdefault(g["series_id"], [""] * 5)[g["game_number"] - 1] = image
+    games = [["日期", "第1局", "第2局", "第3局", "第4局", "第5局"]]
+    for s in sorted(report["series"], key=lambda s: (s["played_on"], s["id"]), reverse=True):
+        if s["id"] in screenshots:
+            games.append([labels[s["id"]], *screenshots[s["id"]]])
     roster = [["姓名", "游戏ID"]] + [[p["name"], "\n".join(p["game_ids"])] for p in report["players"]]
     return {"个人统计": players, "比赛记录": series, "小局明细": games, "人员名单": roster}
 
