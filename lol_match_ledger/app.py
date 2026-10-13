@@ -9,7 +9,7 @@ from .domain import boolean, record, text
 from .errors import LedgerError, SyncFailed
 from .jsonio import load_json, save_json
 from .ledger import Ledger
-from .reports import entry_context, public_report
+from .reports import entry_context, game_revisions, public_report
 from .tencent.auth import authorize, configure_token, read_credentials, refresh
 from .tencent.client import TencentClient
 from .tencent.mcp import TencentMcpClient
@@ -47,6 +47,7 @@ class Application:
             elif command == "state":
                 report = ledger.report()
                 result = {"report": public_report(report), "player_refs": {p["name"]: p["id"] for p in report["players"]},
+                          "game_revisions": game_revisions(report),
                           "tencent": self.tencent_status()}
             elif command == "players":
                 result = ledger.import_players(document)
@@ -57,12 +58,15 @@ class Application:
             elif command == "reward":
                 if "paid" in document:
                     raise LedgerError("奖金只登记金额，不再接收 paid 发放状态")
-                result = ledger.set_reward(document.get("series_id"), document.get("name", document.get("player_id")),
-                                           document.get("amount"))
+                reference = document.get("player_id") if "previous_name" in document else document.get("name", document.get("player_id"))
+                result = ledger.set_reward(document.get("series_id"), reference, document.get("amount"),
+                                           document.get("previous_name"))
             elif command == "delete-game":
-                result = ledger.delete_game(document.get("series_id"), document.get("game_number"))
+                result = ledger.delete_game(document.get("series_id"), document.get("game_number"),
+                                            document.get("expected_revision"))
             elif command == "delete-reward":
-                result = ledger.delete_reward(document.get("series_id"), document.get("name", document.get("player_id")))
+                reference = document.get("player_id") if "previous_name" in document else document.get("name", document.get("player_id"))
+                result = ledger.delete_reward(document.get("series_id"), reference, document.get("previous_name"))
             elif command == "report":
                 result = public_report(ledger.report())
                 if boolean(document.get("summary", False), "summary"):

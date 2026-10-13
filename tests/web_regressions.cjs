@@ -27,6 +27,10 @@ let server = {
   tencent: {configured: false, message: "offline"}
 };
 const writes = [];
+const revisions = () => Object.fromEntries(server.report.series.map(series => [series.id,
+  Object.fromEntries(Array.from({length:5}, (_,i) => [String(i+1), JSON.stringify([series, server.player_refs,
+    server.report.games.filter(g => g.series_id === series.id && g.game_number === i+1),
+    server.report.screenshots?.find(g => g.series_id === series.id && g.game_number === i+1)])]))]));
 let gameRows = [], gameSelects = [];
 element("ledger-token").content = "test-token";
 const context = vm.createContext({
@@ -39,11 +43,24 @@ const context = vm.createContext({
   fetch: async (url, options) => {
     assert.equal(options.headers["X-Ledger-Token"], "test-token");
     if (options.method === "POST") writes.push({url, body: options.body});
-    if (url === "/api/import") return {ok:true, json:async () => ({ok:true,games:[{status:"created"}]})};
+    if (["/api/import", "/api/delete-game"].includes(url)) {
+      const data = JSON.parse(options.body);
+      const games = url === "/api/import" ? data.games : [data];
+      if (games.some(g => g.expected_revision !== revisions()[g.series_id][g.game_number])) {
+        return {ok:false,json:async () => ({ok:false,error:"比赛或小局已变化，请重新载入小局"})};
+      }
+      return {ok:true, json:async () => ({ok:true,games:[{status:"created"}]})};
+    }
+    if (["/api/reward", "/api/delete-reward"].includes(url)) {
+      const data = JSON.parse(options.body);
+      if (server.player_refs[data.previous_name] !== data.player_id) {
+        return {ok:false,json:async () => ({ok:false,error:"人员信息已变化，请重新选择奖金接收人"})};
+      }
+    }
     if (url === "/api/players" && process.argv[2] === "game-ids-stale") {
       return {ok:false,json:async () => ({ok:false,error:"游戏ID已变化，请重新读取人员信息"})};
     }
-    return {ok: true, json: async () => ({ok: true, ...structuredClone(server)})};
+    return {ok: true, json: async () => ({ok: true, ...structuredClone(server), game_revisions:revisions()})};
   }
 });
 const flush = () => new Promise(resolve => setImmediate(resolve));
@@ -76,6 +93,12 @@ async function run() {
   } else if (process.argv[2] === "cached-person-rename") {
     server.report.players = [{...statPlayer("原姓名"),accounts:["Original"],game_ids:["原账号#11111"]}];
     server.player_refs = {原姓名:"stable-person"};
+  } else if (process.argv[2] === "cached-reward-rename") {
+    server.report.players = [statPlayer("原姓名"),statPlayer("另一人")];
+    server.player_refs = {原姓名:"stable-person",另一人:"other-person"};
+    server.report.games = [{...server.report.games[0],name:"原姓名"},{...server.report.games[0],name:"另一人"}];
+    server.report.series[0].winner="A";
+    server.report.rewards = [{series_id:"s1",name:"原姓名",amount:"20.00"},{series_id:"s1",name:"另一人",amount:"10.00"}];
   } else if (["game-ids", "game-ids-stale"].includes(process.argv[2])) {
     server.report.players = [{...statPlayer("甲"),accounts:["旧简称", "完整账号#12345", "<img onerror=alert(1)>#67890"],
       game_ids:["完整账号#12345", "<img onerror=alert(1)>#67890"]}, statPlayer("乙")];
@@ -94,10 +117,65 @@ async function run() {
   }
   vm.runInContext(script, context);
   await flush();
-  assert.equal(element("game-select").value, process.argv[2] === "statistics" ? "3" : "new");
+  assert.equal(element("game-select").value, server.report.series[0].winner ? String(server.report.series[0].games) : "new");
   element("game-source").value = "unsaved-draft.png";
 
   switch (process.argv[2]) {
+    case "save-without-refresh":
+    case "delete-without-refresh":
+    case "new-without-refresh": {
+      const editing = process.argv[2] !== "new-without-refresh";
+      if (editing) await changeGame("1");
+      element("game-source").value="unsaved-draft.png";
+      const loaded = revisions().s1[editing ? "1" : "2"];
+      server.report.games[0].kills=11;
+      if (!editing) Object.assign(server.report.series[0],{games:2,score_b:1});
+      const deleting = process.argv[2] === "delete-without-refresh";
+      const submission = element(deleting ? "delete-game" : "game-form").fire(deleting ? "click" : "submit");
+      if (editing) element("confirm-action").fire("click");
+      await submission;
+      await flush();
+      assert.equal(writes.length,1);
+      const data = JSON.parse(writes[0].body);
+      assert.equal((deleting ? data : data.games[0]).expected_revision,loaded);
+      assert.equal(element("game-source").value,"unsaved-draft.png");
+      assert.match(element("message").textContent,/已变化/);
+      assert.equal(element("message").className,"notice error");
+      return;
+    }
+    case "cached-reward-rename": {
+      element("reward-amount").value="30.00";
+      server.report.players[0].name="新姓名";
+      server.report.players[1].name="原姓名";
+      server.player_refs={新姓名:"stable-person",原姓名:"other-person"};
+      server.report.games[0].name="新姓名";
+      server.report.games[1].name="原姓名";
+      server.report.rewards[0].name="新姓名";
+      server.report.rewards[1].name="原姓名";
+      await refresh();
+      assert.ok(element("reward-player").options.some(o=>o.value==="新姓名"));
+      for (const [id,event] of [["reward-form","submit"],["delete-reward","click"]]) {
+        const submission=element(id).fire(event);
+        element("confirm-action").fire("click");
+        await submission;
+        await flush();
+        const saved=JSON.parse(writes.at(-1).body);
+        assert.equal(saved.player_id,"stable-person");
+        assert.equal(saved.previous_name,"原姓名");
+        assert.equal(element("reward-amount").value,"30.00");
+        assert.match(element("message").textContent,/重新选择/);
+      }
+      element("reward-player").value="新姓名";
+      await element("reward-player").fire("change");
+      element("reward-amount").value="30.00";
+      const submission=element("reward-form").fire("submit");
+      element("confirm-action").fire("click");
+      await submission;
+      await flush();
+      assert.equal(JSON.parse(writes.at(-1).body).previous_name,"新姓名");
+      assert.equal(element("message").className,"notice success");
+      return;
+    }
     case "names":
       assert.equal(element("person-select").options[2].text,"Person0");
       assert.equal(element("person-select").options[2].value,"person:hidden-0");

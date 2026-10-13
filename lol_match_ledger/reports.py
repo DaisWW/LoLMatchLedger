@@ -3,6 +3,7 @@
 import json
 from collections import Counter, defaultdict
 from decimal import Decimal
+from hashlib import sha256
 from sqlite3 import Connection
 
 from .domain import money, series_state
@@ -120,6 +121,25 @@ def public_report(report: dict) -> dict:
             "games": [{k: v for k, v in p.items() if k != "player_id"} for p in report["games"]],
             "rewards": [{k: v for k, v in p.items() if k != "player_id"} for p in report["rewards"]],
             "screenshots": screenshots}
+
+
+def game_revisions(report: dict) -> dict:
+    """Version the loaded series, name mappings, game and original evidence."""
+    details = defaultdict(list)
+    for row in report["games"]:
+        details[row["series_id"], row["game_number"]].append(row)
+    screenshots = {(row["series_id"], row["game_number"]): row["screenshot"]
+                   for row in report.get("screenshots", [])}
+    names = [(p["id"], p["name"]) for p in report["players"]]
+    revisions = {}
+    for series in report["series"]:
+        revisions[series["id"]] = {}
+        for number in range(1, series["best_of"] + 1):
+            key = series["id"], number
+            payload = [series, names, details[key], screenshots.get(key)]
+            serialized = json.dumps(payload, ensure_ascii=False, sort_keys=True, allow_nan=False)
+            revisions[series["id"]][str(number)] = sha256(serialized.encode("utf-8")).hexdigest()
+    return revisions
 
 
 def entry_context(report: dict, series_id: str | None = None) -> dict:

@@ -8,7 +8,7 @@ from uuid import uuid4
 
 from .domain import boolean, integer, money, money_cents, normalize_game, normalize_screenshot, normalize_series, rating, record, series_state, text, validate_mvp
 from .errors import LedgerError
-from .reports import read_report
+from .reports import game_revisions, read_report
 
 
 class Ledger:
@@ -134,8 +134,14 @@ class Ledger:
                                         [(text(account, "游戏ID").casefold(), player_id) for account in game_ids])
         return {"players_processed": len(players)}
 
-    def _player(self, reference) -> dict:
+    def _player(self, reference, previous_name=None) -> dict:
         reference = text(reference, "姓名")
+        if previous_name is not None:
+            previous_name = text(previous_name, "原姓名")
+            row = self.db.execute("SELECT id, name FROM players WHERE id=?", (reference,)).fetchone()
+            if row is None or row["name"] != previous_name:
+                raise LedgerError("人员信息已变化，请重新选择奖金接收人后再操作")
+            return dict(row)
         matches = self.db.execute("SELECT id, name FROM players WHERE name=? OR id=?", (reference, reference)).fetchall()
         if not matches:
             raise LedgerError(f"人员未登记：{reference}")
@@ -167,6 +173,12 @@ class Ledger:
         games = [dict(row) for row in self.db.execute("SELECT * FROM games WHERE series_id=? ORDER BY number", (series_id,))]
         return series_state(self._series(series_id), games)
 
+    def _check_game_revision(self, series_id, number, expected_revision):
+        expected_revision = text(expected_revision, "expected_revision")
+        current = game_revisions(read_report(self.db)).get(series_id, {}).get(str(number))
+        if expected_revision != current:
+            raise LedgerError("比赛、小局或人员信息已变化，请核对后重新载入小局")
+
     def import_games(self, documents: list, replace: bool = False) -> dict:
         if not isinstance(documents, list) or not documents:
             raise LedgerError("小局数据必须包含至少一局")
@@ -174,6 +186,13 @@ class Ledger:
         results = []
         affected = set()
         with self._write():
+            # Check the whole batch against its loaded snapshot before changing any game.
+            for document in documents:
+                record(document, "小局")
+                if "expected_revision" in document:
+                    self._check_game_revision(text(document.get("series_id"), "series_id"),
+                                              integer(document.get("game_number"), "game_number", 1),
+                                              document["expected_revision"])
             accounts = dict(self.db.execute("SELECT key, player_id FROM accounts"))
             names = {}
             for person in self.db.execute("SELECT id, name FROM players"):
@@ -272,21 +291,23 @@ class Ledger:
             raise LedgerError("更正会使已有奖金记录失去已结束比赛/参赛人员，请先撤销相关奖金")
         return state
 
-    def delete_game(self, series_id: str, number: int) -> dict:
+    def delete_game(self, series_id: str, number: int, expected_revision: str | None = None) -> dict:
         series_id = text(series_id, "series_id")
         number = integer(number, "game_number", 1)
         with self._write():
+            if expected_revision is not None:
+                self._check_game_revision(series_id, number, expected_revision)
             cursor = self.db.execute("DELETE FROM games WHERE series_id=? AND number=?", (series_id, number))
             if not cursor.rowcount:
                 raise LedgerError("小局不存在")
             state = self._validate_series(series_id)
         return {"deleted": number, "series": state}
 
-    def set_reward(self, series_id: str, player_id: str, amount) -> dict:
+    def set_reward(self, series_id: str, player_id: str, amount, previous_name: str | None = None) -> dict:
         series_id = text(series_id, "series_id")
         amount_cents = money_cents(amount)
         with self._write():
-            person = self._player(player_id)
+            person = self._player(player_id, previous_name)
             player_id = person["id"]
             if not self._state(series_id)["winner"]:
                 raise LedgerError("整场比赛结束后才能登记奖金")
@@ -299,10 +320,10 @@ class Ledger:
             """, (series_id, player_id, amount_cents))
         return {"series_id": series_id, "name": person["name"], "amount": money(amount_cents)}
 
-    def delete_reward(self, series_id: str, player_id: str) -> dict:
+    def delete_reward(self, series_id: str, player_id: str, previous_name: str | None = None) -> dict:
         series_id = text(series_id, "series_id")
         with self._write():
-            person = self._player(player_id)
+            person = self._player(player_id, previous_name)
             player_id = person["id"]
             cursor = self.db.execute("DELETE FROM rewards WHERE series_id=? AND player_id=?", (series_id, player_id))
             if not cursor.rowcount:

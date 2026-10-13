@@ -3,7 +3,7 @@ const $ = id => document.getElementById(id);
 const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"}[char]));
 let state, gameNumber, confirmationResolve, busy = false;
 let gameSnapshot, gameStale = false;
-let personRef;
+let personRef, rewardRef;
 const newId = prefix => prefix + crypto.randomUUID();
 const currentSeries = () => state.report.series.find(s => s.id === $("game-series").value);
 const percent = value => value == null ? "—" : (value * 100).toFixed(2) + "%";
@@ -101,6 +101,7 @@ async function reload() {
   $("sync").disabled = !state.tencent.configured;
   $("shared-link").hidden = !state.tencent.url;
   if (state.tencent.url) $("shared-link").href = state.tencent.url;
+  refreshRewardOptions();
   refreshGame();
 }
 function preparePerson() {
@@ -117,9 +118,7 @@ function gameEntries(series) {
   return entries;
 }
 function gameRevision() {
-  const series = currentSeries();
-  return JSON.stringify([series, state.report.games.filter(g => g.series_id === series?.id && g.game_number === gameNumber),
-    state.report.screenshots?.find(g => g.series_id === series?.id && g.game_number === gameNumber)]);
+  return state.game_revisions[currentSeries()?.id]?.[gameNumber];
 }
 function refreshGame() {
   const series = currentSeries();
@@ -196,15 +195,20 @@ function loadGame() {
 function rewardRecord() {
   return state.report.rewards.find(r => r.series_id === $("reward-series").value && r.name === $("reward-player").value);
 }
-function prepareRewards() {
+function refreshRewardOptions() {
   const id = $("reward-series").value;
   const participants = new Set(state.report.games.filter(g => g.series_id === id).map(g => g.name));
   const people = state.report.players.filter(p => participants.has(p.name));
   options($("reward-player"), people.map(p => [p.name, p.name]), "请选择参赛人员", $("reward-player").value || people[0]?.name);
   table("reward-list", ["姓名", "奖金（元）"], state.report.rewards.filter(r => r.series_id === id).map(r => [r.name, r.amount]));
+}
+function prepareRewards() {
+  refreshRewardOptions();
   loadReward();
 }
 function loadReward() {
+  const name = $("reward-player").value;
+  rewardRef = name ? {series_id:$("reward-series").value, player_id:state.player_refs[name], previous_name:name} : undefined;
   const reward = rewardRecord();
   $("reward-amount").value = reward?.amount || "";
   $("delete-reward").hidden = !reward;
@@ -271,7 +275,8 @@ $("game-form").addEventListener("submit", async event => {
       return player;
     });
     const id = $("game-series").value;
-    const result = await api("import", {replace, games:[{series_id:id, game_number:gameNumber, winner:$("game-winner").value, source:$("game-source").value.trim(), players}]});
+    const result = await api("import", {replace, games:[{series_id:id, game_number:gameNumber, expected_revision:gameSnapshot,
+      winner:$("game-winner").value, source:$("game-source").value.trim(), players}]});
     await reload();
     prepareGame();
     if (state.report.series.find(s => s.id === id)?.winner) $("reward-series").value = id;
@@ -289,25 +294,25 @@ $("reload-game").addEventListener("click", async () => {
 $("delete-game").addEventListener("click", async () => {
   if (busy || gameStale || !currentSeries() || !gameNumber || !await confirmAction("确认撤销“" + currentSeries().id + "”第 " + gameNumber + " 局？统计将重新计算。")) return;
   action(async () => {
-    await api("delete-game", {series_id:$("game-series").value, game_number:gameNumber});
+    await api("delete-game", {series_id:$("game-series").value, game_number:gameNumber, expected_revision:gameSnapshot});
     await reload(); prepareGame(); prepareRewards();
     message("小局已撤销，统计已更新。接入后点击同步腾讯。");
   });
 });
 $("reward-form").addEventListener("submit", async event => {
   event.preventDefault();
-  if (busy) return;
-  if (rewardRecord() && !await confirmAction("确认更新“" + $("reward-series").value + "”中“" + $("reward-player").selectedOptions[0].text + "”的奖金为 " + $("reward-amount").value + " 元？")) return;
+  if (busy || !rewardRef) return;
+  if (rewardRecord() && !await confirmAction("确认更新“" + rewardRef.series_id + "”中“" + rewardRef.previous_name + "”的奖金为 " + $("reward-amount").value + " 元？")) return;
   action(async () => {
-    await api("reward", {series_id:$("reward-series").value, name:$("reward-player").value, amount:$("reward-amount").value});
+    await api("reward", {...rewardRef, amount:$("reward-amount").value});
     await reload(); prepareRewards();
     message("奖金已保存。接入后点击“同步腾讯”更新共享账目。");
   });
 });
 $("delete-reward").addEventListener("click", async () => {
-  if (busy || !await confirmAction("确认撤销“" + $("reward-series").value + "”中“" + $("reward-player").selectedOptions[0].text + "”的奖金记录？")) return;
+  if (busy || !rewardRef || !await confirmAction("确认撤销“" + rewardRef.series_id + "”中“" + rewardRef.previous_name + "”的奖金记录？")) return;
   action(async () => {
-    await api("delete-reward", {series_id:$("reward-series").value, name:$("reward-player").value});
+    await api("delete-reward", {...rewardRef});
     await reload(); prepareRewards();
     message("奖金记录已撤销。接入后点击同步腾讯。");
   });

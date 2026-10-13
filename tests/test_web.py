@@ -50,6 +50,14 @@ class WebTests(unittest.TestCase):
     def test_statistics_layout_ranking_and_series_rosters_match_shared_views(self):
         self.run_case("statistics")
 
+    def test_stale_game_save_delete_or_new_slot_keep_draft_without_refresh(self):
+        for case in ("save-without-refresh", "delete-without-refresh", "new-without-refresh"):
+            with self.subTest(case=case):
+                self.run_case(case)
+
+    def test_reward_form_keeps_loaded_identity_and_draft_after_name_reuse(self):
+        self.run_case("cached-reward-rename")
+
 
 if __name__ == "__main__":
     unittest.main()

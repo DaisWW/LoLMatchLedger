@@ -38,7 +38,17 @@ class UiTests(unittest.TestCase):
         self.thread.join(timeout=5)
         self.directory.cleanup()
 
-    def request(self, action, document=None, expected=200, headers=None):
+    def request(self, action, document=None, expected=200, headers=None, guarded=True):
+        if guarded and document is not None and action in ("import", "delete-game", "reward", "delete-reward"):
+            state = self.request("state")
+            document = dict(document)
+            if action == "import":
+                document["games"] = [{"expected_revision": state["game_revisions"][g["series_id"]][str(g["game_number"])], **g}
+                                     for g in document["games"]]
+            elif action == "delete-game":
+                document.setdefault("expected_revision", state["game_revisions"][document["series_id"]][str(document["game_number"])])
+            elif "player_id" not in document:
+                document.update(player_id=state["player_refs"][document["name"]], previous_name=document["name"])
         request = urllib.request.Request(self.url + "/api/" + action,
                                          data=None if document is None else json.dumps(document).encode("utf-8"),
                                          headers={"Content-Type": "application/json", "X-Ledger-Token": self.token,
@@ -145,6 +155,24 @@ class UiTests(unittest.TestCase):
         with patch("lol_match_ledger.app.Application._publish", return_value={"synced": True}) as publish:
             self.assertTrue(self.request("sync", {})["synced"])
             publish.assert_called_once()
+
+    def test_web_requires_loaded_game_version_and_stable_reward_identity(self):
+        self.seed()
+        games = self.demo("games")
+        self.assertIn("expected_revision", self.request("import", {"games": games}, expected=400, guarded=False)["error"])
+        self.request("import", {"games": games})
+        loaded = self.request("state")
+        cached = {**games[0], "expected_revision": loaded["game_revisions"]["demo-bo3"]["1"]}
+        changed = self.demo("games")[0]
+        changed["players"][0]["kills"] += 10
+        Application(self.args).execute("import", {"games": [changed], "replace": True})
+        self.assertIn("已变化", self.request("import", {"games": [cached], "replace": True}, expected=400)["error"])
+        deletion = {"series_id": "demo-bo3", "game_number": 1, "expected_revision": cached["expected_revision"]}
+        self.assertIn("已变化", self.request("delete-game", deletion, expected=400)["error"])
+        self.assertIn("expected_revision", self.request("delete-game", deletion | {"expected_revision": None}, expected=400)["error"])
+        reward = {"series_id": "demo-bo3", "name": "小王", "amount": "30"}
+        for action in ("reward", "delete-reward"):
+            self.assertIn("人员引用", self.request(action, reward, expected=400, guarded=False)["error"])
 
     def test_external_assets_and_content_security_policy(self):
         self.assertIn('src="/static/app.js"', self.page)

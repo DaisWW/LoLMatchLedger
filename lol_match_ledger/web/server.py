@@ -9,7 +9,7 @@ from pathlib import Path
 
 from ..app import Application
 from ..config import Settings
-from ..domain import record
+from ..domain import record, text
 from ..errors import LedgerError, error_result
 
 
@@ -88,6 +88,14 @@ def create_server(settings: Settings) -> HTTPServer:
 
         def run_action(self, action, document):
             try:
+                if action == "import" and isinstance(document.get("games"), list):
+                    for game in document["games"]:
+                        text(record(game, "小局").get("expected_revision"), "expected_revision（请重新载入小局）")
+                elif action == "delete-game":
+                    text(document.get("expected_revision"), "expected_revision（请重新载入小局）")
+                elif action in ("reward", "delete-reward"):
+                    text(document.get("player_id"), "人员引用（请重新选择奖金接收人）")
+                    text(document.get("previous_name"), "原姓名（请重新选择奖金接收人）")
                 self.respond(200, {"ok": True, **app.execute(action, document)})
             except (LedgerError, OSError, sqlite3.Error) as error:
                 self.respond(400, error_result(error))
