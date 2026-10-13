@@ -23,8 +23,9 @@ def tables(report):
         team_players.setdefault((g["series_id"], g["team"]), set()).add(g["name"])
     rewards = series_reward_values(report)
     labels = series_date_labels(report["series"])
+    ordered_series = sorted(report["series"], key=lambda s: (s["played_on"], s["id"]), reverse=True)
     series = [["日期", "赛制", "A队队员", "B队队员", "A胜局", "B胜局", "胜方", "每人奖金(元)"]]
-    for s in report["series"]:
+    for s in ordered_series:
         members = ["、".join(sorted(team_players.get((s["id"], s[key]), []))) for key in ("team_a", "team_b")]
         winner = {s["team_a"]: "A队", s["team_b"]: "B队"}.get(s["winner"], "")
         series.append([labels[s["id"]], s["format"], *members, s["score_a"], s["score_b"], winner,
@@ -37,7 +38,7 @@ def tables(report):
         image = {"image": g["source"]} if Path(g["source"]).suffix.casefold() in (".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp") else "未提供原图"
         screenshots.setdefault(g["series_id"], [""] * 5)[g["game_number"] - 1] = image
     games = [["日期", "第1局", "第2局", "第3局", "第4局", "第5局"]]
-    for s in sorted(report["series"], key=lambda s: (s["played_on"], s["id"]), reverse=True):
+    for s in ordered_series:
         if s["id"] in screenshots:
             games.append([labels[s["id"]], *screenshots[s["id"]]])
     roster = [["姓名", "游戏ID"]] + [[p["name"], "\n".join(p["game_ids"])] for p in report["players"]]

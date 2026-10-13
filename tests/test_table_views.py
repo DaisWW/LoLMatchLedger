@@ -149,7 +149,7 @@ class TableViewTests(unittest.TestCase):
             ["2026-10-10", {"image": "2026-10-10-1.png"}, {"image": "2026-10-10-2.png"}, "", "", ""],
         ])
         self.assertEqual([row[0] for row in content["比赛记录"][1:]],
-                         ["2026-10-10", "2026-10-12\nearly", "2026-10-12\nlate", "2026-10-13"])
+                         ["2026-10-13", "2026-10-12\nlate", "2026-10-12\nearly", "2026-10-10"])
         self.assertEqual(public["series_labels"], {"2026-10-10": "2026-10-10", "early": "2026-10-12\nearly",
                                                    "late": "2026-10-12\nlate", "empty": "2026-10-13"})
 
