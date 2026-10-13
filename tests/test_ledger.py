@@ -323,6 +323,26 @@ class LedgerTests(unittest.TestCase):
         self.assertEqual(self.ledger.import_games(context["games"], replace=True)["games"][0]["status"], "unchanged")
         self.assertEqual(self.ledger.report(), before)
 
+    def test_corrected_participant_keeps_original_screenshot_as_read_only_context(self):
+        self.ledger.import_games([{**game(), "screenshot": screenshot()}])
+        original_screenshots = self.ledger.report()["screenshots"]
+        corrected = game()
+        corrected["players"][0]["account"] = "Account10"
+        self.ledger.import_games([corrected], replace=True)
+        before = self.ledger.report()
+        self.assertEqual(before["screenshots"], original_screenshots)
+        context = entry_context(before, "s1")
+        current = context["games"][0]
+        self.assertNotIn("screenshot", current)
+        self.assertEqual(current["original_screenshot"], public_report(before)["screenshots"][0]["screenshot"])
+        self.assertIn("选手10", {p["name"] for p in current["players"]})
+        self.assertIn("选手0", {p["name"] for p in current["original_screenshot"]["players"]})
+        for replace in (False, True):
+            with self.subTest(replace=replace):
+                result = self.ledger.import_games(context["games"], replace=replace)
+                self.assertEqual(result["games"][0]["status"], "unchanged")
+                self.assertEqual(self.ledger.report(), before)
+
     def test_screenshot_accounts_reject_unknown_nonparticipant_and_duplicate_person_alias(self):
         self.ledger.import_players({"players": [{"name": "选手0", "accounts": ["NewAlias"]}]})
         before = self.ledger.report()

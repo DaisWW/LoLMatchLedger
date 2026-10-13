@@ -145,6 +145,9 @@ def entry_context(report: dict, series_id: str | None = None) -> dict:
         game["players"].append(player)
     for row in report.get("screenshots", []):
         if row["series_id"] == series_id:
-            games[row["game_number"]]["screenshot"] = row["screenshot"]
+            game = games[row["game_number"]]
+            same_players = ({p["name"] for p in game["players"]} ==
+                            {p["name"] for p in row["screenshot"]["players"]})
+            game["screenshot" if same_players else "original_screenshot"] = row["screenshot"]
     return {**context, "series": [series], "next_game": None if series["winner"] else series["games"] + 1,
             "games": list(games.values())}
