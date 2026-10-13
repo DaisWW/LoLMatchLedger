@@ -22,8 +22,8 @@ def _request(path, method="GET", body=None, headers=None, form=False, timeout=30
     if body is not None:
         data = urllib.parse.urlencode(body).encode() if form else json.dumps(body, ensure_ascii=False).encode()
         headers["Content-Type"] = "application/x-www-form-urlencoded" if form else "application/json"
-    request = urllib.request.Request(API_ROOT + path, data=data, headers=headers, method=method)
     try:
+        request = urllib.request.Request(API_ROOT + path, data=data, headers=headers, method=method)
         with urllib.request.urlopen(request, timeout=timeout) as response:
             result = json.load(response)
     except urllib.error.HTTPError as error:
@@ -33,6 +33,8 @@ def _request(path, method="GET", body=None, headers=None, form=False, timeout=30
         raise LedgerError("腾讯接口网络连接失败；本地记录已保留，可重新同步") from None
     except (json.JSONDecodeError, UnicodeDecodeError):
         raise LedgerError("腾讯接口返回了无效 JSON") from None
+    except (ValueError, UnicodeError):
+        raise LedgerError("腾讯授权或请求格式无效；请检查授权配置和请求参数") from None
     if not isinstance(result, dict):
         raise LedgerError("腾讯接口响应格式异常")
     code = result.get("ret", result.get("code", 0))

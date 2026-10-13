@@ -9,7 +9,9 @@ import uuid
 from pathlib import Path
 from unittest.mock import patch
 
-from lol_match_ledger.errors import LedgerError
+from lol_match_ledger.app import Application
+from lol_match_ledger.config import Settings
+from lol_match_ledger.errors import LedgerError, SyncFailed, error_result
 from lol_match_ledger.tencent.auth import authorize, read_credentials, refresh
 from lol_match_ledger.tencent.client import TencentClient, _request
 from lol_match_ledger.tencent.sync import sync
@@ -211,6 +213,57 @@ print(json.dumps({**result, "snapshot_called": snapshot_called}, ensure_ascii=Tr
         self.assertEqual(sent.get_header("Access-token"), "token")
         self.assertEqual(sent.get_method(), "POST")
         self.assertIn(b"type=sheet", sent.data)
+
+    def test_request_construction_errors_are_sanitized(self):
+        for error in (ValueError("private-token"), UnicodeError("private-token")):
+            with self.subTest(error=type(error).__name__), \
+                 patch("urllib.request.Request", side_effect=error), \
+                 patch("urllib.request.urlopen") as send, \
+                 self.assertRaisesRegex(LedgerError, "授权或请求格式无效") as caught:
+                _request("/openapi/test")
+            send.assert_not_called()
+            self.assertNotIn("private-token", str(caught.exception))
+
+    def test_invalid_oauth_headers_fail_without_network_or_token_exposure(self):
+        for token in ("private-token\nextra", "private-token令牌"):
+            with self.subTest(token=token):
+                client = TencentClient({"client_id": "client", "open_id": "user", "access_token": token})
+                with patch("http.client.HTTPSConnection.connect", side_effect=AssertionError("unexpected network")) as connect, \
+                     self.assertRaisesRegex(LedgerError, "授权或请求格式无效") as caught:
+                    client.update("file", [{}])
+                connect.assert_not_called()
+                self.assertNotIn("private-token", str(caught.exception))
+
+    def test_invalid_json_keeps_its_specific_error(self):
+        for data in (b"not json", b"\xff"):
+            with self.subTest(data=data), \
+                 patch("urllib.request.urlopen", return_value=io.BytesIO(data)), \
+                 self.assertRaisesRegex(LedgerError, "无效 JSON"):
+                _request("/openapi/test")
+
+    def test_import_sync_with_invalid_oauth_header_preserves_local_result(self):
+        root = Path(self.directory.name)
+        settings = Settings(db=root / "ledger.sqlite3", credentials=root / "credentials.json",
+                            target=root / "target.json")
+        settings.credentials.write_text(json.dumps({"client_id": "client", "open_id": "user",
+                                                    "access_token": "private-token\nextra"}), encoding="utf-8")
+        settings.target.write_text('{"file_id":"file"}', encoding="utf-8")
+        app = Application(settings)
+        app.execute("players", roster())
+        app.execute("series", {"id": "s1", "date": "2026-10-12", "format": "BO3", "teams": ["甲队", "乙队"]})
+        document = {"games": [{**game(), "source": "人工录入"}], "sync": True}
+        with patch("http.client.HTTPSConnection.connect", side_effect=AssertionError("unexpected network")) as connect, \
+             self.assertRaises(SyncFailed) as caught:
+            app.execute("import", document)
+        connect.assert_not_called()
+        failure = error_result(caught.exception)
+        self.assertTrue(failure["local_saved"])
+        self.assertFalse(failure["synced"])
+        self.assertNotIn("private-token", json.dumps(failure))
+        self.assertEqual(len(app.execute("report")["games"]), 10)
+        retry = app.execute("import", {**document, "sync": False})
+        self.assertEqual(retry["games"][0]["status"], "unchanged")
+        self.assertEqual(app.execute("report")["series"][0]["games"], 1)
 
     def test_text_is_written_as_text_and_never_as_a_formula(self):
         data = report(1)
