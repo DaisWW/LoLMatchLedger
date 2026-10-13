@@ -35,6 +35,7 @@
     </div>
     <h3>个人统计</h3><div id="player-stats" class="table-wrap"></div>
     <p class="muted">KDA =（总击杀 + 总助攻）/ 总死亡。系列赛胜率只统计已结束的比赛；替补出场过也计入参赛场次。</p>
+    <p class="muted">场均按小局计算。评分只平均已录评分；场均 MVP 为获奖次数 / 已确认标记局数。未确认不算 0，败方 MVP 包括截图里的 SVP。</p>
     <h3>比赛记录</h3><div id="series-stats" class="table-wrap"></div>
   </section>
 
@@ -79,7 +80,7 @@
         </div>
         <p class="muted" id="game-hint"></p>
         <div class="table-wrap"><table class="game-table">
-          <thead><tr><th>固定队名</th><th>姓名</th><th>英雄</th><th>击杀 K</th><th>死亡 D</th><th>助攻 A</th></tr></thead>
+          <thead><tr><th>固定队名</th><th>姓名</th><th>英雄</th><th>击杀 K</th><th>死亡 D</th><th>助攻 A</th><th>评分（选填）</th><th>MVP 标记</th></tr></thead>
           <tbody id="game-rows"></tbody>
         </table></div>
         <label class="spaced">来源 / 备注<input id="game-source" required value="人工录入" placeholder="人工录入，或对应截图文件名"></label>
@@ -88,7 +89,7 @@
           <p id="screenshot-summary" class="muted"></p>
           <div id="screenshot-teams" class="table-wrap"></div>
           <div id="screenshot-players" class="table-wrap"></div>
-          <p class="muted">保留截图显示值；k 为原图的近似单位，目标计数按画面顺序记录。原图位置见来源。</p>
+          <p class="muted">保留截图显示值；k 为原图的近似单位，目标计数按画面顺序记录。MVP / SVP 只按截图标记核对，不按最高评分推断。原图位置见来源。</p>
         </details>
         <div class="actions field-actions"><button id="save-game" class="primary" type="submit">保存小局</button><button id="reload-game" type="button" hidden>重新载入小局</button><button id="delete-game" class="danger" type="button" hidden>撤销此局</button></div>
       </fieldset>

@@ -6,7 +6,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from uuid import uuid4
 
-from .domain import boolean, integer, money, money_cents, normalize_game, normalize_screenshot, normalize_series, record, series_state, text
+from .domain import boolean, integer, money, money_cents, normalize_game, normalize_screenshot, normalize_series, rating, record, series_state, text, validate_mvp
 from .errors import LedgerError
 from .reports import read_report
 
@@ -20,6 +20,7 @@ class Ledger:
         try:
             self.db.execute("PRAGMA foreign_keys = ON")
             self.db.executescript(Path(__file__).with_name("schema.sql").read_text(encoding="utf-8"))
+            self._migrate_metrics()
         except Exception:
             self.db.close()
             raise
@@ -32,6 +33,29 @@ class Ledger:
 
     def close(self) -> None:
         self.db.close()
+
+    def _migrate_metrics(self):
+        columns = {row["name"] for row in self.db.execute("PRAGMA table_info(performances)")}
+        if {"rating", "mvp"} <= columns:
+            return
+        with self._write():
+            columns = {row["name"] for row in self.db.execute("PRAGMA table_info(performances)")}
+            for name, kind in (("rating", "REAL"), ("mvp", "INTEGER CHECK(mvp IN (0, 1))")):
+                if name in columns:
+                    continue
+                self.db.execute(f"ALTER TABLE performances ADD COLUMN {name} {kind}")
+                for row in self.db.execute("SELECT * FROM game_screenshots"):
+                    for player in json.loads(row["data"])["players"]:
+                        value = player.get(name)
+                        if name == "rating":
+                            try:
+                                value = rating(value)
+                            except LedgerError:
+                                continue  # Preserve unsupported legacy raw values as unknown metrics.
+                        elif value is not None:
+                            value = boolean(value, "截图 mvp")
+                        self.db.execute(f"UPDATE performances SET {name}=? WHERE series_id=? AND game_number=? AND player_id=?",
+                                        (value, row["series_id"], row["game_number"], player["player_id"]))
 
     @contextmanager
     def _write(self):
@@ -137,22 +161,39 @@ class Ledger:
                 number = game["number"]
                 existing = self.db.execute("SELECT digest, source FROM games WHERE series_id=? AND number=?",
                                            (series_id, number)).fetchone()
+                previous_performances = {row["player_id"]: dict(row) for row in self.db.execute("""
+                    SELECT player_id, account, rating, mvp FROM performances WHERE series_id=? AND game_number=?
+                """, (series_id, number))}
                 if existing and replace:
-                    previous_accounts = dict(self.db.execute("""
-                        SELECT player_id, account FROM performances WHERE series_id=? AND game_number=?
-                    """, (series_id, number)))
                     for row in game["performances"]:
-                        row["account"] = row["account"] or previous_accounts.get(row["player_id"], "")
+                        row["account"] = row["account"] or previous_performances.get(row["player_id"], {}).get("account", "")
                 previous = self.db.execute("SELECT data FROM game_screenshots WHERE series_id=? AND game_number=?",
                                            (series_id, number)).fetchone()
                 screenshot = previous["data"] if previous else None
                 screenshot_changed = False
+                screenshot_players = {}
                 if "screenshot" in document:
-                    screenshot = json.dumps(normalize_screenshot(document["screenshot"], game, accounts),
-                                            ensure_ascii=False, sort_keys=True, allow_nan=False)
+                    raw = normalize_screenshot(document["screenshot"], game, accounts)
+                    screenshot_players = {p["player_id"]: p for p in raw["players"]}
+                    screenshot = json.dumps(raw, ensure_ascii=False, sort_keys=True, allow_nan=False)
                     screenshot_changed = previous is None or screenshot != previous["data"]
                     if existing and screenshot_changed and not replace:
                         raise LedgerError(f"{series_id} 第 {number} 局截图数据冲突；核对后使用 --replace 更正")
+                metrics_changed = False
+                for row in game["performances"]:
+                    old = previous_performances.get(row["player_id"], {})
+                    raw = screenshot_players.get(row["player_id"], {})
+                    for key in ("rating", "mvp"):
+                        if key not in row:
+                            row[key] = raw.get(key, old.get(key))
+                        if key == "rating":
+                            row[key] = rating(row[key])
+                        elif row[key] is not None:
+                            row[key] = bool(row[key])
+                        metrics_changed = metrics_changed or row[key] != old.get(key)
+                validate_mvp(game["performances"])
+                if existing and metrics_changed and not replace:
+                    raise LedgerError(f"{series_id} 第 {number} 局评分/MVP 数据冲突；核对后使用 --replace 更正")
                 if existing and existing["digest"] == game["digest"]:
                     status = "unchanged"
                     if replace and existing["source"] != game["source"]:
@@ -160,11 +201,11 @@ class Ledger:
                         status = "replaced"
                     if replace:
                         cursor = self.db.executemany("""
-                            UPDATE performances SET account=:account
+                            UPDATE performances SET account=:account, rating=:rating, mvp=:mvp
                             WHERE series_id=:series_id AND game_number=:game_number
-                            AND player_id=:player_id AND account<>:account
+                            AND player_id=:player_id AND (account<>:account OR rating IS NOT :rating OR mvp IS NOT :mvp)
                         """, [{**row, "series_id": series_id, "game_number": number}
-                              for row in game["performances"] if row["account"]])
+                              for row in game["performances"]])
                         if cursor.rowcount:
                             status = "replaced"
                 else:
@@ -176,8 +217,8 @@ class Ledger:
                         VALUES (:series_id, :number, :winner, :source, :digest)
                     """, game)
                     self.db.executemany("""
-                        INSERT INTO performances (series_id, game_number, player_id, account, team, champion, kills, deaths, assists)
-                        VALUES (:series_id, :game_number, :player_id, :account, :team, :champion, :kills, :deaths, :assists)
+                        INSERT INTO performances (series_id, game_number, player_id, account, team, champion, kills, deaths, assists, rating, mvp)
+                        VALUES (:series_id, :game_number, :player_id, :account, :team, :champion, :kills, :deaths, :assists, :rating, :mvp)
                     """, [{**row, "series_id": series_id, "game_number": number} for row in game["performances"]])
                     status = "replaced" if existing else "created"
                 if screenshot is not None:

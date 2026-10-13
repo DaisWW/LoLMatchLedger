@@ -19,6 +19,7 @@ CREATE TABLE IF NOT EXISTS performances (
     player_id TEXT NOT NULL REFERENCES players(id), account TEXT NOT NULL,
     team TEXT NOT NULL, champion TEXT NOT NULL,
     kills INTEGER NOT NULL, deaths INTEGER NOT NULL, assists INTEGER NOT NULL,
+    rating REAL, mvp INTEGER CHECK(mvp IN (0, 1)),
     PRIMARY KEY(series_id, game_number, player_id),
     FOREIGN KEY(series_id, game_number) REFERENCES games(series_id, number)
         ON DELETE CASCADE

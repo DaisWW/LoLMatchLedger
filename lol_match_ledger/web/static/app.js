@@ -7,6 +7,7 @@ let personRef;
 const newId = prefix => prefix + crypto.randomUUID();
 const currentSeries = () => state.report.series.find(s => s.id === $("game-series").value);
 const percent = value => value == null ? "—" : (value * 100).toFixed(2) + "%";
+const decimal = value => value == null ? "—" : value.toFixed(2);
 
 function message(text, error = false) {
   $("message").hidden = false;
@@ -71,9 +72,12 @@ async function reload() {
   $("series-count").textContent = series.length;
   $("game-count").textContent = series.reduce((sum, s) => sum + s.games, 0);
   $("reward-total").textContent = players.reduce((sum, p) => sum + Number(p.reward), 0).toFixed(2);
-  table("player-stats", ["姓名", "奖金（元）", "参赛场次", "系列赛胜场", "系列赛胜率", "出场局数", "小局胜场", "小局胜率", "击杀", "死亡", "助攻", "累计 KDA"],
+  table("player-stats", ["姓名", "奖金（元）", "参赛场次", "系列赛胜场", "系列赛胜率", "出场局数", "小局胜场", "小局胜率", "击杀", "死亡", "助攻", "累计 KDA",
+    "场均击杀", "场均死亡", "场均助攻", "场均评分", "胜方 MVP（次）", "败方 MVP（次）", "场均 MVP"],
     [...players].sort(playerOrder).map(p => [p.name, p.reward, p.series, p.series_wins, percent(p.series_win_rate), p.games, p.game_wins,
-      percent(p.game_win_rate), p.kills, p.deaths, p.assists, p.kda == null ? (p.games ? "无死亡" : "—") : p.kda.toFixed(2)]));
+      percent(p.game_win_rate), p.kills, p.deaths, p.assists, p.kda == null ? (p.games ? "无死亡" : "—") : p.kda.toFixed(2),
+      decimal(p.avg_kills), decimal(p.avg_deaths), decimal(p.avg_assists), decimal(p.avg_rating),
+      p.winner_mvp ?? "—", p.loser_mvp ?? "—", percent(p.mvp_rate)]));
   const teamMembers = new Map();
   state.report.games.forEach(g => {
     if (!teamMembers.has(g.series_id)) teamMembers.set(g.series_id, new Map());
@@ -92,7 +96,7 @@ async function reload() {
   options($("game-series"), matches.map(s => [s.id, label(s)]), "请选择比赛", $("game-series").value || matches[0]?.id);
   const completed = matches.filter(s => s.winner);
   options($("reward-series"), completed.map(s => [s.id, label(s)]), "请选择已结束比赛", $("reward-series").value || completed[0]?.id);
-  document.querySelectorAll("#game-rows select").forEach(select => options(select, playerOptions(), "请选择选手"));
+  document.querySelectorAll("#game-rows select[data-key='name']").forEach(select => options(select, playerOptions(), "请选择选手"));
   $("tencent-status").textContent = state.tencent.message;
   $("sync").disabled = !state.tencent.configured;
   $("shared-link").hidden = !state.tencent.url;
@@ -162,8 +166,9 @@ function loadGame() {
   if (screenshot) {
     $("screenshot-data").hidden = false;
     $("screenshot-summary").textContent = screenshot.time + " · " + screenshot.duration_minutes + " 分钟 · 顶部击杀 " + screenshot.headline;
-    table("screenshot-players", ["姓名", "原图显示名", "经济（原值）", "英雄伤害（原值）", "评分"],
-      screenshot.players.map(p => [p.name, p.display_name, p.gold, p.damage, p.rating]));
+    table("screenshot-players", ["姓名", "原图显示名", "经济（原值）", "英雄伤害（原值）", "评分", "MVP 标记"],
+      screenshot.players.map(p => [p.name, p.display_name, p.gold, p.damage, p.rating,
+        p.mvp == null ? "未确认" : p.mvp ? "MVP / SVP" : "无"]));
     table("screenshot-teams", ["队伍", "K / D / A", "经济（原值）", "目标计数（画面顺序）"],
       Object.entries(screenshot.teams).map(([name, t]) => [name, [t.kills,t.deaths,t.assists].join(" / "), t.gold, t.objectives.join(" / ")]));
   }
@@ -177,11 +182,14 @@ function loadGame() {
     return Array.from({length:5}, (_, index) => {
       const row = previous[index];
       const label = esc(team + " " + (index + 1));
-      return "<tr data-team='" + esc(team) + "'><td>" + esc(team) + " · " + (index + 1) + "</td><td><select required aria-label='" + label + " 姓名' data-name='" + esc(row?.name || "") + "' data-account='" + esc(editing ? row?.account || "" : "") + "'></select></td>" +
-        ["champion", "kills", "deaths", "assists"].map(key => "<td><input required data-key='" + key + "' aria-label='" + label + " " + ({champion:"英雄",kills:"击杀",deaths:"死亡",assists:"助攻"}[key]) + "' " + (key === "champion" ? "type='text'" : "type='number' min='0' step='1'") + " value='" + esc(editing ? row?.[key] ?? "" : "") + "'></td>").join("") + "</tr>";
+      const mvp = editing ? row?.mvp : null;
+      return "<tr data-team='" + esc(team) + "'><td>" + esc(team) + " · " + (index + 1) + "</td><td><select required data-key='name' aria-label='" + label + " 姓名' data-name='" + esc(row?.name || "") + "' data-account='" + esc(editing ? row?.account || "" : "") + "'></select></td>" +
+        ["champion", "kills", "deaths", "assists"].map(key => "<td><input required data-key='" + key + "' aria-label='" + label + " " + ({champion:"英雄",kills:"击杀",deaths:"死亡",assists:"助攻"}[key]) + "' " + (key === "champion" ? "type='text'" : "type='number' min='0' step='1'") + " value='" + esc(editing ? row?.[key] ?? "" : "") + "'></td>").join("") +
+        "<td><input data-key='rating' aria-label='" + label + " 评分' type='number' min='0' step='any' value='" + esc(editing ? row?.rating ?? "" : "") + "'></td>" +
+        "<td><select data-key='mvp' aria-label='" + label + " MVP 标记'><option value=''" + (mvp == null ? " selected" : "") + ">未确认</option><option value='false'" + (mvp === false ? " selected" : "") + ">非 MVP</option><option value='true'" + (mvp === true ? " selected" : "") + ">MVP / SVP</option></select></td></tr>";
     });
   }).join("");
-  document.querySelectorAll("#game-rows select").forEach(select => options(select, playerOptions(), "请选择选手", select.dataset.name));
+  document.querySelectorAll("#game-rows select[data-key='name']").forEach(select => options(select, playerOptions(), "请选择选手", select.dataset.name));
   if (wasStale) message("已载入最新小局，请核对后保存。");
 }
 function rewardRecord() {
@@ -251,10 +259,12 @@ $("game-form").addEventListener("submit", async event => {
   if (replace && !await confirmAction("确认更正“" + currentSeries().id + "”第 " + gameNumber + " 局？统计会按更正后的战绩重新计算。")) return;
   action(async () => {
     const players = [...document.querySelectorAll("#game-rows tr")].map(row => {
-      const select = row.querySelector("select");
+      const select = row.querySelector("select[data-key='name']");
       const player = {team:row.dataset.team, name:select.value};
       if (select.value === select.dataset.name && select.dataset.account) player.account = select.dataset.account;
       row.querySelectorAll("input").forEach(input => player[input.dataset.key] = input.dataset.key === "champion" ? input.value.trim() : (input.value.trim() === "" ? null : Number(input.value)));
+      const mvp = row.querySelector("select[data-key='mvp']").value;
+      player.mvp = mvp === "" ? null : mvp === "true";
       return player;
     });
     const id = $("game-series").value;

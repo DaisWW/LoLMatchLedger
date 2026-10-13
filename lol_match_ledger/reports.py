@@ -19,6 +19,9 @@ def read_report(db: Connection) -> dict:
         FROM performances p JOIN games g ON p.series_id=g.series_id AND p.game_number=g.number
         JOIN players n ON p.player_id=n.id ORDER BY p.series_id, p.game_number, p.team, p.player_id
     """)]
+    for row in details:
+        if row["mvp"] is not None:
+            row["mvp"] = bool(row["mvp"])
     players = [dict(row) for row in db.execute("SELECT * FROM players ORDER BY id")]
     accounts = [dict(row) for row in db.execute("SELECT * FROM accounts ORDER BY account")]
     rewards = [dict(row) for row in db.execute("""
@@ -52,6 +55,10 @@ def build_report(players: list, accounts: list, series: list, details: list, rew
         series_wins = sum(states[sid]["winner"] == team for sid, team in completed.items())
         kills, deaths, assists = (sum(row[key] for row in rows) for key in ("kills", "deaths", "assists"))
         amount = sum(row["amount_cents"] for row in allocations[player_id])
+        ratings = [row["rating"] for row in rows if row["rating"] is not None]
+        mvp_rows = [row for row in rows if row["mvp"] is not None]
+        winner_mvp = sum(row["mvp"] and row["team"] == row["winner"] for row in mvp_rows)
+        loser_mvp = sum(row["mvp"] and row["team"] != row["winner"] for row in mvp_rows)
         summaries.append({**player, "accounts": aliases[player_id],
                           "games": len(rows), "game_wins": game_wins,
                           "game_win_rate": game_wins / len(rows) if rows else None,
@@ -60,6 +67,14 @@ def build_report(players: list, accounts: list, series: list, details: list, rew
                           "series_win_rate": series_wins / len(completed) if completed else None,
                           "kills": kills, "deaths": deaths, "assists": assists,
                           "kda": (kills + assists) / deaths if deaths else None,
+                          "avg_kills": kills / len(rows) if rows else None,
+                          "avg_deaths": deaths / len(rows) if rows else None,
+                          "avg_assists": assists / len(rows) if rows else None,
+                          "avg_rating": sum(ratings) / len(ratings) if ratings else None,
+                          "rated_games": len(ratings), "mvp_games": len(mvp_rows),
+                          "winner_mvp": winner_mvp if mvp_rows else None,
+                          "loser_mvp": loser_mvp if mvp_rows else None,
+                          "mvp_rate": (winner_mvp + loser_mvp) / len(mvp_rows) if mvp_rows else None,
                           "reward": money(amount)})
     return {"players": summaries, "series": series, "games": details,
             "rewards": [{"series_id": row["series_id"], "player_id": row["player_id"], "name": row["name"],
@@ -101,6 +116,7 @@ def entry_context(report: dict, series_id: str | None = None) -> dict:
         player = {key: row[key] for key in ("name", "team", "champion", "kills", "deaths", "assists")}
         if row["account"]:
             player["account"] = row["account"]
+        player.update({key: row[key] for key in ("rating", "mvp")})
         game["players"].append(player)
     for row in report.get("screenshots", []):
         if row["series_id"] == series_id:

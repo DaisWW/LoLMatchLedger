@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import math
 import re
 from datetime import date, time
 from decimal import Decimal, Inexact, InvalidOperation, localcontext
@@ -31,6 +32,26 @@ def boolean(value, field: str) -> bool:
     if type(value) is not bool:
         raise LedgerError(f"{field} 必须是布尔值")
     return value
+
+
+def rating(value) -> float | None:
+    if value is None:
+        return None
+    if type(value) not in (str, int, float) or (isinstance(value, str) and not re.fullmatch(r"\d+(?:\.\d+)?", value)):
+        raise LedgerError("评分必须是非负数字，不含 k 单位")
+    try:
+        result = float(value)
+    except (ValueError, OverflowError):
+        raise LedgerError("评分必须是有限非负数字") from None
+    if not math.isfinite(result) or result < 0:
+        raise LedgerError("评分必须是有限非负数字")
+    return result
+
+
+def validate_mvp(performances):
+    for team in {p["team"] for p in performances}:
+        if sum(p.get("mvp") is True for p in performances if p["team"] == team) > 1:
+            raise LedgerError("每局每支队伍最多只能有一名 MVP / SVP")
 
 
 def money_cents(value) -> int:
@@ -114,8 +135,13 @@ def normalize_game(document: dict, series: dict, accounts: dict, names: dict | N
         performances.append({"player_id": player_id, "account": account, "team": team,
                              "champion": text(row.get("champion"), "champion"),
                              **{key: integer(row.get(key), key) for key in ("kills", "deaths", "assists")}})
+        if "rating" in row:
+            performances[-1]["rating"] = rating(row["rating"])
+        if "mvp" in row:
+            performances[-1]["mvp"] = boolean(row["mvp"], "mvp") if row["mvp"] is not None else None
     if any(sum(row["team"] == team for row in performances) != 5 for team in teams):
         raise LedgerError("每支队伍必须各有 5 人")
+    validate_mvp(performances)
     # Preserve the original digest format. Account aliases and source are not game identity.
     canonical = sorted((r["player_id"], r["team"], r["champion"], r["kills"], r["deaths"], r["assists"])
                        for r in performances)
@@ -167,9 +193,14 @@ def normalize_screenshot(value: dict, game: dict, accounts: dict | None = None) 
             raise LedgerError("截图选手账号必须与本局 10 人逐一对应")
         seen.add(player_id)
         fields = {key: text(row.get(key), f"截图 {key}") for key in ("display_name", "gold", "damage", "rating")}
-        if any(not re.fullmatch(r"\d+(?:\.\d+)?k?", fields[key]) for key in ("gold", "damage", "rating")):
-            raise LedgerError("截图经济、伤害和评分须保留显示数字及可选 k 单位")
+        if any(not re.fullmatch(r"\d+(?:\.\d+)?k?", fields[key]) for key in ("gold", "damage")):
+            raise LedgerError("截图经济、伤害须保留显示数字及可选 k 单位")
+        rating(fields["rating"])
         players.append({"account": account, "player_id": player_id, **fields})
+        if "mvp" in row:
+            players[-1]["mvp"] = boolean(row["mvp"], "截图 mvp") if row["mvp"] is not None else None
+    team_by_player = {p["player_id"]: p["team"] for p in game["performances"]}
+    validate_mvp([{**p, "team": team_by_player[p["player_id"]]} for p in players])
     return {"time": played_at, "duration_minutes": integer(value.get("duration_minutes"), "截图时长", 1),
             "type": text(value.get("type"), "截图类型"),
             "headline": text(value.get("headline"), "截图顶部击杀数"), "teams": team_stats, "players": players}

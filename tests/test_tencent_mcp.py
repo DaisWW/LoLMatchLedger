@@ -193,7 +193,7 @@ class McpPublicationTests(unittest.TestCase):
             writes.clear()
             self.assertTrue(sync(self.client, "file", report(1), state)["synced"])
             stale = [v for v in writes[0]["values"] if v["row"] > 1]
-            self.assertEqual(len(stale), 24)
+            self.assertEqual(len(stale), 38)
             self.assertTrue(all(v["string_value"] == "" for v in stale))
             self.assertTrue(json.loads(state.read_text(encoding="utf-8"))["complete"])
 

@@ -24,6 +24,8 @@ def report(players=0):
                          "games": 1, "game_wins": 1, "game_win_rate": 1, "series": 1,
                          "completed_series": 1, "series_wins": 1, "series_win_rate": 1,
                          "kills": 5, "deaths": 0, "assists": 2, "kda": None,
+                         "avg_kills": 5, "avg_deaths": 0, "avg_assists": 2, "avg_rating": None,
+                         "winner_mvp": None, "loser_mvp": None, "mvp_rate": None,
                          "reward": "12.34"} for i in range(players)],
             "series": [], "games": [], "rewards": []}
 
@@ -172,20 +174,20 @@ print(json.dumps({**result, "snapshot_called": snapshot_called}, ensure_ascii=Tr
         self.assertTrue(json.loads(self.state.read_text(encoding="utf-8"))["complete"])
 
     def test_chunks_respect_api_limits(self):
-        self.client.metadata["个人统计"] = {"title": "个人统计", "sheetId": "个人统计", "rowTotal": 1500, "columnTotal": 16}
+        self.client.metadata["个人统计"] = {"title": "个人统计", "sheetId": "个人统计", "rowTotal": 1500, "columnTotal": 26}
         sync(self.client, "file", report(1300), self.state)
         writes = [r for r in self.client.writes if r["sheetId"] == "个人统计"]
-        self.assertEqual([r["gridData"]["startRow"] for r in writes], [0, 833])
+        self.assertEqual([r["gridData"]["startRow"] for r in writes], [0, 526, 1052])
         self.assertEqual(sum(len(r["gridData"]["rows"]) for r in writes), 1301)
 
     def test_new_sheet_capacity_respects_creation_limit(self):
         with self.assertRaisesRegex(LedgerError, "扩展"):
             sync(self.client, "file", report(1300), self.state)
-        self.assertEqual(self.client.metadata["个人统计"]["rowTotal"], 833)
+        self.assertEqual(self.client.metadata["个人统计"]["rowTotal"], 526)
         self.assertFalse(json.loads(self.state.read_text(encoding="utf-8"))["complete"])
 
     def test_existing_capacity_is_checked_without_deleting_sheets(self):
-        self.client.metadata["个人统计"] = {"title": "个人统计", "sheetId": "p", "rowTotal": 1, "columnTotal": 16}
+        self.client.metadata["个人统计"] = {"title": "个人统计", "sheetId": "p", "rowTotal": 1, "columnTotal": 26}
         with self.assertRaisesRegex(LedgerError, "扩展"):
             sync(self.client, "file", report(2), self.state)
         self.assertEqual(self.client.writes, [])
@@ -237,7 +239,7 @@ print(json.dumps({**result, "snapshot_called": snapshot_called}, ensure_ascii=Tr
         self.assertNotIn("已发(元)", content["个人统计"][0])
 
     def test_name_only_layout_clears_previous_id_and_alias_columns(self):
-        widths = {"个人统计":14,"比赛记录":9,"小局明细":20,"人员名单":3}
+        widths = {"个人统计":20,"比赛记录":9,"小局明细":20,"人员名单":3}
         self.state.write_text(json.dumps({"file_id":"file", "sheets":{
             title:{"rows":3,"columns":width} for title,width in widths.items()}}),encoding="utf-8")
         content = tables(report(1))

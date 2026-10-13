@@ -39,7 +39,8 @@
               "display_name": {"type": "string", "minLength": 1},
               "gold": {"type": "string", "pattern": "^[0-9]+(?:\\.[0-9]+)?k?$"},
               "damage": {"type": "string", "pattern": "^[0-9]+(?:\\.[0-9]+)?k?$"},
-              "rating": {"type": "string", "pattern": "^[0-9]+(?:\\.[0-9]+)?k?$"}
+              "rating": {"type": "string", "pattern": "^[0-9]+(?:\\.[0-9]+)?$"},
+              "mvp": {"type": ["boolean", "null"], "description": "true 对应本方 MVP/SVP，false 为已核对无标记，null 或省略为未知"}
             }
           }
         }
@@ -58,7 +59,9 @@
           "champion": {"type": "string", "minLength": 1},
           "kills": {"type": "integer", "minimum": 0},
           "deaths": {"type": "integer", "minimum": 0},
-          "assists": {"type": "integer", "minimum": 0}
+          "assists": {"type": "integer", "minimum": 0},
+          "rating": {"oneOf": [{"type": "number", "minimum": 0}, {"type": "string", "pattern": "^[0-9]+(?:\\.[0-9]+)?$"}, {"type": "null"}]},
+          "mvp": {"type": ["boolean", "null"], "description": "true 对应本方 MVP/SVP，false 为已核对无标记，null 为未知；省略更正时保留原值"}
         }
       }
     }

@@ -30,7 +30,9 @@ const writes = [];
 let gameRows = [], gameSelects = [];
 element("ledger-token").content = "test-token";
 const context = vm.createContext({
-  document: {getElementById: element, querySelectorAll: selector => selector === "#game-rows tr" ? gameRows : selector === "#game-rows select" ? gameSelects : [],
+  document: {getElementById: element, querySelectorAll: selector => selector === "#game-rows tr" ? gameRows :
+               selector === "#game-rows select" ? gameSelects :
+               selector === "#game-rows select[data-key='name']" ? gameSelects.filter(s=>s.dataset.key === "name") : [],
              body: {classList: {add() {}, remove() {}}}},
   Option: function(text, value) { this.text = text; this.value = value; },
   crypto: require("node:crypto").webcrypto,
@@ -54,7 +56,9 @@ const selectPerson = async value => {
 };
 const statPlayer = (name, reward="200.00", seriesRate=0.5, gameRate=0.5, games=4) =>
   ({name,accounts:[],reward,series:2,series_wins:1,series_win_rate:seriesRate,games,game_wins:2,
-    game_win_rate:gameRate,kills:6,deaths:3,assists:8,kda:14/3});
+    game_win_rate:gameRate,kills:6,deaths:3,assists:8,kda:14/3,
+    avg_kills:6/games,avg_deaths:3/games,avg_assists:8/games,avg_rating:null,
+    winner_mvp:null,loser_mvp:null,mvp_rate:null});
 const renderedRows = id => [...element(id).innerHTML.matchAll(/<tr>(.*?)<\/tr>/g)]
   .map(match => [...match[1].matchAll(/<t[dh]>(.*?)<\/t[dh]>/g)].map(cell => cell[1]));
 
@@ -90,10 +94,28 @@ async function run() {
       assert.equal(element("person-select").options[2].text,"Person0");
       assert.equal(element("person-select").options[2].value,"person:hidden-0");
       assert.doesNotMatch(element("roster").innerHTML,/hidden-|Alias|别名/);
+      server.report.games[0].rating=0;
+      server.report.games[0].mvp=true;
+      server.report.games[1].rating=12.345;
+      server.report.games[1].mvp=false;
+      await refresh();
       await changeGame("1");
-      gameSelects = Array.from({length:10},(_,i) => ({value:i===0?"Person10":"Person"+i,dataset:{name:"Person"+i,account:"Alias"+i}}));
-      gameRows = gameSelects.map((select,i) => ({dataset:{team:i<5?"A":"B"},querySelector:()=>select,
-        querySelectorAll:()=>[{dataset:{key:"champion"},value:"Garen"},...['kills','deaths','assists'].map(key=>({dataset:{key},value:"1"}))]}));
+      assert.match(element("game-rows").innerHTML,/data-key='rating'.*?value='0'/);
+      assert.match(element("game-rows").innerHTML,/<option value='true' selected>/);
+      assert.match(element("game-rows").innerHTML,/<option value='false' selected>/);
+      const nameSelects = Array.from({length:10},(_,i) => ({value:i===0?"Person10":"Person"+i,dataset:{key:"name",name:"Person"+i,account:"Alias"+i},
+        replaceChildren(...children) { this.options=children; }}));
+      const mvpSelects = Array.from({length:10},(_,i) => ({value:i===0?"true":i===1?"false":"",dataset:{key:"mvp"},
+        replaceChildren(...children) { this.options=children; }}));
+      gameSelects=[...nameSelects,...mvpSelects];
+      gameRows = nameSelects.map((select,i) => ({dataset:{team:i<5?"A":"B"},
+        querySelector:selector=>selector === "select[data-key='mvp']" ? mvpSelects[i] : select,
+        querySelectorAll:()=>[{dataset:{key:"champion"},value:"Garen"},...['kills','deaths','assists'].map(key=>({dataset:{key},value:"1"})),
+          {dataset:{key:"rating"},value:i===0?"0":i===1?"12.345":""}]}));
+      await refresh();
+      assert.equal(mvpSelects[0].value,"true");
+      assert.equal(mvpSelects[1].value,"false");
+      assert.equal(mvpSelects[2].value,"");
       const submission = element("game-form").fire("submit");
       element("confirm-action").fire("click");
       await submission;
@@ -102,6 +124,12 @@ async function run() {
       assert.equal(saved[0].name,"Person10");
       assert.equal(saved[0].account,undefined);
       assert.equal(saved[1].account,"Alias1");
+      assert.equal(saved[0].rating,0);
+      assert.equal(saved[0].mvp,true);
+      assert.equal(saved[1].rating,12.345);
+      assert.equal(saved[1].mvp,false);
+      assert.equal(saved[2].rating,null);
+      assert.equal(saved[2].mvp,null);
       assert.ok(saved.every(p=>!("player_id" in p)));
       return;
     case "person-sentinel": {
@@ -149,10 +177,16 @@ async function run() {
     case "statistics": {
       const expected=["reward-high","many-games-a","many-games-b","few-games","game-low","series-low","zero-rates","null-game","null-series","reward-low"];
       const rows=renderedRows("player-stats");
-      assert.deepEqual(rows[0],["姓名","奖金（元）","参赛场次","系列赛胜场","系列赛胜率","出场局数","小局胜场","小局胜率","击杀","死亡","助攻","累计 KDA"]);
+      assert.deepEqual(rows[0],["姓名","奖金（元）","参赛场次","系列赛胜场","系列赛胜率","出场局数","小局胜场","小局胜率","击杀","死亡","助攻","累计 KDA",
+        "场均击杀","场均死亡","场均助攻","场均评分","胜方 MVP（次）","败方 MVP（次）","场均 MVP"]);
       assert.deepEqual(rows.slice(1).map(row=>row[0]),expected);
       assert.equal(rows[1][4],"0.00%");
       assert.equal(rows.find(row=>row[0]==="null-series")[4],"—");
+      assert.deepEqual(rows[1].slice(12),["6.00","3.00","8.00","—","—","—","—"]);
+      Object.assign(server.report.players[0],{avg_rating:13.234,winner_mvp:1,loser_mvp:0,mvp_rate:1/3});
+      await refresh();
+      const changed=renderedRows("player-stats").find(row=>row[0]==="game-low");
+      assert.deepEqual(changed.slice(12),["0.60","0.30","0.80","13.23","1","0","33.33%"]);
       const seriesRows=renderedRows("series-stats");
       assert.deepEqual(seriesRows[0],["比赛","日期","赛制","A队队员","B队队员","A胜局","B胜局","胜方"]);
       assert.deepEqual(seriesRows[1].slice(3),["替补甲、队员甲","队员乙","1","2","B队"]);
@@ -165,7 +199,9 @@ async function run() {
     case "screenshot":
       server.report.screenshots = [{series_id:"s1", game_number:1, screenshot:{time:"20:26", duration_minutes:38, headline:"34/29",
         teams:{A:{kills:34,deaths:29,assists:77,gold:"78.84k",objectives:[8,1,2,3]}},
-        players:[{name:"Person0",display_name:"<img onerror=alert(1)>",gold:"26.27k",damage:"62.8k",rating:"13.2"}]}}];
+        players:[{name:"Person0",display_name:"<img onerror=alert(1)>",gold:"26.27k",damage:"62.8k",rating:"13.2",mvp:true},
+          {name:"Person1",display_name:"P1",gold:"0",damage:"0",rating:"0",mvp:false},
+          {name:"Person2",display_name:"P2",gold:"0",damage:"0",rating:"0"}]}}];
       await refresh();
       await changeGame("1");
       assert.equal(element("screenshot-data").hidden, false);
@@ -173,6 +209,7 @@ async function run() {
       assert.match(element("screenshot-players").innerHTML, /26.27k/);
       assert.match(element("screenshot-players").innerHTML, /&lt;img/);
       assert.doesNotMatch(element("screenshot-players").innerHTML, /<img/);
+      assert.deepEqual(renderedRows("screenshot-players").slice(1).map(row=>row[5]),["MVP / SVP","无","未确认"]);
       server.report.screenshots[0].screenshot.players[0].damage = "63.1k";
       await refresh();
       assert.equal(element("save-game").disabled, true);
@@ -213,11 +250,17 @@ async function run() {
       assert.match(element("save-game").textContent, /第 3 局/);
       assert.equal(element("message").className, "notice success");
       return;
+    case "metrics-corrected":
     case "corrected":
       await changeGame("1");
       element("game-source").value = "unsaved-draft.png";
-      server.report.games[0].kills = 9;
-      server.report.games[0].source = "updated-source.png";
+      if (process.argv[2] === "metrics-corrected") {
+        server.report.games[0].rating = 9.8;
+        server.report.games[0].mvp = false;
+      } else {
+        server.report.games[0].kills = 9;
+        server.report.games[0].source = "updated-source.png";
+      }
       await refresh();
       assert.equal(element("game-select").value, "1");
       assert.equal(element("save-game").disabled, true);
@@ -236,6 +279,10 @@ async function run() {
       assert.equal(element("save-game").disabled, false);
       assert.equal(element("reload-game").hidden, true);
       assert.equal(element("game-source").value, "latest-source.png");
+      if (process.argv[2] === "metrics-corrected") {
+        assert.match(element("game-rows").innerHTML,/data-key='rating'.*?value='9.8'/);
+        assert.match(element("game-rows").innerHTML,/<option value='false' selected>/);
+      }
       assert.equal(element("message").className, "notice success");
       return;
     default:

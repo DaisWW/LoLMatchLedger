@@ -26,10 +26,13 @@ class WebTests(unittest.TestCase):
     def test_refresh_corrected_game_requires_confirmation_to_reload(self):
         self.run_case("corrected")
 
+    def test_rating_or_mvp_correction_blocks_stale_form_until_reloaded(self):
+        self.run_case("metrics-corrected")
+
     def test_screenshot_view_preserves_units_escapes_text_and_detects_changes(self):
         self.run_case("screenshot")
 
-    def test_people_and_game_selection_use_names_and_preserve_original_accounts(self):
+    def test_game_form_preserves_accounts_and_saves_rating_and_three_state_mvp(self):
         self.run_case("names")
 
     def test_person_named_new_does_not_collide_with_new_person_mode(self):
