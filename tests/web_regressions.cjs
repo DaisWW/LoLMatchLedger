@@ -17,7 +17,7 @@ function element(id) {
 }
 let server = {
   report: {
-    players: [], rewards: [],
+    players: [], rewards: [], series_rewards: {},
     series: [{id: "s1", team_a: "A", team_b: "B", games: 1, score_a: 1, score_b: 0,
               format: "BO3", winner: null, status: "in_progress"}],
     games: [{series_id: "s1", game_number: 1, team: "A", account: "a", champion: "Garen",
@@ -88,6 +88,7 @@ async function run() {
       statPlayer("null-game","200",0,null,30),statPlayer("zero-rates","200",0,0,2)];
     server.player_refs = Object.fromEntries(server.report.players.map((p,i)=>[p.name,"stable-"+i]));
     Object.assign(server.report.series[0],{games:3,score_a:1,score_b:2,winner:"B"});
+    server.report.series_rewards = {s1:500};
     server.report.games = [{...server.report.games[0],name:"队员甲"}, {...server.report.games[0],name:"替补甲",game_number:2},
       {...server.report.games[0],name:"队员甲",game_number:3}, {...server.report.games[0],name:"队员乙",team:"B"}];
   }
@@ -244,9 +245,17 @@ async function run() {
       const changed=renderedRows("player-stats").find(row=>row[0]==="game-low");
       assert.deepEqual(changed.slice(12),["0.60","0.30","0.80","13.23","1","0","33.33%"]);
       const seriesRows=renderedRows("series-stats");
-      assert.deepEqual(seriesRows[0],["比赛","日期","赛制","A队队员","B队队员","A胜局","B胜局","胜方"]);
-      assert.deepEqual(seriesRows[1].slice(3),["替补甲、队员甲","队员乙","1","2","B队"]);
+      assert.deepEqual(seriesRows[0],["比赛","日期","赛制","A队队员","B队队员","A胜局","B胜局","胜方","每人奖金（元）"]);
+      assert.deepEqual(seriesRows[1].slice(3),["替补甲、队员甲","队员乙","1","2","B队","500"]);
       assert.doesNotMatch(element("series-stats").innerHTML,/进行中|已结束/);
+      for (const [amount, displayed] of [[0, "0"], [12.34, "12.34"],
+        ["队员乙：200.00\n替补甲：100.00", "队员乙：200.00<br>替补甲：100.00"],
+        ["<img onerror=alert(1)>：200.00", "&lt;img onerror=alert(1)&gt;：200.00"], [null, ""]]) {
+        server.report.series_rewards.s1=amount;
+        await refresh();
+        assert.equal(renderedRows("series-stats")[1][8],displayed);
+        assert.doesNotMatch(element("series-stats").innerHTML,/<img/);
+      }
       server.report.players.reverse();
       await refresh();
       assert.deepEqual(renderedRows("player-stats").slice(1).map(row=>row[0]),expected);

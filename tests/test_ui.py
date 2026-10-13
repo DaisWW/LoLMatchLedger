@@ -66,6 +66,7 @@ class UiTests(unittest.TestCase):
         reward = {"series_id": "demo-bo3", "name": "小王", "amount": "30.00"}
         self.assertIn("paid", self.request("reward", {**reward, "paid": "10.00"}, expected=400)["error"])
         self.request("reward", reward)
+        self.assertEqual(self.request("state")["report"]["series_rewards"], {"demo-bo3": 30.0})
         ledger = Ledger(self.args.db)
         try:
             ledger.import_players({"players": [{"name": "小王", "accounts": ["新的账号"]}]})

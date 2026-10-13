@@ -3,6 +3,8 @@
 from decimal import Decimal
 from pathlib import Path
 
+from ..reports import series_reward_values
+
 
 def tables(report):
     players = [["姓名", "奖金(元)", "参赛场次", "系列赛胜场", "系列赛胜率(%)", "出场局数",
@@ -19,11 +21,13 @@ def tables(report):
     team_players = {}
     for g in report["games"]:
         team_players.setdefault((g["series_id"], g["team"]), set()).add(g["name"])
-    series = [["比赛ID", "日期", "赛制", "A队队员", "B队队员", "A胜局", "B胜局", "胜方"]]
+    rewards = series_reward_values(report)
+    series = [["比赛ID", "日期", "赛制", "A队队员", "B队队员", "A胜局", "B胜局", "胜方", "每人奖金(元)"]]
     for s in report["series"]:
         members = ["、".join(sorted(team_players.get((s["id"], s[key]), []))) for key in ("team_a", "team_b")]
         winner = {s["team_a"]: "A队", s["team_b"]: "B队"}.get(s["winner"], "")
-        series.append([s["id"], s["played_on"], s["format"], *members, s["score_a"], s["score_b"], winner])
+        series.append([s["id"], s["played_on"], s["format"], *members, s["score_a"], s["score_b"], winner,
+                       rewards.get(s["id"], "")])
     dates = {s["id"]: s["played_on"] for s in report["series"]}
     unique_games = {}
     for g in report["games"]:

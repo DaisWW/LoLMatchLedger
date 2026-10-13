@@ -103,21 +103,40 @@ class TableViewTests(unittest.TestCase):
             second["players"][0]["account"] = "Account10"
             ledger.import_games([game(), second, game(3), game(1, series_id="s2"), game(2, series_id="s2"),
                                  game(1, series_id="s3")])
+            ledger.set_reward("s1", "p0", "500")
+            ledger.set_reward("s1", "p10", "500")
+            ledger.set_reward("s2", "p0", "0")
+            ledger.set_reward("s2", "p1", "12.34")
             internal = ledger.report()
             original = copy.deepcopy(internal)
             content = tables(internal)
             self.assertEqual(content, tables(public_report(internal)))
             self.assertEqual(internal, original)
         rows = content["比赛记录"]
-        self.assertEqual(rows[0], ["比赛ID", "日期", "赛制", "A队队员", "B队队员", "A胜局", "B胜局", "胜方"])
+        self.assertEqual(rows[0], ["比赛ID", "日期", "赛制", "A队队员", "B队队员", "A胜局", "B胜局", "胜方", "每人奖金(元)"])
         indexed = {row[0]: row for row in rows[1:]}
         self.assertEqual(indexed["s1"][3], "、".join(sorted(f"选手{i}" for i in [0, 1, 2, 3, 4, 10])))
         self.assertEqual(indexed["s1"][4], "、".join(sorted(f"选手{i}" for i in range(5, 10))))
-        self.assertEqual(indexed["s1"][5:], [2, 1, "A队"])
+        self.assertEqual(indexed["s1"][5:], [2, 1, "A队", 500.0])
         self.assertEqual(indexed["s2"][3], indexed["s1"][4])
         self.assertEqual(indexed["s2"][4], "、".join(sorted(f"选手{i}" for i in range(5))))
-        self.assertEqual(indexed["s2"][5:], [0, 2, "B队"])
-        self.assertEqual(indexed["s3"][5:], [0, 1, ""])
+        self.assertEqual(indexed["s2"][5:], [0, 2, "B队", "选手0：0.00\n选手1：12.34"])
+        self.assertEqual(indexed["s3"][5:], [0, 1, "", ""])
+
+    def test_series_rewards_recalculate_amount_changes_and_distinguish_zero_from_unregistered(self):
+        with tempfile.TemporaryDirectory() as directory, Ledger(Path(directory) / "ledger.sqlite3") as ledger:
+            ledger.import_players(roster())
+            ledger.add_series({"id": "s1", "date": "2026-10-12", "format": "BO3", "teams": ["甲队", "乙队"]})
+            ledger.import_games([game(), game(2)])
+            self.assertEqual(tables(ledger.report())["比赛记录"][1][-1], "")
+            for amount in ("0", "12.34", "200"):
+                ledger.set_reward("s1", "p0", amount)
+                report = ledger.report()
+                self.assertEqual(tables(report)["比赛记录"][1][-1], float(amount))
+                self.assertEqual(public_report(report)["series_rewards"], {"s1": float(amount)})
+            ledger.delete_reward("s1", "p0")
+            self.assertEqual(tables(ledger.report())["比赛记录"][1][-1], "")
+            self.assertEqual(public_report(ledger.report())["series_rewards"], {})
 
 
 if __name__ == "__main__":

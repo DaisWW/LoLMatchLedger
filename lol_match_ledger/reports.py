@@ -2,6 +2,7 @@
 
 import json
 from collections import defaultdict
+from decimal import Decimal
 from sqlite3 import Connection
 
 from .domain import money, series_state
@@ -84,6 +85,19 @@ def build_report(players: list, accounts: list, series: list, details: list, rew
                          "amount": money(row["amount_cents"])} for row in rewards]}
 
 
+def series_reward_values(report: dict) -> dict:
+    """Display registered per-person amounts without inferring recipients or allocations."""
+    grouped = defaultdict(list)
+    for row in report["rewards"]:
+        grouped[row["series_id"]].append(row)
+    values = {}
+    for series_id, rows in grouped.items():
+        amounts = {Decimal(row["amount"]) for row in rows}
+        values[series_id] = (float(next(iter(amounts))) if len(amounts) == 1 else
+                             "\n".join(f'{row["name"]}：{row["amount"]}' for row in sorted(rows, key=lambda r: r["name"])))
+    return values
+
+
 def public_report(report: dict) -> dict:
     """Use names externally; stable keys remain inside the ledger."""
     names = {p["id"]: p["name"] for p in report["players"]}
@@ -94,6 +108,7 @@ def public_report(report: dict) -> dict:
                    for p in raw["players"]]
         screenshots.append({**row, "screenshot": {**raw, "players": players}})
     return {**report,
+            "series_rewards": series_reward_values(report),
             "players": [{k: v for k, v in p.items() if k != "id"} for p in report["players"]],
             "games": [{k: v for k, v in p.items() if k != "player_id"} for p in report["games"]],
             "rewards": [{k: v for k, v in p.items() if k != "player_id"} for p in report["rewards"]],
