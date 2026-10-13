@@ -12,7 +12,7 @@
 
 1. 执行 `python -m lol_match_ledger context` 读取已登记人员、账号和比赛。新比赛先通过 `series` 登记；已有比赛执行 `context --series MATCH_ID`，读取完整已录小局和下一局编号。`next_game: null` 表示系列赛已结束，不能追加。
 2. 向用户确认截图所属比赛和小局编号，使用比赛的固定队名；红蓝方交换不等于队伍身份交换。
-3. 识别双方 10 人的账号、英雄、击杀、死亡、助攻、评分、MVP / SVP 标记和胜方。未知账号先询问实际人员，并通过 `players` 按姓名补充账号；不能自动把两个相似昵称合并。人员 JSON 只需 `name` 和可选 `accounts`，格式见 [使用说明](usage.md)。
+3. 识别双方 10 人的账号、英雄、击杀、死亡、助攻、评分、MVP / SVP 标记和胜方。未知账号先询问实际人员，并通过 `players` 按姓名补充账号；不能自动把两个相似昵称合并。人员 JSON 使用 `name`，展示游戏 ID 用可选 `game_ids`，旧简称或截断别名用可选 `accounts`，格式见 [使用说明](usage.md)。
 4. 按下方格式保存到 `input/`。看不清的必要信息先询问核对；缺失数字不能补 0，不能猜账号归属。清楚的信息可在已有录入授权下直接处理，无需逐局重复征求许可。
 5. 执行 `python -m lol_match_ledger import input/game.json`；用户要求且已接入腾讯时加 `--sync`。
 6. 读取退出码和 JSON 结果，再读取 `context --series MATCH_ID` 核对比分和人数。`local_saved: true` 但同步失败时，按 `retry_args` 用同一账本与目标只重试 `sync`。内容冲突需要核对后明确使用 `--replace`，不自动覆盖。向用户报告已录局数、比赛状态和同步结果。
@@ -52,6 +52,8 @@
 ## 截图原始资料
 
 原图按 `screenshots/YYYY-MM-DD/game-1.png` 保存，JSON 的 `source` 指向对应文件；不要只引用会被清理的临时附件。截图账号被截断时，只登记用户已明确确认的昵称别名，不补全看不见的 #编号；原图显示名中的省略号原样保留。
+
+完善人员名单时，先读 `context` 的 `game_ids`。只将完整账号或用户已确认昵称加入展示列表，不把画面截断文字自动当完整 ID。提交 `game_ids` 必须带该人的完整展示列表，并附读取到的 `previous_game_ids` 防止覆盖其他人的新修改；列表已变化时重新读取并核对。省略 `game_ids` 保留原列表，空数组清空展示，历史识别账号仍保留。
 
 小局可附 `screenshot` 对象，完整格式见 `schemas/game.schema.json`：`time` 为 HH:MM，`duration_minutes` 为时长，`type` 和 `headline` 为顶部原值；`teams` 按固定队名保存 K/D/A、`gold` 和四个按画面顺序排列的 `objectives`；`players` 保存 10 人的 `account`、`display_name`、`gold`、`damage`、`rating`，并可附 `mvp` 布尔值或 `null`。原始评分保留截图显示字符串，如 `"13.2"`；MVP 与战绩使用相同的三态约定。
 

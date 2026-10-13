@@ -39,12 +39,15 @@ def build_report(players: list, accounts: list, series: list, details: list, rew
     performances = defaultdict(list)
     allocations = defaultdict(list)
     aliases = defaultdict(list)
+    game_ids = defaultdict(list)
     for row in details:
         performances[row["player_id"]].append(row)
     for row in rewards:
         allocations[row["player_id"]].append(row)
     for row in accounts:
         aliases[row["player_id"]].append(row["account"])
+        if row["is_game_id"]:
+            game_ids[row["player_id"]].append(row["account"])
     summaries = []
     for player in players:
         player_id = player["id"]
@@ -59,7 +62,7 @@ def build_report(players: list, accounts: list, series: list, details: list, rew
         mvp_rows = [row for row in rows if row["mvp"] is not None]
         winner_mvp = sum(row["mvp"] and row["team"] == row["winner"] for row in mvp_rows)
         loser_mvp = sum(row["mvp"] and row["team"] != row["winner"] for row in mvp_rows)
-        summaries.append({**player, "accounts": aliases[player_id],
+        summaries.append({**player, "accounts": aliases[player_id], "game_ids": game_ids[player_id],
                           "games": len(rows), "game_wins": game_wins,
                           "game_win_rate": game_wins / len(rows) if rows else None,
                           "series": len(participation), "completed_series": len(completed),
@@ -100,7 +103,7 @@ def public_report(report: dict) -> dict:
 def entry_context(report: dict, series_id: str | None = None) -> dict:
     """Compact roster and, optionally, complete game inputs for AI review."""
     report = public_report(report)
-    context = {"players": [{key: p[key] for key in ("name", "accounts")} for p in report["players"]],
+    context = {"players": [{key: p[key] for key in ("name", "accounts", "game_ids")} for p in report["players"]],
                "series": report["series"]}
     if series_id is None:
         return context

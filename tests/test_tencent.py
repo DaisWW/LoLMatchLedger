@@ -20,7 +20,7 @@ from test_ledger import game, roster, screenshot
 
 
 def report(players=0):
-    return {"players": [{"id": f"p{i}", "name": f"选手{i}", "accounts": ["=危险昵称"],
+    return {"players": [{"id": f"p{i}", "name": f"选手{i}", "accounts": ["=危险昵称"], "game_ids": [],
                          "games": 1, "game_wins": 1, "game_win_rate": 1, "series": 1,
                          "completed_series": 1, "series_wins": 1, "series_win_rate": 1,
                          "kills": 5, "deaths": 0, "assists": 2, "kda": None,
@@ -215,9 +215,11 @@ print(json.dumps({**result, "snapshot_called": snapshot_called}, ensure_ascii=Tr
     def test_text_is_written_as_text_and_never_as_a_formula(self):
         data = report(1)
         data["players"][0]["name"] = "=危险昵称"
+        data["players"][0]["game_ids"] = ["=危险ID#123", "第二账号#456"]
         sync(self.client, "file", data, self.state)
         roster = next(r for r in self.client.writes if r["sheetId"] == "人员名单")
         self.assertEqual(roster["gridData"]["rows"][1]["values"][0]["cellValue"], {"text": "=危险昵称"})
+        self.assertEqual(roster["gridData"]["rows"][1]["values"][1]["cellValue"], {"text": "=危险ID#123\n第二账号#456"})
         self.assertEqual(tables(report(0))["个人统计"][0][11], "累计KDA")
 
     def test_screenshot_view_keeps_raw_data_and_rewards_in_local_report(self):
@@ -234,7 +236,7 @@ print(json.dumps({**result, "snapshot_called": snapshot_called}, ensure_ascii=Tr
         self.assertEqual(content["小局明细"][1], ["2026-10-12", "s1", 1, {"image": "局1.png"}])
         self.assertEqual(len(content["小局明细"]), 3)
         self.assertNotIn("奖金明细", content)
-        self.assertEqual(content["人员名单"][0], ["姓名"])
+        self.assertEqual(content["人员名单"][0], ["姓名", "游戏ID"])
         self.assertTrue(all("人员ID" not in rows[0] for rows in content.values()))
         self.assertNotIn("已发(元)", content["个人统计"][0])
 
@@ -252,7 +254,7 @@ print(json.dumps({**result, "snapshot_called": snapshot_called}, ensure_ascii=Tr
             for row in rows:
                 self.assertTrue(all(cell["cellValue"]=={"text":""} for cell in row["values"][width:]))
         state = json.loads(self.state.read_text(encoding="utf-8"))
-        self.assertEqual(state["sheets"]["人员名单"]["columns"],1)
+        self.assertEqual(state["sheets"]["人员名单"]["columns"],2)
 
     def test_configured_timeout_empty_success_and_invalid_api_data(self):
         client = TencentClient({"client_id": "client", "open_id": "user", "access_token": "token"}, timeout=12)

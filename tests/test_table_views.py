@@ -10,7 +10,7 @@ from test_ledger import game, roster
 
 
 def player(name, reward="200.00", series_rate=0.5, game_rate=0.5, games=4):
-    return {"name": name, "reward": reward, "series": 2, "completed_series": 2,
+    return {"name": name, "game_ids": [], "reward": reward, "series": 2, "completed_series": 2,
             "series_wins": 1, "series_win_rate": series_rate,
             "games": games, "game_wins": 2, "game_win_rate": game_rate,
             "kills": 6, "deaths": 3, "assists": 8, "kda": 14 / 3,
@@ -24,6 +24,14 @@ def report(players):
 
 
 class TableViewTests(unittest.TestCase):
+    def test_roster_shows_explicit_game_ids_without_historical_aliases_or_internal_keys(self):
+        known = {**player("甲"), "id": "hidden-1", "accounts": ["历史截断…", "完整账号#12345", "另一个ID#67890"],
+                 "game_ids": ["完整账号#12345", "另一个ID#67890"]}
+        source = report([known, {**player("乙"), "accounts": ["旧简称"]}])
+        original = copy.deepcopy(source)
+        self.assertEqual(tables(source)["人员名单"], [["姓名", "游戏ID"], ["甲", "完整账号#12345\n另一个ID#67890"], ["乙", ""]])
+        self.assertEqual(source, original)
+
     def test_personal_statistics_put_series_first_and_drop_completed_count(self):
         source = report([player("甲")])
         original = copy.deepcopy(source)

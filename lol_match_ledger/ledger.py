@@ -20,6 +20,7 @@ class Ledger:
         try:
             self.db.execute("PRAGMA foreign_keys = ON")
             self.db.executescript(Path(__file__).with_name("schema.sql").read_text(encoding="utf-8"))
+            self._migrate_game_ids()
             self._migrate_metrics()
         except Exception:
             self.db.close()
@@ -33,6 +34,13 @@ class Ledger:
 
     def close(self) -> None:
         self.db.close()
+
+    def _migrate_game_ids(self):
+        if "is_game_id" in {row["name"] for row in self.db.execute("PRAGMA table_info(accounts)")}:
+            return
+        with self._write():
+            if "is_game_id" not in {row["name"] for row in self.db.execute("PRAGMA table_info(accounts)")}:
+                self.db.execute("ALTER TABLE accounts ADD COLUMN is_game_id INTEGER NOT NULL DEFAULT 0 CHECK(is_game_id IN (0, 1))")
 
     def _migrate_metrics(self):
         columns = {row["name"] for row in self.db.execute("PRAGMA table_info(performances)")}
@@ -93,14 +101,26 @@ class Ledger:
                 seen.add(player_id)
                 if self.db.execute("SELECT 1 FROM players WHERE name=? AND id<>?", (name, player_id)).fetchone():
                     raise LedgerError(f"姓名已属于另一人，请使用不同称呼：{name}")
+                if "previous_game_ids" in player:
+                    previous_ids = player["previous_game_ids"]
+                    if not isinstance(previous_ids, list):
+                        raise LedgerError("previous_game_ids 必须是数组")
+                    previous_keys = {text(value, "原游戏ID").casefold() for value in previous_ids}
+                    current_keys = {row[0] for row in self.db.execute(
+                        "SELECT key FROM accounts WHERE player_id=? AND is_game_id=1", (player_id,))}
+                    if previous_keys != current_keys:
+                        raise LedgerError("游戏 ID 已变化，请重新载入人员后再修改")
                 accounts = player.get("accounts", [])
                 if not isinstance(accounts, list):
                     raise LedgerError(f"{name} 的 accounts 必须是数组")
+                game_ids = player.get("game_ids", [])
+                if not isinstance(game_ids, list):
+                    raise LedgerError(f"{name} 的 game_ids 必须是数组")
                 self.db.execute("""
                     INSERT INTO players (id, name) VALUES (?, ?)
                     ON CONFLICT(id) DO UPDATE SET name=excluded.name
                 """, (player_id, name))
-                for account in accounts:
+                for account in accounts + game_ids:
                     account = text(account, "account")
                     key = account.casefold()
                     existing = self.db.execute("SELECT player_id FROM accounts WHERE key=?", (key,)).fetchone()
@@ -108,6 +128,10 @@ class Ledger:
                         raise LedgerError(f"账号已属于另一人：{account}")
                     self.db.execute("INSERT OR IGNORE INTO accounts (key, account, player_id) VALUES (?, ?, ?)",
                                     (key, account, player_id))
+                if "game_ids" in player:
+                    self.db.execute("UPDATE accounts SET is_game_id=0 WHERE player_id=?", (player_id,))
+                    self.db.executemany("UPDATE accounts SET is_game_id=1 WHERE key=? AND player_id=?",
+                                        [(text(account, "游戏ID").casefold(), player_id) for account in game_ids])
         return {"players_processed": len(players)}
 
     def _player(self, reference) -> dict:

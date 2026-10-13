@@ -32,7 +32,7 @@ def tables(report):
     for g in sorted(unique_games.values(), key=lambda g: (dates[g["series_id"]], g["series_id"], -g["game_number"]), reverse=True):
         image = {"image": g["source"]} if Path(g["source"]).suffix.casefold() in (".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp") else "未提供原图"
         games.append([dates[g["series_id"]], g["series_id"], g["game_number"], image])
-    roster = [["姓名"]] + [[p["name"]] for p in report["players"]]
+    roster = [["姓名", "游戏ID"]] + [[p["name"], "\n".join(p["game_ids"])] for p in report["players"]]
     return {"个人统计": players, "比赛记录": series, "小局明细": games, "人员名单": roster}
 
 

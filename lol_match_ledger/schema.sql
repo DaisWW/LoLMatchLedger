@@ -3,7 +3,8 @@ CREATE TABLE IF NOT EXISTS players (
 );
 CREATE TABLE IF NOT EXISTS accounts (
     key TEXT PRIMARY KEY, account TEXT NOT NULL,
-    player_id TEXT NOT NULL REFERENCES players(id)
+    player_id TEXT NOT NULL REFERENCES players(id),
+    is_game_id INTEGER NOT NULL DEFAULT 0 CHECK(is_game_id IN (0, 1))
 );
 CREATE TABLE IF NOT EXISTS series (
     id TEXT PRIMARY KEY, played_on TEXT NOT NULL,

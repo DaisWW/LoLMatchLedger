@@ -41,13 +41,14 @@
 
   <section id="people" class="card" hidden>
     <h2>人员登记</h2>
-    <p class="muted">按姓名或群内称呼登记，每人一次。重名请用不同称呼区分。游戏账号用于识别截图；改名或添加账号时选择已有人员。</p>
+    <p class="muted">按姓名或群内称呼登记，每人一次。重名请用不同称呼区分。游戏 ID 显示在人员名单，旧简称用于识别截图；改名或添加账号时选择已有人员。</p>
     <form id="people-form">
       <div class="grid">
         <label>登记方式<select id="person-select"><option value="new">＋ 登记新人员</option></select></label>
         <label>姓名 / 群内称呼<input id="person-name" required maxlength="100" placeholder="例如：小王"></label>
       </div>
-      <label class="spaced">游戏账号（选填，每行一个）<textarea id="person-accounts" rows="3" placeholder="AI 识别截图时使用，填写已确认的账号或昵称"></textarea></label>
+      <label class="spaced">游戏 ID（每行一个）<textarea id="person-game-ids" rows="3" placeholder="填写完整账号#编号，或已确认的昵称；不补猜缺失编号"></textarea></label>
+      <label class="spaced">截图识别账号（选填，每行一个）<textarea id="person-accounts" rows="3" placeholder="AI 识别截图时使用，旧简称和已确认别名继续保留"></textarea></label>
       <div class="actions"><button class="primary" type="submit">保存人员</button></div>
     </form>
     <h3>已登记人员</h3><div id="roster" class="table-wrap"></div>

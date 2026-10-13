@@ -41,6 +41,12 @@ class WebTests(unittest.TestCase):
     def test_cached_name_change_keeps_loaded_stable_reference_and_previous_name(self):
         self.run_case("cached-person-rename")
 
+    def test_game_id_list_escapes_display_and_preserves_separate_editor_values(self):
+        self.run_case("game-ids")
+
+    def test_game_id_change_rejects_cached_snapshot_and_keeps_person_draft(self):
+        self.run_case("game-ids-stale")
+
     def test_statistics_layout_ranking_and_series_rosters_match_shared_views(self):
         self.run_case("statistics")
 

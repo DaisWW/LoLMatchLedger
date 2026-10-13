@@ -56,7 +56,7 @@ function options(element, entries, placeholder, selected = element.value) {
 }
 function table(id, headings, rows) {
   $(id).innerHTML = rows.length ? "<table><thead><tr>" + headings.map(h => "<th>" + esc(h) + "</th>").join("") + "</tr></thead><tbody>" +
-    rows.map(row => "<tr>" + row.map(cell => "<td>" + esc(cell) + "</td>").join("") + "</tr>").join("") + "</tbody></table>" : "<p class='muted'>还没有记录。</p>";
+    rows.map(row => "<tr>" + row.map(cell => "<td>" + esc(cell).replace(/\n/g, "<br>") + "</td>").join("") + "</tr>").join("") + "</tbody></table>" : "<p class='muted'>还没有记录。</p>";
 }
 function playerOptions() {
   return state.report.players.map(p => [p.name, p.name]);
@@ -89,7 +89,7 @@ async function reload() {
   table("series-stats", ["比赛", "日期", "赛制", "A队队员", "B队队员", "A胜局", "B胜局", "胜方"], [...series].reverse().map(s =>
     [s.id, s.played_on, s.format, members(s, s.team_a), members(s, s.team_b), s.score_a, s.score_b,
       s.winner === s.team_a ? "A队" : s.winner === s.team_b ? "B队" : ""]));
-  table("roster", ["姓名"], players.map(p => [p.name]));
+  table("roster", ["姓名", "游戏ID"], players.map(p => [p.name, p.game_ids.join("\n")]));
   options($("person-select"), [["new", "＋ 登记新人员"], ...players.map(p => ["person:" + state.player_refs[p.name], p.name])], "请选择", $("person-select").value || "new");
   const matches = [...series].reverse();
   const label = s => s.id + " · " + s.team_a + " " + s.score_a + ":" + s.score_b + " " + s.team_b + (s.winner ? " · 已结束" : "");
@@ -105,8 +105,9 @@ async function reload() {
 }
 function preparePerson() {
   const person = state.report.players.find(p => "person:" + state.player_refs[p.name] === $("person-select").value);
-  personRef = person ? {id:state.player_refs[person.name], previous_name:person.name} : undefined;
+  personRef = person ? {id:state.player_refs[person.name], previous_name:person.name, previous_game_ids:[...person.game_ids]} : undefined;
   $("person-name").value = person?.name || "";
+  $("person-game-ids").value = person?.game_ids.join("\n") || "";
   $("person-accounts").value = person?.accounts.join("\n") || "";
 }
 function gameEntries(series) {
@@ -229,8 +230,10 @@ $("sync").addEventListener("click", () => action(async () => {
 $("people-form").addEventListener("submit", async event => {
   event.preventDefault();
   if (busy || !$("person-select").value) return;
-  const person = {...personRef, name:$("person-name").value.trim(), accounts:$("person-accounts").value.split(/\r?\n/).map(a => a.trim()).filter(Boolean)};
-  if (personRef && !await confirmAction("保存“" + person.previous_name + "”的姓名及账号？旧账号会继续保留。")) return;
+  const person = {...personRef, name:$("person-name").value.trim(),
+    game_ids:$("person-game-ids").value.split(/\r?\n/).map(a => a.trim()).filter(Boolean),
+    accounts:$("person-accounts").value.split(/\r?\n/).map(a => a.trim()).filter(Boolean)};
+  if (personRef && !await confirmAction("保存“" + person.previous_name + "”的姓名、游戏 ID 及识别账号？旧识别账号会继续保留。")) return;
   action(async () => {
     await api("players", {players:[person]});
     await reload();

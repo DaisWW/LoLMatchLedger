@@ -40,6 +40,9 @@ const context = vm.createContext({
     assert.equal(options.headers["X-Ledger-Token"], "test-token");
     if (options.method === "POST") writes.push({url, body: options.body});
     if (url === "/api/import") return {ok:true, json:async () => ({ok:true,games:[{status:"created"}]})};
+    if (url === "/api/players" && process.argv[2] === "game-ids-stale") {
+      return {ok:false,json:async () => ({ok:false,error:"游戏ID已变化，请重新读取人员信息"})};
+    }
     return {ok: true, json: async () => ({ok: true, ...structuredClone(server)})};
   }
 });
@@ -55,7 +58,7 @@ const selectPerson = async value => {
   await element("person-select").fire("change");
 };
 const statPlayer = (name, reward="200.00", seriesRate=0.5, gameRate=0.5, games=4) =>
-  ({name,accounts:[],reward,series:2,series_wins:1,series_win_rate:seriesRate,games,game_wins:2,
+  ({name,accounts:[],game_ids:[],reward,series:2,series_wins:1,series_win_rate:seriesRate,games,game_wins:2,
     game_win_rate:gameRate,kills:6,deaths:3,assists:8,kda:14/3,
     avg_kills:6/games,avg_deaths:3/games,avg_assists:8/games,avg_rating:null,
     winner_mvp:null,loser_mvp:null,mvp_rate:null});
@@ -71,8 +74,12 @@ async function run() {
     server.report.players = [{...statPlayer("new"),accounts:["Original"]}];
     server.player_refs = {new:"new"};
   } else if (process.argv[2] === "cached-person-rename") {
-    server.report.players = [{...statPlayer("原姓名"),accounts:["Original"]}];
+    server.report.players = [{...statPlayer("原姓名"),accounts:["Original"],game_ids:["原账号#11111"]}];
     server.player_refs = {原姓名:"stable-person"};
+  } else if (["game-ids", "game-ids-stale"].includes(process.argv[2])) {
+    server.report.players = [{...statPlayer("甲"),accounts:["旧简称", "完整账号#12345", "<img onerror=alert(1)>#67890"],
+      game_ids:["完整账号#12345", "<img onerror=alert(1)>#67890"]}, statPlayer("乙")];
+    server.player_refs = {甲:"hidden-1",乙:"hidden-2"};
   } else if (process.argv[2] === "statistics") {
     server.report.players = [statPlayer("game-low","200",0.5,0.4,10), statPlayer("reward-low","99.99",1,1,30),
       statPlayer("few-games","200.0",0.5,0.5,3),statPlayer("series-low","200.00",0.4,1,20),
@@ -146,13 +153,13 @@ async function run() {
       await submission;
       await flush();
       const saved=JSON.parse(writes.find(w=>w.url==="/api/players").body).players[0];
-      assert.deepEqual(saved,{id:"new",previous_name:"new",name:"新称呼",accounts:["Original"]});
+      assert.deepEqual(saved,{id:"new",previous_name:"new",previous_game_ids:[],name:"新称呼",accounts:["Original"],game_ids:[]});
       await selectPerson("new");
       element("person-name").value="新人";
       await element("people-form").fire("submit");
       await flush();
       const created=JSON.parse(writes.filter(w=>w.url==="/api/players")[1].body).players[0];
-      assert.deepEqual(created,{name:"新人",accounts:[]});
+      assert.deepEqual(created,{name:"新人",accounts:[],game_ids:[]});
       return;
     }
     case "cached-person-rename": {
@@ -160,6 +167,7 @@ async function run() {
       element("person-name").value="草稿姓名";
       element("person-accounts").value="DraftAccount";
       server.report.players[0].name="服务器新姓名";
+      server.report.players[0].game_ids=["AI新账号#22222"];
       server.report.players.push(statPlayer("原姓名"));
       server.player_refs={服务器新姓名:"stable-person",原姓名:"different-person"};
       await refresh();
@@ -171,7 +179,55 @@ async function run() {
       await submission;
       await flush();
       const saved=JSON.parse(writes.find(w=>w.url==="/api/players").body).players[0];
-      assert.deepEqual(saved,{id:"stable-person",previous_name:"原姓名",name:"草稿姓名",accounts:["DraftAccount"]});
+      assert.deepEqual(saved,{id:"stable-person",previous_name:"原姓名",previous_game_ids:["原账号#11111"],name:"草稿姓名",
+        accounts:["DraftAccount"],game_ids:["原账号#11111"]});
+      return;
+    }
+    case "game-ids": {
+      assert.deepEqual(renderedRows("roster")[0],["姓名","游戏ID"]);
+      assert.match(element("roster").innerHTML,/完整账号#12345<br>&lt;img onerror=alert\(1\)&gt;#67890/);
+      assert.doesNotMatch(element("roster").innerHTML,/<img|hidden-|旧简称/);
+      assert.deepEqual(renderedRows("roster")[2],["乙",""]);
+      await selectPerson("person:hidden-1");
+      assert.equal(element("person-game-ids").value,"完整账号#12345\n<img onerror=alert(1)>#67890");
+      assert.match(element("person-accounts").value,/旧简称/);
+      element("person-game-ids").value=" 新账号#11111 \r\n\r\n已确认昵称 ";
+      await refresh();
+      assert.equal(element("person-game-ids").value," 新账号#11111 \r\n\r\n已确认昵称 ");
+      const submission=element("people-form").fire("submit");
+      element("confirm-action").fire("click");
+      await submission;
+      await flush();
+      const saved=JSON.parse(writes.find(w=>w.url==="/api/players").body).players[0];
+      assert.deepEqual(saved.game_ids,["新账号#11111","已确认昵称"]);
+      assert.deepEqual(saved.previous_game_ids,["完整账号#12345","<img onerror=alert(1)>#67890"]);
+      assert.deepEqual(saved.accounts,["旧简称","完整账号#12345","<img onerror=alert(1)>#67890"]);
+      assert.equal(element("person-game-ids").value,"");
+      server.report.players[0].game_ids=saved.game_ids;
+      await refresh();
+      await selectPerson("person:hidden-1");
+      assert.equal(element("person-game-ids").value,"新账号#11111\n已确认昵称");
+      await selectPerson("person:hidden-2");
+      assert.equal(element("person-game-ids").value,"");
+      return;
+    }
+    case "game-ids-stale": {
+      await selectPerson("person:hidden-1");
+      element("person-game-ids").value="草稿账号#33333";
+      server.report.players[0].game_ids=["AI新账号#22222"];
+      await refresh();
+      assert.equal(element("person-game-ids").value,"草稿账号#33333");
+      const submission=element("people-form").fire("submit");
+      element("confirm-action").fire("click");
+      await submission;
+      await flush();
+      const saved=JSON.parse(writes.find(w=>w.url==="/api/players").body).players[0];
+      assert.deepEqual(saved.previous_game_ids,["完整账号#12345","<img onerror=alert(1)>#67890"]);
+      assert.deepEqual(saved.game_ids,["草稿账号#33333"]);
+      assert.equal(element("person-game-ids").value,"草稿账号#33333");
+      assert.equal(element("person-select").value,"person:hidden-1");
+      assert.match(element("message").textContent,/游戏ID已变化/);
+      assert.equal(element("message").className,"notice error");
       return;
     }
     case "statistics": {

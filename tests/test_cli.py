@@ -55,7 +55,7 @@ class CliTests(unittest.TestCase):
         self.run_cli("series", "examples/series.json")
         before = self.run_cli("context", "--series", "demo-bo3")
         self.assertEqual((before["next_game"], before["games"]), (1, []))
-        self.assertEqual(set(before["players"][0]), {"name", "accounts"})
+        self.assertEqual(set(before["players"][0]), {"name", "accounts", "game_ids"})
         self.run_cli("import", "examples/games.json")
         context = self.run_cli("context", "--series", "demo-bo3")
         self.assertIsNone(context["next_game"])
