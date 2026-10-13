@@ -1,0 +1,100 @@
+import copy
+import tempfile
+import unittest
+from pathlib import Path
+
+from lol_match_ledger.ledger import Ledger
+from lol_match_ledger.reports import public_report
+from lol_match_ledger.tencent.tables import tables
+from test_ledger import game, roster
+
+
+def player(name, reward="200.00", series_rate=0.5, game_rate=0.5, games=4):
+    return {"name": name, "reward": reward, "series": 2, "completed_series": 2,
+            "series_wins": 1, "series_win_rate": series_rate,
+            "games": games, "game_wins": 2, "game_win_rate": game_rate,
+            "kills": 6, "deaths": 3, "assists": 8, "kda": 14 / 3}
+
+
+def report(players):
+    return {"players": players, "series": [], "games": [], "rewards": []}
+
+
+class TableViewTests(unittest.TestCase):
+    def test_personal_statistics_put_series_first_and_drop_completed_count(self):
+        source = report([player("甲")])
+        original = copy.deepcopy(source)
+        rows = tables(source)["个人统计"]
+        self.assertEqual(rows[0], ["姓名", "奖金(元)", "参赛场次", "系列赛胜场", "系列赛胜率(%)",
+                                   "出场局数", "小局胜场", "小局胜率(%)", "击杀", "死亡", "助攻", "累计KDA"])
+        self.assertEqual(rows[1], ["甲", 200.0, 2, 1, 50.0, 4, 2, 50.0, 6, 3, 8, 4.67])
+        self.assertEqual(source, original)
+
+    def test_rank_uses_amount_then_series_rate_then_game_rate_then_appearances(self):
+        source = report([
+            player("小局率低", game_rate=0.4, games=10),
+            player("奖金少", reward="99.99", series_rate=1, game_rate=1, games=30),
+            player("场次少", games=3),
+            player("系列率低", series_rate=0.4, game_rate=1, games=20),
+            player("场次多", games=5),
+            player("奖金多", reward="1000.00", series_rate=0, game_rate=0, games=1),
+        ])
+        original = copy.deepcopy(source)
+        expected = ["奖金多", "场次多", "场次少", "小局率低", "系列率低", "奖金少"]
+        self.assertEqual([row[0] for row in tables(source)["个人统计"][1:]], expected)
+        self.assertEqual(source, original)
+        source["players"].reverse()
+        self.assertEqual([row[0] for row in tables(source)["个人统计"][1:]], expected)
+
+    def test_equal_numeric_amounts_use_rates_and_names_for_stable_ties(self):
+        source = report([
+            player("B", reward="200.00"),
+            player("C", reward="200.0", series_rate=0.6),
+            player("A", reward="200"),
+            player("更少", reward="9.00", series_rate=1),
+            player("较多", reward="100.00", series_rate=0),
+        ])
+        self.assertEqual([row[0] for row in tables(source)["个人统计"][1:]], ["C", "A", "B", "较多", "更少"])
+
+    def test_unavailable_rates_sort_after_zero_and_remain_blank(self):
+        source = report([
+            player("无系列率", series_rate=None, game_rate=1, games=20),
+            player("无小局率", series_rate=0, game_rate=None, games=30),
+            player("小局零", series_rate=0, game_rate=0, games=2),
+            player("高奖金无率", reward="201", series_rate=None, game_rate=None, games=0),
+        ])
+        source["players"][-1]["kda"] = None
+        rows = tables(source)["个人统计"][1:]
+        self.assertEqual([row[0] for row in rows], ["高奖金无率", "小局零", "无小局率", "无系列率"])
+        self.assertEqual((rows[0][4], rows[0][7], rows[0][11]), ("", "", ""))
+        self.assertEqual((rows[1][4], rows[1][7]), (0, 0))
+
+    def test_series_rosters_include_substitutes_and_winners_follow_fixed_ab_mapping(self):
+        with tempfile.TemporaryDirectory() as directory, Ledger(Path(directory) / "ledger.sqlite3") as ledger:
+            ledger.import_players(roster())
+            ledger.add_series({"id": "s1", "date": "2026-10-12", "format": "BO3", "teams": ["甲队", "乙队"]})
+            ledger.add_series({"id": "s2", "date": "2026-10-13", "format": "BO3", "teams": ["乙队", "甲队"]})
+            ledger.add_series({"id": "s3", "date": "2026-10-14", "format": "BO3", "teams": ["乙队", "甲队"]})
+            second = game(2, "乙队")
+            second["players"][0]["account"] = "Account10"
+            ledger.import_games([game(), second, game(3), game(1, series_id="s2"), game(2, series_id="s2"),
+                                 game(1, series_id="s3")])
+            internal = ledger.report()
+            original = copy.deepcopy(internal)
+            content = tables(internal)
+            self.assertEqual(content, tables(public_report(internal)))
+            self.assertEqual(internal, original)
+        rows = content["比赛记录"]
+        self.assertEqual(rows[0], ["比赛ID", "日期", "赛制", "A队队员", "B队队员", "A胜局", "B胜局", "胜方"])
+        indexed = {row[0]: row for row in rows[1:]}
+        self.assertEqual(indexed["s1"][3], "、".join(sorted(f"选手{i}" for i in [0, 1, 2, 3, 4, 10])))
+        self.assertEqual(indexed["s1"][4], "、".join(sorted(f"选手{i}" for i in range(5, 10))))
+        self.assertEqual(indexed["s1"][5:], [2, 1, "A队"])
+        self.assertEqual(indexed["s2"][3], indexed["s1"][4])
+        self.assertEqual(indexed["s2"][4], "、".join(sorted(f"选手{i}" for i in range(5))))
+        self.assertEqual(indexed["s2"][5:], [0, 2, "B队"])
+        self.assertEqual(indexed["s3"][5:], [0, 1, ""])
+
+
+if __name__ == "__main__":
+    unittest.main()

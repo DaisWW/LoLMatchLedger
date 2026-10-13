@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LOL 比赛账本 · 录入台</title>
+  <meta id="ledger-token" name="ledger-token" content="__LEDGER_TOKEN__">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header>
+  <div class="header-row">
+    <div><h1>LOL 比赛账本</h1><p>战绩、系列赛与奖金，一处录入。</p></div>
+    <div class="actions"><button id="refresh" type="button">刷新统计</button><button id="sync" type="button">同步腾讯</button></div>
+  </div>
+</header>
+<main>
+  <div class="notice"><span id="tencent-status">正在读取账本…</span> <a id="shared-link" target="_blank" rel="noopener noreferrer" hidden>打开共享表格 ↗</a></div>
+  <div id="message" class="notice" role="status" aria-live="polite" hidden></div>
+  <nav aria-label="录入导航">
+    <button type="button" data-tab="overview" aria-current="page">统计总览</button>
+    <button type="button" data-tab="people">人员登记</button>
+    <button type="button" data-tab="matches">新建比赛</button>
+    <button type="button" data-tab="games">录入小局</button>
+    <button type="button" data-tab="rewards">奖金登记</button>
+  </nav>
+
+  <section id="overview" class="card">
+    <h2>统计总览</h2>
+    <p class="muted">首次使用：登记双方选手 → 新建 BO3 / BO5 → 逐局填写战绩 → 整场结束后登记奖金 → 同步腾讯。</p>
+    <div class="metrics">
+      <div class="metric"><small>比赛场次</small><strong id="series-count">0</strong></div>
+      <div class="metric"><small>已录小局</small><strong id="game-count">0</strong></div>
+      <div class="metric"><small>累计奖金（元）</small><strong id="reward-total">0.00</strong></div>
+    </div>
+    <h3>个人统计</h3><div id="player-stats" class="table-wrap"></div>
+    <p class="muted">KDA =（总击杀 + 总助攻）/ 总死亡。系列赛胜率只统计已结束的比赛；替补出场过也计入参赛场次。</p>
+    <h3>比赛记录</h3><div id="series-stats" class="table-wrap"></div>
+  </section>
+
+  <section id="people" class="card" hidden>
+    <h2>人员登记</h2>
+    <p class="muted">按姓名或群内称呼登记，每人一次。重名请用不同称呼区分。游戏账号用于识别截图；改名或添加账号时选择已有人员。</p>
+    <form id="people-form">
+      <div class="grid">
+        <label>登记方式<select id="person-select"><option value="new">＋ 登记新人员</option></select></label>
+        <label>姓名 / 群内称呼<input id="person-name" required maxlength="100" placeholder="例如：小王"></label>
+      </div>
+      <label class="spaced">游戏账号（选填，每行一个）<textarea id="person-accounts" rows="3" placeholder="AI 识别截图时使用，填写已确认的账号或昵称"></textarea></label>
+      <div class="actions"><button class="primary" type="submit">保存人员</button></div>
+    </form>
+    <h3>已登记人员</h3><div id="roster" class="table-wrap"></div>
+  </section>
+
+  <section id="matches" class="card" hidden>
+    <h2>新建一场比赛</h2>
+    <p class="muted">一场包含多局。双方队名在这场比赛内固定，游戏红蓝方交换时仍使用原队名。</p>
+    <form id="series-form">
+      <div class="grid">
+        <label>比赛名称 / 唯一编号<input id="series-id" required placeholder="例如：周末友谊赛-001"></label>
+        <label>日期<input id="series-date" type="date" required></label>
+        <label>赛制<select id="series-format"><option value="BO3">BO3 · 先赢 2 局</option><option value="BO5">BO5 · 先赢 3 局</option></select></label>
+        <div></div>
+        <label>队伍 A<input id="team-a" required placeholder="例如：甲队"></label>
+        <label>队伍 B<input id="team-b" required placeholder="例如：乙队"></label>
+      </div>
+      <div class="actions"><button class="primary" type="submit">建立比赛，去录入第 1 局</button></div>
+    </form>
+  </section>
+
+  <section id="games" class="card" hidden>
+    <h2>录入小局</h2>
+    <form id="game-form">
+      <label>选择比赛<select id="game-series" required><option value="">请先新建比赛</option></select></label>
+      <fieldset id="game-fields" disabled hidden>
+        <div class="grid">
+          <label>小局<select id="game-select" required></select></label>
+          <label>本局胜方<select id="game-winner" required></select></label>
+        </div>
+        <p class="muted" id="game-hint"></p>
+        <div class="table-wrap"><table class="game-table">
+          <thead><tr><th>固定队名</th><th>姓名</th><th>英雄</th><th>击杀 K</th><th>死亡 D</th><th>助攻 A</th></tr></thead>
+          <tbody id="game-rows"></tbody>
+        </table></div>
+        <label class="spaced">来源 / 备注<input id="game-source" required value="人工录入" placeholder="人工录入，或对应截图文件名"></label>
+        <details id="screenshot-data" class="spaced" hidden>
+          <summary>查看截图原始数据</summary>
+          <p id="screenshot-summary" class="muted"></p>
+          <div id="screenshot-teams" class="table-wrap"></div>
+          <div id="screenshot-players" class="table-wrap"></div>
+          <p class="muted">保留截图显示值；k 为原图的近似单位，目标计数按画面顺序记录。原图位置见来源。</p>
+        </details>
+        <div class="actions field-actions"><button id="save-game" class="primary" type="submit">保存小局</button><button id="reload-game" type="button" hidden>重新载入小局</button><button id="delete-game" class="danger" type="button" hidden>撤销此局</button></div>
+      </fieldset>
+    </form>
+  </section>
+
+  <section id="rewards" class="card" hidden>
+    <h2>奖金登记</h2>
+    <p class="muted">整场结束后，给实际参赛的人登记奖金。每次保存更新该人的完整金额；口述金额默认指每人奖金。</p>
+    <form id="reward-form">
+      <div class="grid">
+        <label>已结束比赛<select id="reward-series" required><option value="">暂无已结束比赛</option></select></label>
+        <label>参赛人员<select id="reward-player" required><option value="">请先选择比赛</option></select></label>
+        <label>个人奖金（元）<input id="reward-amount" type="number" min="0" step="0.01" required placeholder="30.00"></label>
+      </div>
+      <div class="actions"><button id="save-reward" class="primary" type="submit">保存奖金</button><button id="delete-reward" class="danger" type="button" hidden>撤销这笔奖金</button></div>
+    </form>
+    <h3>这场比赛的奖金</h3><div id="reward-list" class="table-wrap"></div>
+    <p class="muted">这里只记录奖金金额，不跟踪发放状态，不执行转账。</p>
+  </section>
+  <p class="muted">录入后已保存在本机。腾讯接入完成后，点击“同步腾讯”更新朋友看到的统计。保持启动窗口打开即可使用录入台。</p>
+</main>
+<dialog id="confirmation" aria-labelledby="confirmation-title" aria-describedby="confirmation-text">
+  <h2 id="confirmation-title">核对操作</h2>
+  <p id="confirmation-text"></p>
+  <div class="actions"><button id="cancel-action" type="button">取消</button><button id="confirm-action" class="primary" type="button">确认并继续</button></div>
+</dialog>
+<script src="/static/app.js" nonce="__LEDGER_TOKEN__" defer></script>
+</body>
+</html>

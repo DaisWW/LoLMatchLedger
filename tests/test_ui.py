@@ -6,11 +6,13 @@ import unittest
 import urllib.error
 import urllib.request
 from pathlib import Path
-from types import SimpleNamespace
 from unittest.mock import patch
 
-from lol_match_ledger.ledger import Ledger, LedgerError
-from lol_match_ledger.ui import create_server
+from lol_match_ledger.app import Application
+from lol_match_ledger.config import Settings
+from lol_match_ledger.errors import LedgerError
+from lol_match_ledger.ledger import Ledger
+from lol_match_ledger.web.server import create_server
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,15 +22,15 @@ class UiTests(unittest.TestCase):
     def setUp(self):
         self.directory = tempfile.TemporaryDirectory()
         path = Path(self.directory.name)
-        self.args = SimpleNamespace(db=path / "ledger.sqlite3", credentials=path / "missing.json",
-                                    target=path / "target.json", port=0)
+        self.args = Settings(db=path / "ledger.sqlite3", credentials=path / "missing.json",
+                             target=path / "target.json", port=0)
         self.server = create_server(self.args)
         self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
         self.thread.start()
         self.url = f"http://127.0.0.1:{self.server.server_port}"
         with urllib.request.urlopen(self.url + "/", timeout=5) as response:
             self.page = response.read().decode("utf-8")
-        self.token = re.search(r'const TOKEN = "([^"]+)";', self.page)[1]
+        self.token = re.search(r'<meta id="ledger-token" name="ledger-token" content="([^"]+)"', self.page)[1]
 
     def tearDown(self):
         self.server.shutdown()
@@ -61,16 +63,19 @@ class UiTests(unittest.TestCase):
         games = self.demo("games")
         result = self.request("import", {"games": games})
         self.assertEqual(result["series"][0]["winner"], "甲队")
-        reward = {"series_id": "demo-bo3", "player_id": "p01", "amount": "30.00", "paid": "10.00"}
+        reward = {"series_id": "demo-bo3", "name": "小王", "amount": "30.00"}
+        self.assertIn("paid", self.request("reward", {**reward, "paid": "10.00"}, expected=400)["error"])
         self.request("reward", reward)
         ledger = Ledger(self.args.db)
         try:
-            ledger.import_players({"players": [{"id": "p01", "name": "小王", "accounts": ["新的账号"]}]})
-            player = next(p for p in ledger.report()["players"] if p["id"] == "p01")
-            self.assertEqual((player["games"], player["kda"], player["unpaid"]), (3, 5, "20.00"))
+            ledger.import_players({"players": [{"name": "小王", "accounts": ["新的账号"]}]})
+            player = next(p for p in ledger.report()["players"] if p["name"] == "小王")
+            self.assertEqual((player["games"], player["kda"], player["reward"]), (3, 5, "30.00"))
         finally:
             ledger.close()
-        self.assertIn("新的账号", self.request("state")["report"]["players"][0]["accounts"])
+        player = next(p for p in self.request("state")["report"]["players"] if p["name"] == "小王")
+        self.assertNotIn("id", player)
+        self.assertIn("新的账号", player["accounts"])
         self.assertTrue(all(g["status"] == "unchanged" for g in self.request("import", {"games": games})["games"]))
         changed = games[0]
         changed["players"][0]["kills"] += 1
@@ -90,18 +95,66 @@ class UiTests(unittest.TestCase):
         self.assertEqual(self.request("state")["report"]["games"], [])
         self.assertIn("布尔", self.request("import", {"games": games, "replace": "false"}, expected=400)["error"])
 
+    def test_name_only_human_entry_needs_no_id_or_game_account(self):
+        people = self.demo("players")["players"]
+        self.request("players", {"players":[{"name":p["name"]} for p in people]})
+        self.request("series", self.demo("series"))
+        names = {a:p["name"] for p in people for a in p["accounts"]}
+        games = self.demo("games")
+        for game in games:
+            for row in game["players"]:
+                row["name"] = names[row.pop("account")]
+        self.request("import", {"games":games})
+        result = self.request("reward", {"series_id":"demo-bo3","name":"小王","amount":"30.00"})
+        self.assertEqual(result["name"],"小王")
+        self.assertNotIn("player_id",result)
+        self.assertIn("选填",self.page)
+
+    def test_state_returns_edit_references_separately_and_rejects_cached_rename(self):
+        self.request("players", {"players": [{"id": "new", "name": "new", "accounts": ["Original"]}]})
+        loaded = self.request("state")
+        self.assertEqual(loaded["player_refs"], {"new": "new"})
+        self.assertNotIn("id", loaded["report"]["players"][0])
+        cached = {"id": loaded["player_refs"]["new"], "previous_name": "new", "name": "草稿姓名",
+                  "accounts": ["Draft"]}
+        with Ledger(self.args.db) as ledger:
+            ledger.import_players({"players": [{"id": "new", "previous_name": "new", "name": "已改名"},
+                                               {"id": "other", "name": "new"}]})
+        self.assertIn("已变化", self.request("players", {"players": [cached]}, expected=400)["error"])
+        current = self.request("state")
+        self.assertEqual(current["player_refs"], {"已改名": "new", "new": "other"})
+        names = {p["name"]: p for p in current["report"]["players"]}
+        self.assertEqual(names["已改名"]["accounts"], ["Original"])
+        self.assertEqual(names["new"]["accounts"], [])
+        app = Application(self.args)
+        self.assertNotIn("player_refs", app.execute("report"))
+        self.assertNotIn("player_refs", app.execute("context"))
+        self.request("players", {"players": [{**cached, "previous_name": "已改名"}]})
+        self.assertEqual(self.request("state")["player_refs"], {"草稿姓名": "new", "new": "other"})
+
     def test_missing_tencent_authorization_and_sync_failure_preserve_saved_data(self):
         self.seed()
         self.request("import", {"games": self.demo("games")})
         self.assertFalse(self.request("state")["tencent"]["configured"])
         result = self.request("sync", {}, expected=400)
         self.assertIn("腾讯授权", result["error"])
-        with patch("lol_match_ledger.ui.publish", side_effect=LedgerError("网络中断")):
+        with patch("lol_match_ledger.app.Application._publish", side_effect=LedgerError("网络中断")):
             self.assertEqual(self.request("sync", {}, expected=400)["error"], "网络中断")
         self.assertEqual(len(self.request("state")["report"]["games"]), 30)
-        with patch("lol_match_ledger.ui.publish", return_value={"synced": True}) as publish:
+        with patch("lol_match_ledger.app.Application._publish", return_value={"synced": True}) as publish:
             self.assertTrue(self.request("sync", {})["synced"])
-            self.assertEqual(publish.call_args.args[0], self.args)
+            publish.assert_called_once()
+
+    def test_external_assets_and_content_security_policy(self):
+        self.assertIn('src="/static/app.js"', self.page)
+        self.assertIn(f'nonce="{self.token}"', self.page)
+        self.assertNotIn("<style>", self.page)
+        for path, content_type in (("app.js", "text/javascript"), ("styles.css", "text/css")):
+            with urllib.request.urlopen(self.url + "/static/" + path, timeout=5) as response:
+                self.assertEqual(response.headers.get_content_type(), content_type)
+                self.assertIn(f"script-src 'nonce-{self.token}'", response.headers["Content-Security-Policy"])
+                self.assertIn("style-src 'self'", response.headers["Content-Security-Policy"])
+                self.assertTrue(response.read())
 
     def test_loopback_access_requires_page_token_and_same_origin(self):
         self.assertIn("人员登记", self.page)

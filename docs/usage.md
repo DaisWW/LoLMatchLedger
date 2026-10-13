@@ -1,0 +1,134 @@
+# 使用说明
+
+## 启动与人工录入
+
+安装 Python 3.11+。在仓库根目录执行 `python -m lol_match_ledger ui`，或 Windows 双击 `start-ui.bat`。保持命令窗口打开；按 Ctrl+C 停止。网页只供本机操作，朋友通过腾讯共享表格查看。
+
+1. **人员登记**：填写姓名或群内称呼，重名用不同称呼区分，无需人员 ID。游戏账号选填，给 AI 识别截图时补充；多个账号每行一个。改名或加账号时选原人员，历史记录继续归属于此人。
+2. **新建比赛**：填写唯一编号、日期、BO3 / BO5 和两个固定队名。换红蓝方时仍用原队名。
+3. **录入小局**：双方按姓名各选 5 人，填写英雄、K / D / A、胜方和来源。上局人员可沿用核对，数字不会自动补 0。
+4. **奖金登记**：比赛结束后，给指定的实际参赛者填写个人奖金。口述金额默认每人金额；每次保存更新完整金额，不追加一笔，不追踪发放状态。
+5. **同步腾讯**：完成接入后点击同步，成功才表示共享表格已经更新。
+
+选择已录小局可查看和更正。更正、撤销小局及撤销奖金需确认。撤销必须保持局数连续；有奖金时，先撤销受影响奖金，再调整战绩。
+
+AI 录入后点“刷新统计”即可。刷新统计保留小局草稿；对应比赛或小局变化时暂停保存和撤销，核对后点“重新载入小局”并确认。浏览器整页刷新、关闭网页或重新选择小局会丢失尚未保存的内容。
+
+AI 录入的 PNG 原图按日期保存在 `screenshots/`，来源写在对应小局中。同步会将原始图片直接上传到腾讯“小局明细”，每局一张，显示日期、比赛编号和局数；最新日期在上，同日按局数排列。图片只调整展示尺寸，不压缩原文件。人工录入未提供原图时显示“未提供原图”。本地网页仍可展开原始数据核对时间、时长、经济、伤害、评分和队伍统计。
+
+## 配置
+
+无需配置也能使用。需要调整时执行 `Copy-Item config.example.toml config.toml`，然后编辑。
+
+| 参数 | 默认值 | 用途 |
+| --- | --- | --- |
+| `ledger.path` | `data/ledger.sqlite3` | 本地账本 |
+| `ledger.timeout` | `5.0` | SQLite 等待其他写入完成的秒数 |
+| `web.port` | `8765` | 本机网页端口；0 表示自动分配 |
+| `tencent.credentials` | `.secrets/tencent.json` | 授权文件路径 |
+| `tencent.target` | `data/tencent-target.json` | 目标表格 ID 和链接 |
+| `tencent.timeout` | `30.0` | 每个 HTTP 请求的超时秒数 |
+
+优先级：默认值 < 配置文件 < 命令行参数。默认查找当前目录 `config.toml`；也可通过 `--config` 指定。配置中的所有路径，包括未修改的默认路径，都相对配置文件目录；命令行路径和输入 JSON 路径相对当前目录。超时必须为有限正数，端口为 0–65535 的整数；未知配置项会报错，避免拼写错误被忽略。
+
+```powershell
+python -m lol_match_ledger --config config.toml ui
+python -m lol_match_ledger --db data/season.sqlite3 ui --port 8766
+```
+
+`--config`、`--db`、`--credentials`、`--target` 放在子命令前。网页与 AI 使用相同配置或同一 `--db`。同步状态自动保存到目标配置旁边；默认是 `tencent-sync.json`，自定义 `season.json` 则是 `season-sync.json`。配置中不放令牌或 Client Secret。
+
+## AI 与命令行
+
+把截图、比赛编号、赛制、固定队名、小局编号和胜方交给 AI，首次还需提供真人与账号映射。执行规则见 [AI 录入说明](ai-entry.md)。AI 不确定的账号、数字和奖金由你核对。
+
+| 操作 | 命令（前缀均为 `python -m lol_match_ledger`） |
+| --- | --- |
+| 读取人员与比赛 | `context` |
+| 读取某场比赛及完整已录小局 | `context --series MATCH_ID` |
+| 登记人员 / 增加账号 | `players input/players.json` |
+| 新建比赛 | `series input/series.json` |
+| 录入小局或整批小局 | `import input/games.json` |
+| 明确更正小局 / 来源 | `import input/corrected.json --replace` |
+| 撤销小局 | `delete-game MATCH_ID 3` |
+| 更新完整奖金金额 | `reward MATCH_ID "姓名" 30.00` |
+| 撤销奖金 | `delete-reward MATCH_ID "姓名"` |
+| 查看完整统计 / 摘要 | `report` / `report --summary` |
+| 离线预览共享表格 | `sync-preview` |
+| 发布完整统计 | `sync` |
+
+`import` 和 `reward` 可加 `--sync`。重复小局跳过，战绩冲突必须明确 `--replace`；整批失败全部回滚。来源或账号别名变化不算新小局；只改来源也需 `--replace`，普通重复导入保留原来源。
+
+奖金只登记每人金额；不使用 `--paid`，不显示已发或待发。人员和比赛格式参考 `examples/players.json`、`examples/series.json`，小局参考 `examples/games.json`。
+
+人员 JSON 使用 `{"players":[{"name":"小王","accounts":["游戏账号#12345"]}]}`，`accounts` 可省略。再次用同一姓名登记只补充账号；改名使用 `{"previous_name":"小王","name":"王哥"}`，放在 `players` 数组内。重名会报错，不会把两个人自动合并。
+
+`context` 和 `report` 使用姓名，不显示内部人员键。腾讯四张子表均不显示人员 ID，人员名单只列姓名；账号对应关系保留在本地。AI 改名前重新读取 `context`，网页编辑自动校验所选人员与当前姓名，防止旧表单改错人。
+
+成功退出码 0，输出 JSON 到 stdout；失败退出码 1，错误 JSON 到 stderr。`--help` 与交互式授权会显示文字提示。若失败结果包含 `local_saved: true`、`synced: false`，本地已经入账，修复问题后用**相同配置参数**执行 `sync`。`retry_args` 给出包含原账本与目标路径的命令参数数组，AI 可以直接用于重试。
+
+## 离线试跑
+
+示例是虚构数据，使用独立账本：
+
+```powershell
+python -m lol_match_ledger --db data/demo.sqlite3 players examples/players.json
+python -m lol_match_ledger --db data/demo.sqlite3 series examples/series.json
+python -m lol_match_ledger --db data/demo.sqlite3 import examples/games.json
+python -m lol_match_ledger --db data/demo.sqlite3 reward demo-bo3 "小王" 30.00
+python -m lol_match_ledger --db data/demo.sqlite3 report --summary
+```
+
+结果：甲队 2:1 获胜，小王出场 3 局，累计 KDA 为 5，奖金 30 元。重复 `import` 不增加记录。用 `--db data/demo.sqlite3 ui` 可打开同一示例账本。
+
+## 腾讯接入
+
+推荐使用 [腾讯文档个人 token](https://docs.qq.com/scenario/open-claw.html)，无需申请 OAuth 应用。首次执行下面的命令，按提示粘贴 token，输入不回显：
+
+```powershell
+python -m lol_match_ledger auth-token
+python -m lol_match_ledger tencent-create --title "LOL 比赛账本"
+python -m lol_match_ledger sync
+```
+
+token 保存在 `.secrets/tencent.json`，不放进源码、TOML 或命令行参数。也支持 `TENCENT_DOCS_TOKEN` 环境变量：`auth-token` 可将它保存到授权文件；其他腾讯命令在授权文件不存在时读取该变量，已存在的文件优先。token 失效后在腾讯页面重新获取，再执行 `auth-token`；个人 token 不使用 `refresh`。
+
+后续人工录入后点击网页“同步腾讯”，AI 则通过相同 Python 命令发布：
+
+```powershell
+python -m lol_match_ledger import input/games.json --sync
+python -m lol_match_ledger sync
+```
+
+Python 直接调用官方 MCP 接口，不需要安装腾讯 skill、Node.js 或额外 SDK。接口成功才返回 `synced: true`。新建表格命令只创建目标，首次 `sync` 再生成四张子表。同步前检查全部 PNG 原图；文件缺失、无效或超过单图 10 MB 时停止，不改远程表格。恢复归档后重新执行 `sync`。
+
+已有腾讯开放平台应用时，也保留原 OAuth 方式。在 [腾讯开放平台](https://docs.qq.com/open/developers/) 注册应用并通过审核，获得 Client ID / Client Secret，登记 HTTPS 回调地址，并申请创建文件与读写在线表格权限：
+
+```powershell
+python -m lol_match_ledger auth --client-id YOUR_CLIENT_ID --redirect-uri https://YOUR_DOMAIN/callback
+python -m lol_match_ledger tencent-create --title "LOL 比赛账本"
+python -m lol_match_ledger sync
+```
+
+OAuth 授权时按提示扫码，复制跳转后的完整地址。Client Secret 不回显，也可由 `TENCENT_CLIENT_SECRET` 环境变量提供。OAuth 令牌过期时执行 `refresh`。旧 OAuth 适配器仅支持文字统计；有原图时请切换个人 token，工具会在远程写入前提示。
+
+创建命令返回共享链接。在腾讯文档中设置朋友可查看，自己保留编辑权限。配置存在时不会重复创建。同步维护四张子表：个人统计、比赛记录、小局明细、人员名单。旧“奖金明细”分页及空白“工作表1”会删除；本地奖金继续保存并计入个人统计。
+
+这四张子表会被完整覆盖，手改内容不会回流到账本。原图按固定单元格清空后重写，重试不会叠加图片。网络或授权失败保留本地数据；修复后执行 `sync`，重试不会重复累计。多个子表并非腾讯端事务，失败时可能短暂混合新旧结果。
+
+同一电脑对同一表格每次只允许一个同步；不同电脑需要人为协调。提示容量不足时在腾讯界面扩展指定子表后重试，超过 10,000 行按赛季拆分账本和表格。
+
+个人 token 接口已用独立虚构 BO3 数据完成创建、五张子表逐格读回、重复导入与同步、更正及撤销后旧行清理验证；测试数据与正式账本分开。OAuth 路径仍以模拟接口回归为主。
+
+## 统计与备份
+
+- 小局胜率：所在队赢的小局 / 实际参加的小局。
+- 系列赛胜率：所在队赢的已结束系列赛 / 参加过的已结束系列赛；替补出场过一局即算参赛，进行中的比赛不进入分母。
+- 累计 KDA：总击杀与总助攻之和 / 总死亡；有出场且无死亡显示“无死亡”，无出场显示空白。胜率无分母也显示空白。
+- 金额按整数分保存，统计从原始明细重新计算。腾讯胜率数值单位为百分数，如 66.67 表示 66.67%。
+- 个人统计每次同步按奖金 → 系列赛胜率 → 小局胜率 → 出场局数依次降序；完全相同按姓名稳定排列。系列赛指标在前，小局指标在后。
+- 比赛记录列出双方全部实际出场者，包括替补；胜方按固定双方顺序写“A队”或“B队”。
+
+停止网页及录入命令后备份账本文件、目标配置和同步状态；默认都在 `data/`。同时备份 `screenshots/` 原图和 `input/` 录入 JSON。自定义路径时备份对应文件。腾讯表格不能恢复本地账本；换电脑后重新授权或安全迁移凭据。
+
+`data/`、`.secrets/`、`input/`、`screenshots/` 和 `config.toml` 已被 Git 忽略。不要提交真实战绩、截图或凭据。

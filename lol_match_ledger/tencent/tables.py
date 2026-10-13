@@ -1,0 +1,43 @@
+"""Project one ledger report into the four shared sheets."""
+
+from decimal import Decimal
+from pathlib import Path
+
+
+def tables(report):
+    players = [["姓名", "奖金(元)", "参赛场次", "系列赛胜场", "系列赛胜率(%)", "出场局数",
+                "小局胜场", "小局胜率(%)", "击杀", "死亡", "助攻", "累计KDA"]]
+    for p in sorted(report["players"], key=_player_order):
+        kda = round(p["kda"], 2) if p["kda"] is not None else ("无死亡" if p["games"] else "")
+        players.append([p["name"], float(p["reward"]), p["series"], p["series_wins"], rate(p["series_win_rate"]),
+                        p["games"], p["game_wins"], rate(p["game_win_rate"]), p["kills"], p["deaths"],
+                        p["assists"], kda])
+    team_players = {}
+    for g in report["games"]:
+        team_players.setdefault((g["series_id"], g["team"]), set()).add(g["name"])
+    series = [["比赛ID", "日期", "赛制", "A队队员", "B队队员", "A胜局", "B胜局", "胜方"]]
+    for s in report["series"]:
+        members = ["、".join(sorted(team_players.get((s["id"], s[key]), []))) for key in ("team_a", "team_b")]
+        winner = {s["team_a"]: "A队", s["team_b"]: "B队"}.get(s["winner"], "")
+        series.append([s["id"], s["played_on"], s["format"], *members, s["score_a"], s["score_b"], winner])
+    dates = {s["id"]: s["played_on"] for s in report["series"]}
+    unique_games = {}
+    for g in report["games"]:
+        unique_games.setdefault((g["series_id"], g["game_number"]), g)
+    games = [["日期", "比赛ID", "小局", "原始截图"]]
+    for g in sorted(unique_games.values(), key=lambda g: (dates[g["series_id"]], g["series_id"], -g["game_number"]), reverse=True):
+        image = {"image": g["source"]} if Path(g["source"]).suffix.casefold() in (".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp") else "未提供原图"
+        games.append([dates[g["series_id"]], g["series_id"], g["game_number"], image])
+    roster = [["姓名"]] + [[p["name"]] for p in report["players"]]
+    return {"个人统计": players, "比赛记录": series, "小局明细": games, "人员名单": roster}
+
+
+def _player_order(player):
+    return (-Decimal(player["reward"]),
+            -(player["series_win_rate"] if player["series_win_rate"] is not None else -1),
+            -(player["game_win_rate"] if player["game_win_rate"] is not None else -1),
+            -player["games"], player["name"])
+
+
+def rate(value):
+    return round(value * 100, 2) if value is not None else ""

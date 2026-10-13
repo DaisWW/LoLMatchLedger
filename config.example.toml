@@ -1,0 +1,14 @@
+# 可选：复制为 config.toml。路径相对配置文件所在目录。
+# 不填写 Client Secret 或令牌；凭据由 auth-token 或 auth 单独保存。
+
+[ledger]
+path = "data/ledger.sqlite3"
+timeout = 5.0 # SQLite 等待其他写入完成的秒数
+
+[web]
+port = 8765
+
+[tencent]
+credentials = ".secrets/tencent.json"
+target = "data/tencent-target.json"
+timeout = 30.0 # 每个 HTTP 请求的超时秒数

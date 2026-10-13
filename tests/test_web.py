@@ -1,0 +1,46 @@
+import shutil
+import subprocess
+import unittest
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+@unittest.skipUnless(shutil.which("node"), "前端脚本回归测试需要 Node.js")
+class WebTests(unittest.TestCase):
+    def run_case(self, case):
+        result = subprocess.run(["node", "tests/web_regressions.cjs", case], cwd=ROOT,
+                                capture_output=True, text=True, encoding="utf-8", timeout=10)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_refresh_keeps_unchanged_draft(self):
+        self.run_case("unchanged")
+
+    def test_refresh_completed_series_keeps_draft_and_blocks_submission(self):
+        self.run_case("completed")
+
+    def test_refresh_advances_available_games_without_moving_draft(self):
+        self.run_case("appended")
+
+    def test_refresh_corrected_game_requires_confirmation_to_reload(self):
+        self.run_case("corrected")
+
+    def test_screenshot_view_preserves_units_escapes_text_and_detects_changes(self):
+        self.run_case("screenshot")
+
+    def test_people_and_game_selection_use_names_and_preserve_original_accounts(self):
+        self.run_case("names")
+
+    def test_person_named_new_does_not_collide_with_new_person_mode(self):
+        self.run_case("person-sentinel")
+
+    def test_cached_name_change_keeps_loaded_stable_reference_and_previous_name(self):
+        self.run_case("cached-person-rename")
+
+    def test_statistics_layout_ranking_and_series_rosters_match_shared_views(self):
+        self.run_case("statistics")
+
+
+if __name__ == "__main__":
+    unittest.main()

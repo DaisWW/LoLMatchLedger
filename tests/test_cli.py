@@ -28,17 +28,20 @@ class CliTests(unittest.TestCase):
         self.run_cli("players", "examples/players.json")
         self.run_cli("series", "examples/series.json")
         self.run_cli("import", "examples/games.json")
-        self.run_cli("reward", "demo-bo3", "p01", "30.00", "--paid", "10.00")
+        self.run_cli("reward", "demo-bo3", "小王", "30.00")
         repeat = self.run_cli("import", "examples/games.json")
         self.assertTrue(all(g["status"] == "unchanged" for g in repeat["games"]))
         result = self.run_cli("report", "--summary")
-        player = next(p for p in result["players"] if p["id"] == "p01")
-        self.assertEqual((player["games"], player["kda"], player["unpaid"]), (3, 5, "20.00"))
+        player = next(p for p in result["players"] if p["name"] == "小王")
+        self.assertNotIn("id", player)
+        self.assertEqual((player["games"], player["kda"], player["reward"]), (3, 5, "30.00"))
         preview = self.run_cli("sync-preview")
-        self.assertEqual(len(preview["tables"]["小局明细"]), 31)
+        self.assertEqual(len(preview["tables"]["小局明细"]), 4)
         failed = self.run_cli("import", "examples/games.json", "--sync", expected=1)
         self.assertTrue(failed["local_saved"])
         self.assertFalse(failed["synced"])
+        self.assertEqual(failed["retry_args"][3:5], ["--db", str(self.db)])
+        self.assertEqual(failed["retry_args"][-1], "sync")
         self.assertIn("腾讯授权", failed["error"])
         self.assertEqual(self.run_cli("report", "--summary")["series"][0]["winner"], "甲队")
 
@@ -46,6 +49,46 @@ class CliTests(unittest.TestCase):
         file = Path(self.directory.name) / "invalid.json"
         file.write_text('{"players": [null]}', encoding="utf-8")
         self.assertIn("JSON 对象", self.run_cli("players", str(file), expected=1)["error"])
+
+    def test_context_returns_complete_reusable_inputs_for_ai(self):
+        self.run_cli("players", "examples/players.json")
+        self.run_cli("series", "examples/series.json")
+        before = self.run_cli("context", "--series", "demo-bo3")
+        self.assertEqual((before["next_game"], before["games"]), (1, []))
+        self.assertEqual(set(before["players"][0]), {"name", "accounts"})
+        self.run_cli("import", "examples/games.json")
+        context = self.run_cli("context", "--series", "demo-bo3")
+        self.assertIsNone(context["next_game"])
+        self.assertEqual([len(game["players"]) for game in context["games"]], [10, 10, 10])
+        path = Path(self.directory.name) / "roundtrip.json"
+        path.write_text(json.dumps(context["games"], ensure_ascii=False), encoding="utf-8")
+        self.assertTrue(all(game["status"] == "unchanged" for game in self.run_cli("import", str(path))["games"]))
+        self.assertIn("不存在", self.run_cli("context", "--series", "missing", expected=1)["error"])
+
+    def test_name_only_context_can_be_reimported_and_reward_removed_by_name(self):
+        self.run_cli("players", "examples/players.json")
+        self.run_cli("series", "examples/series.json")
+        self.run_cli("import", "examples/games.json")
+        context = self.run_cli("context", "--series", "demo-bo3")
+        for game in context["games"]:
+            for player in game["players"]:
+                player.pop("account")
+        path = Path(self.directory.name) / "names.json"
+        path.write_text(json.dumps(context["games"],ensure_ascii=False),encoding="utf-8")
+        self.assertTrue(all(g["status"]=="unchanged" for g in self.run_cli("import",str(path))["games"]))
+        self.run_cli("reward","demo-bo3","小王","30.00")
+        self.run_cli("delete-reward","demo-bo3","小王")
+        self.assertEqual(self.run_cli("report")["rewards"],[])
+
+    def test_configuration_and_argument_errors_return_json(self):
+        config = Path(self.directory.name) / "config.toml"
+        config.write_text('[web]\nport=8766\n', encoding="utf-8")
+        self.assertTrue(self.run_cli("--config", str(config), "init")["initialized"])
+        self.assertTrue(self.db.exists())
+        config.write_text('[web]\nport="invalid"\n', encoding="utf-8")
+        self.assertIn("web.port", self.run_cli("--config", str(config), "init", expected=1)["error"])
+        self.assertFalse(self.run_cli("delete-game", "s1", "not-a-number", expected=1)["ok"])
+        self.assertIn("--paid", self.run_cli("reward", "s1", "p0", "30", "--paid", "10", expected=1)["error"])
 
 
 if __name__ == "__main__":

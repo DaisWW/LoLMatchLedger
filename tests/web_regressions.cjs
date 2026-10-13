@@ -1,0 +1,246 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+
+// Execute the shipped script; the DOM double retains controls, drafts and events.
+const script = fs.readFileSync("lol_match_ledger/web/static/app.js", "utf8");
+const elements = new Map();
+function element(id) {
+  if (!elements.has(id)) elements.set(id, {
+    value: "", hidden: false, disabled: false, options: [], events: {},
+    addEventListener(type, handler) { this.events[type] = handler; },
+    replaceChildren(...children) { this.options = children; },
+    showModal() { this.open = true; }, close() { this.open = false; }, focus() {},
+    fire(type) { return this.events[type]({preventDefault() {}}); }
+  });
+  return elements.get(id);
+}
+let server = {
+  report: {
+    players: [], rewards: [],
+    series: [{id: "s1", team_a: "A", team_b: "B", games: 1, score_a: 1, score_b: 0,
+              format: "BO3", winner: null, status: "in_progress"}],
+    games: [{series_id: "s1", game_number: 1, team: "A", account: "a", champion: "Garen",
+             kills: 1, deaths: 2, assists: 3, winner: "A", source: "first.png"}]
+  },
+  player_refs: {},
+  tencent: {configured: false, message: "offline"}
+};
+const writes = [];
+let gameRows = [], gameSelects = [];
+element("ledger-token").content = "test-token";
+const context = vm.createContext({
+  document: {getElementById: element, querySelectorAll: selector => selector === "#game-rows tr" ? gameRows : selector === "#game-rows select" ? gameSelects : [],
+             body: {classList: {add() {}, remove() {}}}},
+  Option: function(text, value) { this.text = text; this.value = value; },
+  crypto: require("node:crypto").webcrypto,
+  fetch: async (url, options) => {
+    assert.equal(options.headers["X-Ledger-Token"], "test-token");
+    if (options.method === "POST") writes.push({url, body: options.body});
+    if (url === "/api/import") return {ok:true, json:async () => ({ok:true,games:[{status:"created"}]})};
+    return {ok: true, json: async () => ({ok: true, ...structuredClone(server)})};
+  }
+});
+const flush = () => new Promise(resolve => setImmediate(resolve));
+const changeGame = async mode => {
+  element("game-select").value = mode;
+  await element("game-select").fire("change");
+};
+const refresh = async () => { await element("refresh").fire("click"); await flush(); };
+const choices = () => element("game-select").options.map(option => option.value);
+const selectPerson = async value => {
+  element("person-select").value = value;
+  await element("person-select").fire("change");
+};
+const statPlayer = (name, reward="200.00", seriesRate=0.5, gameRate=0.5, games=4) =>
+  ({name,accounts:[],reward,series:2,series_wins:1,series_win_rate:seriesRate,games,game_wins:2,
+    game_win_rate:gameRate,kills:6,deaths:3,assists:8,kda:14/3});
+const renderedRows = id => [...element(id).innerHTML.matchAll(/<tr>(.*?)<\/tr>/g)]
+  .map(match => [...match[1].matchAll(/<t[dh]>(.*?)<\/t[dh]>/g)].map(cell => cell[1]));
+
+async function run() {
+  if (process.argv[2] === "names") {
+    server.report.players = Array.from({length:11}, (_,i) => ({...statPlayer("Person"+i),accounts:["Alias"+i]}));
+    server.player_refs = Object.fromEntries(server.report.players.map((p,i)=>[p.name,"hidden-"+i]));
+    server.report.games = Array.from({length:10}, (_,i) => ({...server.report.games[0],name:"Person"+i,account:"Alias"+i,team:i<5?"A":"B"}));
+  } else if (process.argv[2] === "person-sentinel") {
+    server.report.players = [{...statPlayer("new"),accounts:["Original"]}];
+    server.player_refs = {new:"new"};
+  } else if (process.argv[2] === "cached-person-rename") {
+    server.report.players = [{...statPlayer("原姓名"),accounts:["Original"]}];
+    server.player_refs = {原姓名:"stable-person"};
+  } else if (process.argv[2] === "statistics") {
+    server.report.players = [statPlayer("game-low","200",0.5,0.4,10), statPlayer("reward-low","99.99",1,1,30),
+      statPlayer("few-games","200.0",0.5,0.5,3),statPlayer("series-low","200.00",0.4,1,20),
+      statPlayer("many-games-b","200",0.5,0.5,5),statPlayer("many-games-a","200.00",0.5,0.5,5),
+      statPlayer("reward-high","1000.00",0,0,1),statPlayer("null-series","200",null,1,20),
+      statPlayer("null-game","200",0,null,30),statPlayer("zero-rates","200",0,0,2)];
+    server.player_refs = Object.fromEntries(server.report.players.map((p,i)=>[p.name,"stable-"+i]));
+    Object.assign(server.report.series[0],{games:3,score_a:1,score_b:2,winner:"B"});
+    server.report.games = [{...server.report.games[0],name:"队员甲"}, {...server.report.games[0],name:"替补甲",game_number:2},
+      {...server.report.games[0],name:"队员甲",game_number:3}, {...server.report.games[0],name:"队员乙",team:"B"}];
+  }
+  vm.runInContext(script, context);
+  await flush();
+  assert.equal(element("game-select").value, process.argv[2] === "statistics" ? "3" : "new");
+  element("game-source").value = "unsaved-draft.png";
+
+  switch (process.argv[2]) {
+    case "names":
+      assert.equal(element("person-select").options[2].text,"Person0");
+      assert.equal(element("person-select").options[2].value,"person:hidden-0");
+      assert.doesNotMatch(element("roster").innerHTML,/hidden-|Alias|别名/);
+      await changeGame("1");
+      gameSelects = Array.from({length:10},(_,i) => ({value:i===0?"Person10":"Person"+i,dataset:{name:"Person"+i,account:"Alias"+i}}));
+      gameRows = gameSelects.map((select,i) => ({dataset:{team:i<5?"A":"B"},querySelector:()=>select,
+        querySelectorAll:()=>[{dataset:{key:"champion"},value:"Garen"},...['kills','deaths','assists'].map(key=>({dataset:{key},value:"1"}))]}));
+      const submission = element("game-form").fire("submit");
+      element("confirm-action").fire("click");
+      await submission;
+      await flush();
+      const saved = JSON.parse(writes.find(w=>w.url==="/api/import").body).games[0].players;
+      assert.equal(saved[0].name,"Person10");
+      assert.equal(saved[0].account,undefined);
+      assert.equal(saved[1].account,"Alias1");
+      assert.ok(saved.every(p=>!("player_id" in p)));
+      return;
+    case "person-sentinel": {
+      assert.deepEqual(element("person-select").options.map(option=>option.value),["","new","person:new"]);
+      assert.equal(element("person-select").value,"new");
+      assert.equal(element("person-name").value,"");
+      await selectPerson("person:new");
+      assert.equal(element("person-name").value,"new");
+      assert.equal(element("person-accounts").value,"Original");
+      element("person-name").value="新称呼";
+      const submission=element("people-form").fire("submit");
+      assert.equal(element("confirmation").open,true);
+      element("confirm-action").fire("click");
+      await submission;
+      await flush();
+      const saved=JSON.parse(writes.find(w=>w.url==="/api/players").body).players[0];
+      assert.deepEqual(saved,{id:"new",previous_name:"new",name:"新称呼",accounts:["Original"]});
+      await selectPerson("new");
+      element("person-name").value="新人";
+      await element("people-form").fire("submit");
+      await flush();
+      const created=JSON.parse(writes.filter(w=>w.url==="/api/players")[1].body).players[0];
+      assert.deepEqual(created,{name:"新人",accounts:[]});
+      return;
+    }
+    case "cached-person-rename": {
+      await selectPerson("person:stable-person");
+      element("person-name").value="草稿姓名";
+      element("person-accounts").value="DraftAccount";
+      server.report.players[0].name="服务器新姓名";
+      server.report.players.push(statPlayer("原姓名"));
+      server.player_refs={服务器新姓名:"stable-person",原姓名:"different-person"};
+      await refresh();
+      assert.equal(element("person-select").value,"person:stable-person");
+      assert.equal(element("person-name").value,"草稿姓名");
+      const submission=element("people-form").fire("submit");
+      assert.match(element("confirmation-text").textContent,/原姓名/);
+      element("confirm-action").fire("click");
+      await submission;
+      await flush();
+      const saved=JSON.parse(writes.find(w=>w.url==="/api/players").body).players[0];
+      assert.deepEqual(saved,{id:"stable-person",previous_name:"原姓名",name:"草稿姓名",accounts:["DraftAccount"]});
+      return;
+    }
+    case "statistics": {
+      const expected=["reward-high","many-games-a","many-games-b","few-games","game-low","series-low","zero-rates","null-game","null-series","reward-low"];
+      const rows=renderedRows("player-stats");
+      assert.deepEqual(rows[0],["姓名","奖金（元）","参赛场次","系列赛胜场","系列赛胜率","出场局数","小局胜场","小局胜率","击杀","死亡","助攻","累计 KDA"]);
+      assert.deepEqual(rows.slice(1).map(row=>row[0]),expected);
+      assert.equal(rows[1][4],"0.00%");
+      assert.equal(rows.find(row=>row[0]==="null-series")[4],"—");
+      const seriesRows=renderedRows("series-stats");
+      assert.deepEqual(seriesRows[0],["比赛","日期","赛制","A队队员","B队队员","A胜局","B胜局","胜方"]);
+      assert.deepEqual(seriesRows[1].slice(3),["替补甲、队员甲","队员乙","1","2","B队"]);
+      assert.doesNotMatch(element("series-stats").innerHTML,/进行中|已结束/);
+      server.report.players.reverse();
+      await refresh();
+      assert.deepEqual(renderedRows("player-stats").slice(1).map(row=>row[0]),expected);
+      return;
+    }
+    case "screenshot":
+      server.report.screenshots = [{series_id:"s1", game_number:1, screenshot:{time:"20:26", duration_minutes:38, headline:"34/29",
+        teams:{A:{kills:34,deaths:29,assists:77,gold:"78.84k",objectives:[8,1,2,3]}},
+        players:[{name:"Person0",display_name:"<img onerror=alert(1)>",gold:"26.27k",damage:"62.8k",rating:"13.2"}]}}];
+      await refresh();
+      await changeGame("1");
+      assert.equal(element("screenshot-data").hidden, false);
+      assert.match(element("screenshot-summary").textContent, /20:26.*38/);
+      assert.match(element("screenshot-players").innerHTML, /26.27k/);
+      assert.match(element("screenshot-players").innerHTML, /&lt;img/);
+      assert.doesNotMatch(element("screenshot-players").innerHTML, /<img/);
+      server.report.screenshots[0].screenshot.players[0].damage = "63.1k";
+      await refresh();
+      assert.equal(element("save-game").disabled, true);
+      await element("game-form").fire("submit");
+      assert.equal(writes.length, 0);
+      await changeGame("new");
+      assert.equal(element("screenshot-data").hidden, true);
+      return;
+    case "unchanged":
+      await refresh();
+      assert.equal(element("game-select").value, "new");
+      assert.equal(element("save-game").disabled, false);
+      assert.equal(element("reload-game").hidden, true);
+      break;
+    case "completed":
+      Object.assign(server.report.series[0], {games: 3, score_a: 2, score_b: 1, winner: "A", status: "completed"});
+      await refresh();
+      assert.equal(element("game-select").value, "stale");
+      assert.deepEqual(choices(), ["", "stale", "1", "2", "3"]);
+      assert.match(element("game-select").options[1].text, /第 2 局/);
+      assert.equal(element("save-game").disabled, true);
+      assert.equal(element("reload-game").hidden, false);
+      assert.equal(element("delete-game").hidden, true);
+      await element("game-form").fire("submit");
+      await element("delete-game").fire("click");
+      assert.equal(writes.length, 0);
+      break;
+    case "appended":
+      Object.assign(server.report.series[0], {games: 2, score_b: 1});
+      await refresh();
+      assert.equal(element("game-select").value, "stale");
+      assert.equal(element("save-game").disabled, true);
+      assert.match(element("game-select").options.find(option => option.value === "new").text, /第 3 局/);
+      assert.equal(element("game-source").value, "unsaved-draft.png");
+      await changeGame("new");
+      assert.equal(element("save-game").disabled, false);
+      assert.equal(element("reload-game").hidden, true);
+      assert.match(element("save-game").textContent, /第 3 局/);
+      assert.equal(element("message").className, "notice success");
+      return;
+    case "corrected":
+      await changeGame("1");
+      element("game-source").value = "unsaved-draft.png";
+      server.report.games[0].kills = 9;
+      server.report.games[0].source = "updated-source.png";
+      await refresh();
+      assert.equal(element("game-select").value, "1");
+      assert.equal(element("save-game").disabled, true);
+      const cancelled = element("reload-game").fire("click");
+      assert.equal(element("confirmation").open, true);
+      assert.match(element("confirmation-text").textContent, /清除/);
+      element("cancel-action").fire("click");
+      await cancelled;
+      assert.equal(element("game-source").value, "unsaved-draft.png");
+      assert.equal(element("save-game").disabled, true);
+      const accepted = element("reload-game").fire("click");
+      server.report.games[0].source = "latest-source.png";
+      element("confirm-action").fire("click");
+      await accepted;
+      assert.equal(element("game-select").value, "1");
+      assert.equal(element("save-game").disabled, false);
+      assert.equal(element("reload-game").hidden, true);
+      assert.equal(element("game-source").value, "latest-source.png");
+      assert.equal(element("message").className, "notice success");
+      return;
+    default:
+      throw new Error("Unknown regression case");
+  }
+  assert.equal(element("game-source").value, "unsaved-draft.png");
+}
+run().catch(error => { console.error(error); process.exitCode = 1; });

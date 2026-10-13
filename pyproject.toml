@@ -16,4 +16,5 @@ lol-ledger = "lol_match_ledger.cli:main"
 include = ["lol_match_ledger*"]
 
 [tool.setuptools.package-data]
-lol_match_ledger = ["web.html"]
+lol_match_ledger = ["schema.sql"]
+"lol_match_ledger.web" = ["static/*.html", "static/*.css", "static/*.js"]
