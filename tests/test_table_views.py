@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 from lol_match_ledger.ledger import Ledger
-from lol_match_ledger.reports import public_report
+from lol_match_ledger.reports import public_report, series_date_labels
 from lol_match_ledger.tencent.tables import tables
 from test_ledger import game, roster
 
@@ -144,14 +144,26 @@ class TableViewTests(unittest.TestCase):
             self.assertEqual(raw, original)
         self.assertEqual(content["小局明细"], [
             ["日期", "第1局", "第2局", "第3局", "第4局", "第5局"],
-            ["2026-10-12\nlate", *[{"image": f"late-{number}.png"} for number in range(1, 6)]],
-            ["2026-10-12\nearly", "未提供原图", "", "", "", ""],
+            ["2026-10-12\n第2场", *[{"image": f"late-{number}.png"} for number in range(1, 6)]],
+            ["2026-10-12\n第1场", "未提供原图", "", "", "", ""],
             ["2026-10-10", {"image": "2026-10-10-1.png"}, {"image": "2026-10-10-2.png"}, "", "", ""],
         ])
         self.assertEqual([row[0] for row in content["比赛记录"][1:]],
-                         ["2026-10-13", "2026-10-12\nlate", "2026-10-12\nearly", "2026-10-10"])
-        self.assertEqual(public["series_labels"], {"2026-10-10": "2026-10-10", "early": "2026-10-12\nearly",
-                                                   "late": "2026-10-12\nlate", "empty": "2026-10-13"})
+                         ["2026-10-13", "2026-10-12\n第2场", "2026-10-12\n第1场", "2026-10-10"])
+        self.assertEqual(public["series_labels"], {"2026-10-10": "2026-10-10", "early": "2026-10-12\n第1场",
+                                                   "late": "2026-10-12\n第2场", "empty": "2026-10-13"})
+
+    def test_date_based_ids_show_match_numbers_without_repeating_the_date(self):
+        source = [{"id": "2026-10-16-2", "played_on": "2026-10-16"},
+                  {"id": "2026-10-15", "played_on": "2026-10-15"},
+                  {"id": "2026-10-16", "played_on": "2026-10-16"}]
+        original = copy.deepcopy(source)
+        self.assertEqual(series_date_labels(source), {
+            "2026-10-15": "2026-10-15",
+            "2026-10-16": "2026-10-16\n第1场",
+            "2026-10-16-2": "2026-10-16\n第2场",
+        })
+        self.assertEqual(source, original)
 
     def test_series_rewards_recalculate_amount_changes_and_distinguish_zero_from_unregistered(self):
         with tempfile.TemporaryDirectory() as directory, Ledger(Path(directory) / "ledger.sqlite3") as ledger:

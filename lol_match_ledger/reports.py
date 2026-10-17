@@ -88,8 +88,13 @@ def build_report(players: list, accounts: list, series: list, details: list, rew
 
 def series_date_labels(series: list) -> dict:
     counts = Counter(row["played_on"] for row in series)
-    return {row["id"]: row["played_on"] if counts[row["played_on"]] == 1 else f'{row["played_on"]}\n{row["id"]}'
-            for row in series}
+    numbers = Counter()
+    labels = {}
+    for row in sorted(series, key=lambda s: (s["played_on"], s["id"])):
+        day = row["played_on"]
+        numbers[day] += 1
+        labels[row["id"]] = day if counts[day] == 1 else f'{day}\n第{numbers[day]}场'
+    return labels
 
 
 def series_reward_values(report: dict) -> dict:
