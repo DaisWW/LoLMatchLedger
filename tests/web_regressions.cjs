@@ -74,10 +74,10 @@ const selectPerson = async value => {
   element("person-select").value = value;
   await element("person-select").fire("change");
 };
-const statPlayer = (name, reward="200.00", seriesRate=0.5, gameRate=0.5, games=4) =>
+const statPlayer = (name, reward="200.00", seriesRate=0.5, gameRate=0.5, games=4, rating=null) =>
   ({name,accounts:[],game_ids:[],reward,series:2,series_wins:1,series_win_rate:seriesRate,games,game_wins:2,
     game_win_rate:gameRate,kills:6,deaths:3,assists:8,kda:14/3,
-    avg_kills:6/games,avg_deaths:3/games,avg_assists:8/games,avg_rating:null,
+    avg_kills:6/games,avg_deaths:3/games,avg_assists:8/games,avg_rating:rating,
     winner_mvp:null,loser_mvp:null,mvp_rate:null});
 const renderedRows = id => [...element(id).innerHTML.matchAll(/<tr>(.*?)<\/tr>/g)]
   .map(match => [...match[1].matchAll(/<t[dh]>(.*?)<\/t[dh]>/g)].map(cell => cell[1]));
@@ -104,11 +104,11 @@ async function run() {
       game_ids:["完整账号#12345", "<img onerror=alert(1)>#67890"]}, statPlayer("乙")];
     server.player_refs = {甲:"hidden-1",乙:"hidden-2"};
   } else if (process.argv[2] === "statistics") {
-    server.report.players = [statPlayer("game-low","200",0.5,0.4,10), statPlayer("reward-low","99.99",1,1,30),
-      statPlayer("few-games","200.0",0.5,0.5,3),statPlayer("series-low","200.00",0.4,1,20),
-      statPlayer("many-games-b","200",0.5,0.5,5),statPlayer("many-games-a","200.00",0.5,0.5,5),
-      statPlayer("reward-high","1000.00",0,0,1),statPlayer("null-series","200",null,1,20),
-      statPlayer("null-game","200",0,null,30),statPlayer("zero-rates","200",0,0,2)];
+    server.report.players = [statPlayer("game-low","200",0.5,0.4,10,9), statPlayer("reward-low","99.99",1,1,30,12.345),
+      statPlayer("few-games","200.0",0.5,0.5,3,10),statPlayer("series-low","200.00",0.4,1,20,8),
+      statPlayer("many-games-b","200",0.5,0.5,5,10),statPlayer("many-games-a","200.00",0.5,0.5,5,10),
+      statPlayer("reward-high","1000.00",0,0,1,0),statPlayer("null-series","200",null,1,20),
+      statPlayer("null-game","200",0,null,30),statPlayer("zero-rates","200",0,0,2,11)];
     server.player_refs = Object.fromEntries(server.report.players.map((p,i)=>[p.name,"stable-"+i]));
     Object.assign(server.report.series[0],{games:3,score_a:1,score_b:2,winner:"B"});
     server.report.series_rewards = {s1:500};
@@ -310,16 +310,18 @@ async function run() {
       return;
     }
     case "statistics": {
-      const expected=["reward-high","many-games-a","many-games-b","few-games","game-low","series-low","zero-rates","null-game","null-series","reward-low"];
+      const expected=["reward-low","zero-rates","few-games","many-games-b","many-games-a","game-low","series-low","reward-high","null-series","null-game"];
       const rows=renderedRows("player-stats");
       assert.deepEqual(rows[0],["姓名","奖金（元）","参赛场次","系列赛胜场","系列赛胜率","出场局数","小局胜场","小局胜率","击杀","死亡","助攻","累计 KDA",
         "场均击杀","场均死亡","场均助攻","场均评分","胜方 MVP（次）","败方 MVP（次）","场均 MVP"]);
       assert.deepEqual(rows.slice(1).map(row=>row[0]),expected);
-      assert.equal(rows[1][4],"0.00%");
+      assert.equal(rows.find(row=>row[0]==="reward-high")[4],"0.00%");
       assert.equal(rows.find(row=>row[0]==="null-series")[4],"—");
-      assert.deepEqual(rows[1].slice(12),["6.00","3.00","8.00","—","—","—","—"]);
+      assert.equal(rows.find(row=>row[0]==="null-series")[15],"—");
+      assert.deepEqual(rows.find(row=>row[0]==="reward-high").slice(12),["6.00","3.00","8.00","0.00","—","—","—"]);
       Object.assign(server.report.players[0],{avg_rating:13.234,winner_mvp:1,loser_mvp:0,mvp_rate:1/3});
       await refresh();
+      assert.deepEqual(renderedRows("player-stats").slice(1).map(row=>row[0]),["game-low",...expected.filter(name=>name!=="game-low")]);
       const changed=renderedRows("player-stats").find(row=>row[0]==="game-low");
       assert.deepEqual(changed.slice(12),["0.60","0.30","0.80","13.23","1","0","33.33%"]);
       const seriesRows=renderedRows("series-stats");
@@ -340,7 +342,8 @@ async function run() {
       assert.doesNotMatch(element("series-stats").innerHTML,/<img/);
       server.report.players.reverse();
       await refresh();
-      assert.deepEqual(renderedRows("player-stats").slice(1).map(row=>row[0]),expected);
+      assert.deepEqual(renderedRows("player-stats").slice(1).map(row=>row[0]),
+        ["game-low","reward-low","zero-rates","many-games-a","many-games-b","few-games","series-low","reward-high","null-game","null-series"]);
       return;
     }
     case "screenshot":

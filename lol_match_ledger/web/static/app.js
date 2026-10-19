@@ -62,9 +62,7 @@ function playerOptions() {
   return state.report.players.map(p => [p.name, p.name]);
 }
 function playerOrder(a, b) {
-  return Number(b.reward) - Number(a.reward) || (b.series_win_rate ?? -1) - (a.series_win_rate ?? -1) ||
-    (b.game_win_rate ?? -1) - (a.game_win_rate ?? -1) || b.games - a.games ||
-    (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+  return (b.avg_rating ?? -1) - (a.avg_rating ?? -1);
 }
 async function reload() {
   state = await api("state");

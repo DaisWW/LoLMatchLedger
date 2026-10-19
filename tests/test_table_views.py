@@ -9,13 +9,13 @@ from lol_match_ledger.tencent.tables import tables
 from test_ledger import game, roster
 
 
-def player(name, reward="200.00", series_rate=0.5, game_rate=0.5, games=4):
+def player(name, reward="200.00", series_rate=0.5, game_rate=0.5, games=4, rating=None):
     return {"name": name, "game_ids": [], "reward": reward, "series": 2, "completed_series": 2,
             "series_wins": 1, "series_win_rate": series_rate,
             "games": games, "game_wins": 2, "game_win_rate": game_rate,
             "kills": 6, "deaths": 3, "assists": 8, "kda": 14 / 3,
             "avg_kills": 6 / games if games else None, "avg_deaths": 3 / games if games else None,
-            "avg_assists": 8 / games if games else None, "avg_rating": None,
+            "avg_assists": 8 / games if games else None, "avg_rating": rating,
             "winner_mvp": None, "loser_mvp": None, "mvp_rate": None}
 
 
@@ -54,44 +54,41 @@ class TableViewTests(unittest.TestCase):
         self.assertEqual(indexed["乙"], [""] * 7)
         self.assertEqual(source, original)
 
-    def test_rank_uses_amount_then_series_rate_then_game_rate_then_appearances(self):
+    def test_rank_uses_only_average_rating_before_display_rounding(self):
         source = report([
-            player("小局率低", game_rate=0.4, games=10),
-            player("奖金少", reward="99.99", series_rate=1, game_rate=1, games=30),
-            player("场次少", games=3),
-            player("系列率低", series_rate=0.4, game_rate=1, games=20),
-            player("场次多", games=5),
-            player("奖金多", reward="1000.00", series_rate=0, game_rate=0, games=1),
+            player("低分高奖金", reward="1000", series_rate=1, game_rate=1, games=30, rating=8),
+            player("高分低奖金", reward="0", series_rate=0, game_rate=0, games=1, rating=12.344),
+            player("相近评分", reward="2000", series_rate=1, game_rate=1, games=20, rating=12.341),
+            player("中间评分", rating=10),
         ])
         original = copy.deepcopy(source)
-        expected = ["奖金多", "场次多", "场次少", "小局率低", "系列率低", "奖金少"]
+        expected = ["高分低奖金", "相近评分", "中间评分", "低分高奖金"]
         self.assertEqual([row[0] for row in tables(source)["个人统计"][1:]], expected)
         self.assertEqual(source, original)
         source["players"].reverse()
         self.assertEqual([row[0] for row in tables(source)["个人统计"][1:]], expected)
 
-    def test_equal_numeric_amounts_use_rates_and_names_for_stable_ties(self):
+    def test_equal_ratings_keep_input_order_without_secondary_sort_keys(self):
         source = report([
-            player("B", reward="200.00"),
-            player("C", reward="200.0", series_rate=0.6),
-            player("A", reward="200"),
-            player("更少", reward="9.00", series_rate=1),
-            player("较多", reward="100.00", series_rate=0),
+            player("B", reward="0", series_rate=0, game_rate=0, games=1, rating=10),
+            player("A", reward="1000", series_rate=1, game_rate=1, games=30, rating=10),
         ])
-        self.assertEqual([row[0] for row in tables(source)["个人统计"][1:]], ["C", "A", "B", "较多", "更少"])
+        self.assertEqual([row[0] for row in tables(source)["个人统计"][1:]], ["B", "A"])
+        source["players"].reverse()
+        self.assertEqual([row[0] for row in tables(source)["个人统计"][1:]], ["A", "B"])
 
-    def test_unavailable_rates_sort_after_zero_and_remain_blank(self):
+    def test_missing_ratings_sort_after_zero_and_remain_blank(self):
         source = report([
-            player("无系列率", series_rate=None, game_rate=1, games=20),
-            player("无小局率", series_rate=0, game_rate=None, games=30),
-            player("小局零", series_rate=0, game_rate=0, games=2),
-            player("高奖金无率", reward="201", series_rate=None, game_rate=None, games=0),
+            player("无评分高奖金", reward="1000", series_rate=None, game_rate=None, games=0),
+            player("零分", series_rate=0, game_rate=0, rating=0),
+            player("正评分", reward="0", rating=1),
+            player("无评分", reward="2000", series_rate=1, game_rate=1),
         ])
-        source["players"][-1]["kda"] = None
+        source["players"][0]["kda"] = None
         rows = tables(source)["个人统计"][1:]
-        self.assertEqual([row[0] for row in rows], ["高奖金无率", "小局零", "无小局率", "无系列率"])
-        self.assertEqual((rows[0][4], rows[0][7], rows[0][11]), ("", "", ""))
-        self.assertEqual((rows[1][4], rows[1][7]), (0, 0))
+        self.assertEqual([row[0] for row in rows], ["正评分", "零分", "无评分高奖金", "无评分"])
+        self.assertEqual((rows[2][4], rows[2][7], rows[2][11], rows[2][15]), ("", "", "", ""))
+        self.assertEqual((rows[1][4], rows[1][7], rows[1][15]), (0, 0, 0))
 
     def test_series_rosters_include_substitutes_and_winners_follow_fixed_ab_mapping(self):
         with tempfile.TemporaryDirectory() as directory, Ledger(Path(directory) / "ledger.sqlite3") as ledger:
