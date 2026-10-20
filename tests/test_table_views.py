@@ -54,41 +54,41 @@ class TableViewTests(unittest.TestCase):
         self.assertEqual(indexed["乙"], [""] * 7)
         self.assertEqual(source, original)
 
-    def test_rank_uses_reward_then_average_rating_before_display_rounding(self):
+    def test_rank_uses_only_average_rating_before_display_rounding(self):
         source = report([
             player("低分高奖金", reward="1000", series_rate=1, game_rate=1, games=30, rating=8),
-            player("高分低奖金", reward="200.0", series_rate=0, game_rate=0, games=1, rating=12.344),
-            player("相近评分", reward="200.00", series_rate=1, game_rate=1, games=20, rating=12.341),
-            player("中间评分", reward="200", rating=10),
+            player("高分低奖金", reward="0", series_rate=0, game_rate=0, games=1, rating=12.344),
+            player("相近评分", reward="2000", series_rate=1, game_rate=1, games=20, rating=12.341),
+            player("中间评分", rating=10),
         ])
         original = copy.deepcopy(source)
-        expected = ["低分高奖金", "高分低奖金", "相近评分", "中间评分"]
+        expected = ["高分低奖金", "相近评分", "中间评分", "低分高奖金"]
         self.assertEqual([row[0] for row in tables(source)["个人统计"][1:]], expected)
         self.assertEqual(source, original)
         source["players"].reverse()
         self.assertEqual([row[0] for row in tables(source)["个人统计"][1:]], expected)
 
-    def test_equal_rewards_and_ratings_keep_input_order_without_other_sort_keys(self):
+    def test_equal_ratings_keep_input_order_without_secondary_sort_keys(self):
         source = report([
-            player("B", reward="200", series_rate=0, game_rate=0, games=1, rating=10),
-            player("A", reward="200.00", series_rate=1, game_rate=1, games=30, rating=10),
+            player("B", reward="0", series_rate=0, game_rate=0, games=1, rating=10),
+            player("A", reward="1000", series_rate=1, game_rate=1, games=30, rating=10),
         ])
         self.assertEqual([row[0] for row in tables(source)["个人统计"][1:]], ["B", "A"])
         source["players"].reverse()
         self.assertEqual([row[0] for row in tables(source)["个人统计"][1:]], ["A", "B"])
 
-    def test_missing_ratings_sort_after_zero_within_equal_rewards_and_remain_blank(self):
+    def test_missing_ratings_sort_after_zero_and_remain_blank(self):
         source = report([
             player("无评分高奖金", reward="1000", series_rate=None, game_rate=None, games=0),
             player("零分", series_rate=0, game_rate=0, rating=0),
-            player("正评分", reward="200", rating=1),
-            player("无评分", reward="200.0", series_rate=1, game_rate=1),
+            player("正评分", reward="0", rating=1),
+            player("无评分", reward="2000", series_rate=1, game_rate=1),
         ])
         source["players"][0]["kda"] = None
         rows = tables(source)["个人统计"][1:]
-        self.assertEqual([row[0] for row in rows], ["无评分高奖金", "正评分", "零分", "无评分"])
-        self.assertEqual((rows[0][4], rows[0][7], rows[0][11], rows[0][15]), ("", "", "", ""))
-        self.assertEqual((rows[2][4], rows[2][7], rows[2][15]), (0, 0, 0))
+        self.assertEqual([row[0] for row in rows], ["正评分", "零分", "无评分高奖金", "无评分"])
+        self.assertEqual((rows[2][4], rows[2][7], rows[2][11], rows[2][15]), ("", "", "", ""))
+        self.assertEqual((rows[1][4], rows[1][7], rows[1][15]), (0, 0, 0))
 
     def test_series_rosters_include_substitutes_and_winners_follow_fixed_ab_mapping(self):
         with tempfile.TemporaryDirectory() as directory, Ledger(Path(directory) / "ledger.sqlite3") as ledger:
