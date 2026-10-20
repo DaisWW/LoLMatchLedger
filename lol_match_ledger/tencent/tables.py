@@ -1,5 +1,6 @@
 """Project one ledger report into the four shared sheets."""
 
+from decimal import Decimal
 from pathlib import Path
 
 from ..reports import series_date_labels, series_reward_values
@@ -45,7 +46,7 @@ def tables(report):
 
 
 def _player_order(player):
-    return -(player["avg_rating"] if player["avg_rating"] is not None else -1)
+    return (-Decimal(player["reward"]), -(player["avg_rating"] if player["avg_rating"] is not None else -1))
 
 
 def rate(value):

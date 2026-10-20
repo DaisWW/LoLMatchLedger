@@ -310,7 +310,7 @@ async function run() {
       return;
     }
     case "statistics": {
-      const expected=["reward-low","zero-rates","few-games","many-games-b","many-games-a","game-low","series-low","reward-high","null-series","null-game"];
+      const expected=["reward-high","zero-rates","few-games","many-games-b","many-games-a","game-low","series-low","null-series","null-game","reward-low"];
       const rows=renderedRows("player-stats");
       assert.deepEqual(rows[0],["姓名","奖金（元）","参赛场次","系列赛胜场","系列赛胜率","出场局数","小局胜场","小局胜率","击杀","死亡","助攻","累计 KDA",
         "场均击杀","场均死亡","场均助攻","场均评分","胜方 MVP（次）","败方 MVP（次）","场均 MVP"]);
@@ -321,7 +321,7 @@ async function run() {
       assert.deepEqual(rows.find(row=>row[0]==="reward-high").slice(12),["6.00","3.00","8.00","0.00","—","—","—"]);
       Object.assign(server.report.players[0],{avg_rating:13.234,winner_mvp:1,loser_mvp:0,mvp_rate:1/3});
       await refresh();
-      assert.deepEqual(renderedRows("player-stats").slice(1).map(row=>row[0]),["game-low",...expected.filter(name=>name!=="game-low")]);
+      assert.deepEqual(renderedRows("player-stats").slice(1).map(row=>row[0]),["reward-high","game-low",...expected.filter(name=>!["reward-high","game-low"].includes(name))]);
       const changed=renderedRows("player-stats").find(row=>row[0]==="game-low");
       assert.deepEqual(changed.slice(12),["0.60","0.30","0.80","13.23","1","0","33.33%"]);
       const seriesRows=renderedRows("series-stats");
@@ -343,7 +343,7 @@ async function run() {
       server.report.players.reverse();
       await refresh();
       assert.deepEqual(renderedRows("player-stats").slice(1).map(row=>row[0]),
-        ["game-low","reward-low","zero-rates","many-games-a","many-games-b","few-games","series-low","reward-high","null-game","null-series"]);
+        ["reward-high","game-low","zero-rates","many-games-a","many-games-b","few-games","series-low","null-game","null-series","reward-low"]);
       return;
     }
     case "screenshot":
