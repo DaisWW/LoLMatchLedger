@@ -21,6 +21,7 @@ CREATE TABLE IF NOT EXISTS performances (
     team TEXT NOT NULL, champion TEXT NOT NULL,
     kills INTEGER NOT NULL, deaths INTEGER NOT NULL, assists INTEGER NOT NULL,
     rating REAL, mvp INTEGER CHECK(mvp IN (0, 1)),
+    position TEXT CHECK(position IN ('上单', '打野', '中单', '下路', '辅助')),
     PRIMARY KEY(series_id, game_number, player_id),
     FOREIGN KEY(series_id, game_number) REFERENCES games(series_id, number)
         ON DELETE CASCADE

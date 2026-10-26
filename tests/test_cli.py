@@ -50,6 +50,25 @@ class CliTests(unittest.TestCase):
         file.write_text('{"players": [null]}', encoding="utf-8")
         self.assertIn("JSON 对象", self.run_cli("players", str(file), expected=1)["error"])
 
+    def test_positions_only_cli_patches_existing_games_and_preserves_local_data_on_sync_failure(self):
+        self.run_cli("players", "examples/players.json")
+        self.run_cli("series", "examples/series.json")
+        self.run_cli("import", "examples/games.json")
+        path = Path(self.directory.name) / "positions.json"
+        data = {"series_id": "demo-bo3", "game_number": 1, "players": [{"name": "小王", "position": "中单"}]}
+        path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        self.run_cli("positions", str(path))
+        self.assertEqual(self.run_cli("positions", str(path))["games"][0]["status"], "unchanged")
+        data["players"][0]["position"] = "辅助"
+        path.write_text(json.dumps([data], ensure_ascii=False), encoding="utf-8")
+        self.assertIn("位置冲突", self.run_cli("positions", str(path), expected=1)["error"])
+        failed = self.run_cli("positions", str(path), "--replace", "--sync", expected=1)
+        self.assertTrue(failed["local_saved"])
+        self.assertEqual(failed["retry_args"][-1], "sync")
+        report = self.run_cli("report")
+        self.assertEqual(next(p for p in report["players"] if p["name"] == "小王")["common_position"], "辅33.3%")
+        self.assertEqual(len(report["games"]), 30)
+
     def test_context_returns_complete_reusable_inputs_for_ai(self):
         self.run_cli("players", "examples/players.json")
         self.run_cli("series", "examples/series.json")

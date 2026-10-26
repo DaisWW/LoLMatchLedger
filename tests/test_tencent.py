@@ -27,7 +27,7 @@ def report(players=0):
                          "completed_series": 1, "series_wins": 1, "series_win_rate": 1,
                          "kills": 5, "deaths": 0, "assists": 2, "kda": None,
                          "avg_kills": 5, "avg_deaths": 0, "avg_assists": 2, "avg_rating": None,
-                         "winner_mvp": None, "loser_mvp": None, "mvp_rate": None,
+                         "winner_mvp": None, "loser_mvp": None, "mvp_rate": None, "common_position": None,
                          "reward": "12.34"} for i in range(players)],
             "series": [], "games": [], "rewards": []}
 
@@ -180,13 +180,13 @@ print(json.dumps({**result, "snapshot_called": snapshot_called}, ensure_ascii=Tr
         self.client.metadata["个人统计"] = {"title": "个人统计", "sheetId": "个人统计", "rowTotal": 1500, "columnTotal": 26}
         sync(self.client, "file", report(1300), self.state)
         writes = [r for r in self.client.writes if r["sheetId"] == "个人统计"]
-        self.assertEqual([r["gridData"]["startRow"] for r in writes], [0, 526, 1052])
+        self.assertEqual([r["gridData"]["startRow"] for r in writes], [0, 500, 1000])
         self.assertEqual(sum(len(r["gridData"]["rows"]) for r in writes), 1301)
 
     def test_new_sheet_capacity_respects_creation_limit(self):
         with self.assertRaisesRegex(LedgerError, "扩展"):
             sync(self.client, "file", report(1300), self.state)
-        self.assertEqual(self.client.metadata["个人统计"]["rowTotal"], 526)
+        self.assertEqual(self.client.metadata["个人统计"]["rowTotal"], 500)
         self.assertFalse(json.loads(self.state.read_text(encoding="utf-8"))["complete"])
 
     def test_existing_capacity_is_checked_without_deleting_sheets(self):

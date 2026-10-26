@@ -57,6 +57,7 @@
           "account": {"type": "string", "minLength": 1},
           "team": {"type": "string", "minLength": 1},
           "champion": {"type": "string", "minLength": 1},
+          "position": {"enum": ["上单", "打野", "中单", "下路", "辅助", null], "description": "本局实际位置；仅按清晰截图证据识别，无法判断时为 null；省略更正时保留原值"},
           "kills": {"type": "integer", "minimum": 0},
           "deaths": {"type": "integer", "minimum": 0},
           "assists": {"type": "integer", "minimum": 0},

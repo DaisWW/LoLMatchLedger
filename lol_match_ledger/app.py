@@ -55,6 +55,8 @@ class Application:
                 result = ledger.add_series(document)
             elif command == "import":
                 result = ledger.import_games(document.get("games"), document.get("replace", False))
+            elif command == "positions":
+                result = ledger.import_positions(document.get("games"), document.get("replace", False))
             elif command == "reward":
                 if "paid" in document:
                     raise LedgerError("奖金只登记金额，不再接收 paid 发放状态")
@@ -80,7 +82,7 @@ class Application:
                 result = self._publish(ledger)
             else:
                 raise LedgerError(f"未知操作：{command}")
-            if sync_after and command in ("import", "reward"):
+            if sync_after and command in ("import", "positions", "reward"):
                 try:
                     result["sync"] = self._publish(ledger)
                 except (LedgerError, OSError, sqlite3.Error) as error:

@@ -10,6 +10,18 @@ from decimal import Decimal, Inexact, InvalidOperation, localcontext
 from .errors import LedgerError
 
 
+POSITIONS = ("上单", "打野", "中单", "下路", "辅助")
+
+
+def position(value) -> str | None:
+    if value is None:
+        return None
+    value = text(value, "position 位置")
+    if value not in POSITIONS:
+        raise LedgerError("position 位置必须为上单、打野、中单、下路或辅助；无法判断时用 null")
+    return value
+
+
 def record(value, field: str) -> dict:
     if not isinstance(value, dict):
         raise LedgerError(f"{field} 必须是 JSON 对象")
@@ -139,6 +151,8 @@ def normalize_game(document: dict, series: dict, accounts: dict, names: dict | N
             performances[-1]["rating"] = rating(row["rating"])
         if "mvp" in row:
             performances[-1]["mvp"] = boolean(row["mvp"], "mvp") if row["mvp"] is not None else None
+        if "position" in row:
+            performances[-1]["position"] = position(row["position"])
     if any(sum(row["team"] == team for row in performances) != 5 for team in teams):
         raise LedgerError("每支队伍必须各有 5 人")
     validate_mvp(performances)

@@ -30,7 +30,7 @@ class EditConflictTests(unittest.TestCase):
 
     def test_stale_game_save_and_delete_reject_changes_to_details_source_metrics_or_evidence(self):
         self.ledger.import_games([{**game(), "screenshot": screenshot()}])
-        for field in ("kills", "source", "rating", "mvp", "screenshot"):
+        for field in ("kills", "source", "rating", "mvp", "position", "screenshot"):
             with self.subTest(field=field):
                 cached = entry_context(self.ledger.report(), "s1")["games"][0]
                 cached["expected_revision"] = self.versions()["1"]
@@ -41,6 +41,8 @@ class EditConflictTests(unittest.TestCase):
                     latest["screenshot"]["players"][0]["damage"] = "63.1k"
                 elif field == "mvp":
                     latest["players"][0][field] = True
+                elif field == "position":
+                    latest["players"][0][field] = "中单"
                 else:
                     latest["players"][0][field] += 1
                 self.ledger.import_games([latest], replace=True)

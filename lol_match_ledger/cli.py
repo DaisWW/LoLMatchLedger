@@ -27,10 +27,11 @@ def parser():
     ui = commands.add_parser("ui", help="启动本机人工录入网页")
     ui.add_argument("--port", type=int, help="本机端口，默认 8765")
     ui.add_argument("--no-browser", action="store_true", help="不自动打开浏览器")
-    for name, help_text in (("players", "登记人员与账号"), ("series", "登记 BO3/BO5 比赛"), ("import", "录入一个小局或小局数组")):
+    for name, help_text in (("players", "登记人员与账号"), ("series", "登记 BO3/BO5 比赛"), ("import", "录入一个小局或小局数组"),
+                            ("positions", "为已录小局补充截图识别的位置")):
         command = commands.add_parser(name, help=help_text)
         command.add_argument("file", help="JSON 文件路径")
-        if name == "import":
+        if name in ("import", "positions"):
             command.add_argument("--replace", action="store_true", help="明确更正已有小局")
             command.add_argument("--sync", action="store_true", help="本地录入后同步腾讯表格")
     delete = commands.add_parser("delete-game", help="撤销误录小局；只能保留连续有效的小局")
@@ -64,7 +65,7 @@ def parser():
 def command_document(args) -> dict:
     if args.command in ("players", "series"):
         return load_json(args.file)
-    if args.command == "import":
+    if args.command in ("import", "positions"):
         document = load_json(args.file)
         return {"games": document if isinstance(document, list) else [document],
                 "replace": args.replace, "sync": args.sync}

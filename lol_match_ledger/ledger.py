@@ -6,7 +6,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from uuid import uuid4
 
-from .domain import boolean, integer, money, money_cents, normalize_game, normalize_screenshot, normalize_series, rating, record, series_state, text, validate_mvp
+from .domain import boolean, integer, money, money_cents, normalize_game, normalize_screenshot, normalize_series, position, rating, record, series_state, text, validate_mvp
 from .errors import LedgerError
 from .reports import game_revisions, read_report
 
@@ -22,6 +22,7 @@ class Ledger:
             self.db.executescript(Path(__file__).with_name("schema.sql").read_text(encoding="utf-8"))
             self._migrate_game_ids()
             self._migrate_metrics()
+            self._migrate_positions()
         except Exception:
             self.db.close()
             raise
@@ -64,6 +65,13 @@ class Ledger:
                             value = boolean(value, "截图 mvp")
                         self.db.execute(f"UPDATE performances SET {name}=? WHERE series_id=? AND game_number=? AND player_id=?",
                                         (value, row["series_id"], row["game_number"], player["player_id"]))
+
+    def _migrate_positions(self):
+        if "position" in {row["name"] for row in self.db.execute("PRAGMA table_info(performances)")}:
+            return
+        with self._write():
+            if "position" not in {row["name"] for row in self.db.execute("PRAGMA table_info(performances)")}:
+                self.db.execute("ALTER TABLE performances ADD COLUMN position TEXT CHECK(position IN ('上单', '打野', '中单', '下路', '辅助'))")
 
     @contextmanager
     def _write(self):
@@ -173,11 +181,20 @@ class Ledger:
         games = [dict(row) for row in self.db.execute("SELECT * FROM games WHERE series_id=? ORDER BY number", (series_id,))]
         return series_state(self._series(series_id), games)
 
-    def _check_game_revision(self, series_id, number, expected_revision):
-        expected_revision = text(expected_revision, "expected_revision")
-        current = game_revisions(read_report(self.db)).get(series_id, {}).get(str(number))
-        if expected_revision != current:
-            raise LedgerError("比赛、小局或人员信息已变化，请核对后重新载入小局")
+    def _check_game_revisions(self, documents):
+        # Validate every loaded version against one snapshot before writing any game.
+        revisions = None
+        for document in documents:
+            record(document, "小局")
+            if "expected_revision" not in document:
+                continue
+            series_id = text(document.get("series_id"), "series_id")
+            number = integer(document.get("game_number"), "game_number", 1)
+            expected = text(document["expected_revision"], "expected_revision")
+            if revisions is None:
+                revisions = game_revisions(read_report(self.db))
+            if expected != revisions.get(series_id, {}).get(str(number)):
+                raise LedgerError("比赛、小局或人员信息已变化，请核对后重新载入小局")
 
     def import_games(self, documents: list, replace: bool = False) -> dict:
         if not isinstance(documents, list) or not documents:
@@ -186,26 +203,19 @@ class Ledger:
         results = []
         affected = set()
         with self._write():
-            # Check the whole batch against its loaded snapshot before changing any game.
-            for document in documents:
-                record(document, "小局")
-                if "expected_revision" in document:
-                    self._check_game_revision(text(document.get("series_id"), "series_id"),
-                                              integer(document.get("game_number"), "game_number", 1),
-                                              document["expected_revision"])
+            self._check_game_revisions(documents)
             accounts = dict(self.db.execute("SELECT key, player_id FROM accounts"))
             names = {}
             for person in self.db.execute("SELECT id, name FROM players"):
                 names[person["name"]] = None if person["name"] in names else person["id"]
             for document in documents:
-                record(document, "小局")
                 series_id = text(document.get("series_id"), "series_id")
                 game = normalize_game(document, self._series(series_id), accounts, names)
                 number = game["number"]
                 existing = self.db.execute("SELECT digest, source FROM games WHERE series_id=? AND number=?",
                                            (series_id, number)).fetchone()
                 previous_performances = {row["player_id"]: dict(row) for row in self.db.execute("""
-                    SELECT player_id, account, rating, mvp FROM performances WHERE series_id=? AND game_number=?
+                    SELECT player_id, account, rating, mvp, position FROM performances WHERE series_id=? AND game_number=?
                 """, (series_id, number))}
                 if existing and replace:
                     for row in game["performances"]:
@@ -226,17 +236,17 @@ class Ledger:
                 for row in game["performances"]:
                     old = previous_performances.get(row["player_id"], {})
                     raw = screenshot_players.get(row["player_id"], {})
-                    for key in ("rating", "mvp"):
+                    for key in ("rating", "mvp", "position"):
                         if key not in row:
                             row[key] = raw.get(key, old.get(key))
                         if key == "rating":
                             row[key] = rating(row[key])
-                        elif row[key] is not None:
+                        elif key == "mvp" and row[key] is not None:
                             row[key] = bool(row[key])
                         metrics_changed = metrics_changed or row[key] != old.get(key)
                 validate_mvp(game["performances"])
                 if existing and metrics_changed and not replace:
-                    raise LedgerError(f"{series_id} 第 {number} 局评分/MVP 数据冲突；核对后使用 --replace 更正")
+                    raise LedgerError(f"{series_id} 第 {number} 局评分/MVP/位置 数据冲突；核对后使用 --replace 更正")
                 if existing and existing["digest"] == game["digest"]:
                     status = "unchanged"
                     if replace and existing["source"] != game["source"]:
@@ -244,9 +254,9 @@ class Ledger:
                         status = "replaced"
                     if replace:
                         cursor = self.db.executemany("""
-                            UPDATE performances SET account=:account, rating=:rating, mvp=:mvp
+                            UPDATE performances SET account=:account, rating=:rating, mvp=:mvp, position=:position
                             WHERE series_id=:series_id AND game_number=:game_number
-                            AND player_id=:player_id AND (account<>:account OR rating IS NOT :rating OR mvp IS NOT :mvp)
+                            AND player_id=:player_id AND (account<>:account OR rating IS NOT :rating OR mvp IS NOT :mvp OR position IS NOT :position)
                         """, [{**row, "series_id": series_id, "game_number": number}
                               for row in game["performances"]])
                         if cursor.rowcount:
@@ -260,8 +270,8 @@ class Ledger:
                         VALUES (:series_id, :number, :winner, :source, :digest)
                     """, game)
                     self.db.executemany("""
-                        INSERT INTO performances (series_id, game_number, player_id, account, team, champion, kills, deaths, assists, rating, mvp)
-                        VALUES (:series_id, :game_number, :player_id, :account, :team, :champion, :kills, :deaths, :assists, :rating, :mvp)
+                        INSERT INTO performances (series_id, game_number, player_id, account, team, champion, kills, deaths, assists, rating, mvp, position)
+                        VALUES (:series_id, :game_number, :player_id, :account, :team, :champion, :kills, :deaths, :assists, :rating, :mvp, :position)
                     """, [{**row, "series_id": series_id, "game_number": number} for row in game["performances"]])
                     status = "replaced" if existing else "created"
                 if screenshot is not None:
@@ -275,6 +285,46 @@ class Ledger:
                 results.append({"series_id": series_id, "game_number": number, "status": status})
             states = [self._validate_series(series_id) for series_id in sorted(affected)]
         return {"games": results, "series": states}
+
+    def import_positions(self, documents: list, replace: bool = False) -> dict:
+        if not isinstance(documents, list) or not documents:
+            raise LedgerError("位置数据必须包含至少一局")
+        boolean(replace, "replace")
+        results = []
+        seen = set()
+        with self._write():
+            self._check_game_revisions(documents)
+            for document in documents:
+                series_id = text(document.get("series_id"), "series_id")
+                number = integer(document.get("game_number"), "game_number", 1)
+                if not self.db.execute("SELECT 1 FROM games WHERE series_id=? AND number=?", (series_id, number)).fetchone():
+                    raise LedgerError(f"小局不存在：{series_id} 第 {number} 局；请先录入战绩")
+                players = document.get("players")
+                if not isinstance(players, list) or not 1 <= len(players) <= 10:
+                    raise LedgerError("位置 players 必须包含 1 到 10 人")
+                status = "unchanged"
+                for row in players:
+                    record(row, "选手位置")
+                    name = text(row.get("name"), "姓名")
+                    player_id = self._player(name)["id"]
+                    key = (series_id, number, player_id)
+                    if key in seen:
+                        raise LedgerError(f"同一小局的位置数据人员重复：{name}")
+                    seen.add(key)
+                    if "position" not in row:
+                        raise LedgerError("选手位置必须填写 position；无法判断时用 null")
+                    value = position(row["position"])
+                    previous = self.db.execute("SELECT position FROM performances WHERE series_id=? AND game_number=? AND player_id=?", key).fetchone()
+                    if previous is None:
+                        raise LedgerError(f"{name} 未参加 {series_id} 第 {number} 局")
+                    if previous["position"] == value:
+                        continue
+                    if previous["position"] is not None and not replace:
+                        raise LedgerError(f"{series_id} 第 {number} 局 {name} 位置冲突；核对后使用 --replace 更正")
+                    self.db.execute("UPDATE performances SET position=? WHERE series_id=? AND game_number=? AND player_id=?", (value, *key))
+                    status = "replaced"
+                results.append({"series_id": series_id, "game_number": number, "status": status})
+        return {"games": results}
 
     def _validate_series(self, series_id: str) -> dict:
         state = self._state(series_id)
@@ -296,7 +346,8 @@ class Ledger:
         number = integer(number, "game_number", 1)
         with self._write():
             if expected_revision is not None:
-                self._check_game_revision(series_id, number, expected_revision)
+                self._check_game_revisions([{"series_id": series_id, "game_number": number,
+                                             "expected_revision": expected_revision}])
             cursor = self.db.execute("DELETE FROM games WHERE series_id=? AND number=?", (series_id, number))
             if not cursor.rowcount:
                 raise LedgerError("小局不存在")
