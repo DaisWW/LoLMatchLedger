@@ -46,6 +46,7 @@ def _request(path, method="GET", body=None, headers=None, form=False, timeout=30
 
 class TencentClient:
     supports_images = False
+    supports_freeze = False
 
     def __init__(self, credentials: dict, timeout: float = 30.0):
         self.timeout = timeout

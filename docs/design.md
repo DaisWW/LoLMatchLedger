@@ -115,6 +115,8 @@ flowchart LR
 
 每次上传前原子保存最大已触及范围和 `complete: false`；只有所有接口请求成功才记录 `complete: true`。腾讯没有跨子表事务，失败可能部分更新，完整重试恢复一致。本机文件锁不协调不同电脑。
 
+个人 token 每次写完一张子表后调用 `set_freeze`，冻结行数和列数均设为 1，保持标题行与第一列可见。冻结失败同样保留未完成状态及最大已触及范围，重试重新写入并设置冻结；旧 OAuth 接口无此公开操作，保留原有同步能力，冻结由用户在腾讯界面设置。
+
 `Application` 按凭据格式选择适配器：`token` 使用官方文档 MCP（创建文件）及独立 Sheet MCP（子表和单元格操作）；OAuth 的 Client ID / Open ID / Access Token 使用原 Open API。两种适配器共用现有快照发布、锁、分块和失败状态，不复制业务统计。
 
 OAuth API 的 1,000 行、200 列、10,000 单元格及单批 5 操作集中在 `client.py`，发布层沿用这些保守上限。MCP 适配器额外按 UTF-8 请求体字节拆分，预留余量低于腾讯建议的 1 MB。文字明确写为 STRING，数字写为 NUMBER，空字符串覆盖旧单元格；不使用会自动识别公式且跳过空值的 CSV 写入。子表网格容量和已用范围分开处理；接口未提供已用范围时按完整网格清理。
@@ -127,6 +129,6 @@ MCP 初始化后使用 JSON-RPC 调用固定工具，支持 JSON、SSE 和会话
 
 执行 `python -m unittest discover -s tests -v`。覆盖赛制、替补、查重、更正、回滚、统计快照、并发奖金、金额精度、配置、AI 上下文、HTTP 入口、腾讯分块与失败重试。安装 Node.js 后同一命令执行真实页面脚本的草稿回归；无 Node 时明确跳过。
 
-腾讯自动化测试使用模拟接口，覆盖 MCP 初始化、JSON/SSE、业务失败、脱敏、带类型写入、请求体分块和失败重试。个人 token 已完成主文档四张子表读回、12 张原图上传、重复同步及旧行旧列清理的真实验证；OAuth 路径未完成真实联调。浏览器里的图片展示效果尚未现场核对。发布前还应检查安装包包含 `schema.sql` 和网页资源，并用浏览器验证外部脚本与 CSP 可正常工作。
+腾讯自动化测试使用模拟接口，覆盖 MCP 初始化、JSON/SSE、业务失败、脱敏、带类型写入、请求体分块、重复冻结首行首列和失败重试。个人 token 已完成主文档四张子表读回、12 张原图上传、重复同步、旧行旧列清理及首行首列冻结的真实验证；OAuth 路径未完成真实联调。浏览器里的图片展示效果尚未现场核对。发布前还应检查安装包包含 `schema.sql` 和网页资源，并用浏览器验证外部脚本与 CSP 可正常工作。
 
 协议来源：[腾讯官方 MCP 说明包](https://cdn.addon.tencentsuite.com/static/tencent-docs.zip)（`references/manage_references.md`、`sheet/api/mcp-api.md`）与服务的 `tools/list`；[OAuth](https://docs.qq.com/open/document/app/oauth2/)、[创建文件](https://docs.qq.com/open/document/app/openapi/v2/file/files/create.html)、[V3 更新](https://docs.qq.com/open/document/app/openapi/v3/sheet/batchupdate/update.html)、[请求限制](https://docs.qq.com/open/document/app/openapi/v3/sheet/batchupdate/request.html)。

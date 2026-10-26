@@ -34,6 +34,7 @@ def report(players=0):
 
 class FakeClient:
     supports_images = False
+    supports_freeze = False
 
     def __init__(self):
         self.metadata = {}
@@ -213,6 +214,16 @@ print(json.dumps({**result, "snapshot_called": snapshot_called}, ensure_ascii=Tr
         self.assertEqual(sent.get_header("Access-token"), "token")
         self.assertEqual(sent.get_method(), "POST")
         self.assertIn(b"type=sheet", sent.data)
+
+    def test_oauth_sync_keeps_supported_snapshot_operations(self):
+        client = TencentClient({"client_id": "client", "open_id": "user", "access_token": "token"})
+        metadata = [{"title": title, "sheetId": title, "rowTotal": 200, "columnTotal": 26}
+                    for title in tables(report())]
+        with patch.object(client, "sheets", return_value=metadata), patch.object(client, "update") as update:
+            self.assertTrue(sync(client, "file", report(), self.state)["synced"])
+        self.assertEqual(update.call_count, 4)
+        for call in update.call_args_list:
+            self.assertTrue(all(set(request) == {"updateRangeRequest"} for request in call.args[1]))
 
     def test_request_construction_errors_are_sanitized(self):
         for error in (ValueError("private-token"), UnicodeError("private-token")):

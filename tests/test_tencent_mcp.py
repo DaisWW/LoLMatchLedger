@@ -129,6 +129,60 @@ class McpPublicationTests(unittest.TestCase):
     def setUp(self):
         self.client = TencentMcpClient({"token": "token"})
 
+    def test_sync_freezes_header_row_and_first_column_on_every_sync(self):
+        titles = ("个人统计", "比赛记录", "小局明细", "人员名单")
+        metadata = [{"sheet_id": f"s{i}", "sheet_name": title, "row_count": 200, "col_count": 26,
+                     "used_range": {"row_count": 0, "col_count": 0}}
+                    for i, title in enumerate((*titles, "朋友备注"))]
+        freezes = []
+
+        def server(name, arguments):
+            if name == "get_sheet_info":
+                return {"sheets": metadata}
+            if name == "set_freeze":
+                freezes.append(copy.deepcopy(arguments))
+            return {}
+
+        with tempfile.TemporaryDirectory() as directory, patch.object(self.client._sheet, "call", side_effect=server):
+            state = Path(directory) / "sync.json"
+            for snapshot in (report(1), report()):
+                freezes.clear()
+                self.assertTrue(sync(self.client, "file", snapshot, state)["synced"])
+                self.assertEqual(freezes, [{"file_id": "file", "sheet_id": f"s{i}", "row_count": 1, "col_count": 1}
+                                          for i in range(len(titles))])
+
+    def test_failed_freeze_keeps_sync_incomplete_and_retry_clears_old_rows(self):
+        metadata = [{"sheet_id": title, "sheet_name": title, "row_count": 200, "col_count": 26,
+                     "used_range": {"row_count": 0, "col_count": 0}}
+                    for title in ("个人统计", "比赛记录", "小局明细", "人员名单")]
+        writes = []
+        failed = False
+
+        def server(name, arguments):
+            nonlocal failed
+            if name == "get_sheet_info":
+                return {"sheets": metadata}
+            if name == "set_range_value":
+                writes.append(copy.deepcopy(arguments))
+            if name == "set_freeze" and not failed:
+                failed = True
+                raise LedgerError("模拟冻结设置失败")
+            return {}
+
+        with tempfile.TemporaryDirectory() as directory, patch.object(self.client._sheet, "call", side_effect=server):
+            state = Path(directory) / "sync.json"
+            with self.assertRaisesRegex(LedgerError, "冻结设置失败"):
+                sync(self.client, "file", report(3), state)
+            saved = json.loads(state.read_text(encoding="utf-8"))
+            self.assertFalse(saved["complete"])
+            self.assertEqual(saved["sheets"]["个人统计"]["rows"], 4)
+            writes.clear()
+            self.assertTrue(sync(self.client, "file", report(1), state)["synced"])
+            stale = [value for value in writes[0]["values"] if value["row"] > 1]
+            self.assertEqual(len(stale), 38)
+            self.assertTrue(all(value["string_value"] == "" for value in stale))
+            self.assertTrue(json.loads(state.read_text(encoding="utf-8"))["complete"])
+
     def test_sheet_capacity_and_used_extent_are_distinct(self):
         sheets = [{"sheet_id": "s1", "sheet_name": "个人统计", "row_count": 200, "col_count": 26,
                    "used_range": {"row_count": 4, "col_count": 16}},

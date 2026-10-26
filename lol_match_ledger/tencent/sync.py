@@ -146,6 +146,8 @@ def _sync_tables(client, file_id, report, state_path):
             for (image_title, row, column), image in images.items():
                 if image_title == title:
                     client.insert_image(file_id, meta["sheetId"], row, column, image["content"])
+        if client.supports_freeze:
+            client.freeze_headers(file_id, meta["sheetId"])
         state["sheets"][title] = {"rows": len(rows), "columns": len(rows[0])}
         save_json(state_path, state)
     for title in ("奖金明细", "工作表1"):

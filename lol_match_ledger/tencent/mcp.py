@@ -121,6 +121,7 @@ class TencentMcpClient:
     """Use the same publication operations as the OAuth adapter."""
 
     supports_images = True
+    supports_freeze = True
 
     def __init__(self, credentials, timeout=30.0):
         token = text(credentials.get("token"), "腾讯 token")
@@ -211,3 +212,6 @@ class TencentMcpClient:
 
     def set_dimensions(self, file_id, sheet_id, dimensions):
         self._sheet.call("set_dimension_size", {"file_id": file_id, "sheet_id": sheet_id, "dimensions": dimensions})
+
+    def freeze_headers(self, file_id, sheet_id):
+        self._sheet.call("set_freeze", {"file_id": file_id, "sheet_id": sheet_id, "row_count": 1, "col_count": 1})
