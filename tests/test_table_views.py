@@ -16,7 +16,7 @@ def player(name, reward="200.00", series_rate=0.5, game_rate=0.5, games=4, ratin
             "kills": 6, "deaths": 3, "assists": 8, "kda": 14 / 3,
             "avg_kills": 6 / games if games else None, "avg_deaths": 3 / games if games else None,
             "avg_assists": 8 / games if games else None, "avg_rating": rating,
-            "winner_mvp": None, "loser_mvp": None, "mvp_rate": None, "common_position": None}
+            "winner_mvp": None, "loser_mvp": None, "mvp_rate": None}
 
 
 def report(players):
@@ -38,8 +38,8 @@ class TableViewTests(unittest.TestCase):
         rows = tables(source)["个人统计"]
         self.assertEqual(rows[0], ["姓名", "奖金(元)", "参赛场次", "系列赛胜场", "系列赛胜率(%)",
                                    "出场局数", "小局胜场", "小局胜率(%)", "击杀", "死亡", "助攻", "累计KDA",
-                                   "场均击杀", "场均死亡", "场均助攻", "场均评分", "胜方MVP(次)", "败方MVP(次)", "场均MVP(%)", "常用位置"])
-        self.assertEqual(rows[1], ["甲", 200.0, 2, 1, 50.0, 4, 2, 50.0, 6, 3, 8, 4.67, 1.5, 0.75, 2.0, "", "", "", "", ""])
+                                   "场均击杀", "场均死亡", "场均助攻", "场均评分", "胜方MVP(次)", "败方MVP(次)", "场均MVP(%)"])
+        self.assertEqual(rows[1], ["甲", 200.0, 2, 1, 50.0, 4, 2, 50.0, 6, 3, 8, 4.67, 1.5, 0.75, 2.0, "", "", "", ""])
         self.assertEqual(source, original)
 
     def test_averages_and_mvp_keep_unknown_blank_and_zero_numeric(self):
@@ -50,8 +50,8 @@ class TableViewTests(unittest.TestCase):
         source = report([known, unknown])
         original = copy.deepcopy(source)
         indexed = {row[0]: row[12:] for row in tables(source)["个人统计"][1:]}
-        self.assertEqual(indexed["甲"], [2.67, 0, 3.33, 11.23, 2, 0, 66.67, ""])
-        self.assertEqual(indexed["乙"], [""] * 8)
+        self.assertEqual(indexed["甲"], [2.67, 0, 3.33, 11.23, 2, 0, 66.67])
+        self.assertEqual(indexed["乙"], [""] * 7)
         self.assertEqual(source, original)
 
     def test_rank_uses_reward_then_average_rating_before_display_rounding(self):

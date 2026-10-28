@@ -11,7 +11,7 @@ from lol_match_ledger.config import Settings
 from lol_match_ledger.domain import POSITIONS
 from lol_match_ledger.errors import LedgerError, SyncFailed
 from lol_match_ledger.ledger import Ledger
-from lol_match_ledger.reports import entry_context, game_revisions, read_report
+from lol_match_ledger.reports import entry_context, game_revisions, public_report, read_report
 from lol_match_ledger.tencent.tables import tables
 from test_ledger import game, roster, screenshot
 from test_tencent import FakeClient
@@ -40,44 +40,18 @@ class PositionTests(unittest.TestCase):
         self.ledger.close()
         self.directory.cleanup()
 
-    def player(self, number):
-        return next(p for p in self.ledger.report()["players"] if p["id"] == f"p{number}")
+    def performance(self, number, game_number=1):
+        return next(p for p in self.ledger.report()["games"]
+                    if p["player_id"] == f"p{number}" and p["game_number"] == game_number)
 
-    def test_common_position_uses_person_appearances_ties_unknowns_and_recalculates_on_delete(self):
-        first, second, third = positioned_game(), positioned_game(2, "乙队"), positioned_game(3)
-        first["players"][0]["position"] = "辅助"
-        second["players"][0]["position"] = "中单"
-        third["players"][0]["position"] = "中单"
-        second["players"][1]["account"] = "Account10"
-        third["players"][2]["position"] = None
-        del first["players"][3]["position"]
-        del second["players"][3]["position"]
-        del third["players"][3]["position"]
-        second["players"].reverse()  # Positions follow the person, not screenshot row order.
-        self.ledger.import_games([first, second, third])
-        self.assertEqual(self.player(0)["common_position"], "中66.7%，辅33.3%")
-        self.assertEqual(self.player(1)["common_position"], "野100%")
-        self.assertEqual(self.player(10)["common_position"], "野100%")
-        self.assertEqual(self.player(2)["common_position"], "中66.7%")
-        self.assertIsNone(self.player(3)["common_position"])
-        self.ledger.delete_game("s1", 3)
-        self.assertEqual(self.player(0)["common_position"], "中50%，辅50%")
-        self.ledger.delete_game("s1", 2)
-        self.assertEqual(self.player(0)["common_position"], "辅100%")
-        self.assertIsNone(self.player(10)["common_position"])
-
-    def test_only_top_three_positions_are_shown_with_all_appearances_as_denominator(self):
-        self.ledger.add_series({"id": "s2", "date": "2026-10-13", "format": "BO5", "teams": ["甲队", "乙队"]})
-        self.ledger.add_series({"id": "s3", "date": "2026-10-14", "format": "BO3", "teams": ["甲队", "乙队"]})
-        entries = []
-        for sid, values in (("s2", ["上单", "上单", "中单", "打野", "辅助"]), ("s3", ["上单", "中单", None])):
-            for number, value in enumerate(values, 1):
-                data = positioned_game(number, "甲队" if number % 2 else "乙队")
-                data["series_id"] = sid
-                data["players"][0]["position"] = value
-                entries.append(data)
-        self.ledger.import_games(entries)
-        self.assertEqual(self.player(0)["common_position"], "上37.5%，中25%，野12.5%")
+    def test_reports_keep_legacy_positions_without_common_position_statistics(self):
+        self.ledger.import_games([positioned_game(), game(2, "乙队")])
+        report = self.ledger.report()
+        for snapshot in (report, public_report(report)):
+            self.assertTrue(all("common_position" not in p for p in snapshot["players"]))
+        self.assertEqual(self.performance(0)["position"], "上单")
+        self.assertIsNone(self.performance(0, 2)["position"])
+        self.assertNotIn("常用位置", tables(report)["个人统计"][0])
 
     def test_full_import_preserves_omitted_position_and_requires_replace_to_change_or_clear(self):
         self.ledger.import_games([positioned_game()])
@@ -89,15 +63,14 @@ class PositionTests(unittest.TestCase):
         with self.assertRaisesRegex(LedgerError, "位置.*冲突"):
             self.ledger.import_games([changed])
         self.ledger.import_games([changed], replace=True)
-        self.assertEqual(self.player(0)["common_position"], "辅100%")
+        self.assertEqual(self.performance(0)["position"], "辅助")
         self.assertEqual(self.ledger.report()["series"], before["series"])
         changed["players"][0]["position"] = None
         with self.assertRaisesRegex(LedgerError, "位置.*冲突"):
             self.ledger.import_games([changed])
         self.ledger.import_games([changed], replace=True)
         cleared = self.ledger.report()
-        self.assertIsNone(self.player(0)["common_position"])
-        self.assertIsNone(next(row for row in cleared["games"] if row["player_id"] == "p0")["position"])
+        self.assertIsNone(self.performance(0)["position"])
         self.assertEqual(self.ledger.import_games(entry_context(cleared, "s1")["games"])["games"][0]["status"], "unchanged")
         self.assertEqual(self.ledger.report(), cleared)
 
@@ -109,13 +82,11 @@ class PositionTests(unittest.TestCase):
         document = positions()
         self.assertEqual(self.ledger.import_positions([document])["games"][0]["status"], "replaced")
         after = self.ledger.report()
-        self.assertEqual(self.player(0)["common_position"], "中50%")
+        self.assertEqual(self.performance(0)["position"], "中单")
         self.assertNotEqual(game_revisions(after)["s1"]["1"], cached_revision)
         self.assertEqual(self.ledger.import_positions([document])["games"][0]["status"], "unchanged")
         self.assertEqual(self.ledger.report(), after)
         stripped = copy.deepcopy(after)
-        for player in stripped["players"]:
-            player["common_position"] = None
         for row in stripped["games"]:
             row["position"] = None
         self.assertEqual(stripped, before)
@@ -123,7 +94,7 @@ class PositionTests(unittest.TestCase):
             with self.subTest(value=value), self.assertRaisesRegex(LedgerError, "位置冲突"):
                 self.ledger.import_positions([positions(value=value)])
         self.ledger.import_positions([positions(value="辅助")], replace=True)
-        self.assertEqual(self.player(0)["common_position"], "辅50%")
+        self.assertEqual(self.performance(0)["position"], "辅助")
         self.ledger.import_positions([positions(value=None)], replace=True)
         self.assertEqual(self.ledger.report(), before)
 
@@ -199,7 +170,7 @@ class PositionTests(unittest.TestCase):
         with Ledger(legacy_path) as reopened:
             self.assertEqual(reopened.report(), after)
 
-    def test_automatic_sync_publishes_position_and_failed_sync_keeps_local_patch_for_retry(self):
+    def test_legacy_position_sync_preserves_patch_without_publishing_common_position(self):
         self.ledger.import_games([{**game(), "source": "人工录入"}])
         root = Path(self.directory.name)
         settings = Settings(db=self.path, credentials=root / "missing.json", target=root / "target.json")
@@ -210,15 +181,14 @@ class PositionTests(unittest.TestCase):
         with patch.object(app, "_client", return_value=client):
             with self.assertRaises(SyncFailed):
                 app.execute("positions", {"games": [positions()], "sync": True})
-            self.assertEqual(self.player(0)["common_position"], "中100%")
+            self.assertEqual(self.performance(0)["position"], "中单")
             self.assertTrue(app.execute("sync")["synced"])
         self.assertEqual(self.ledger.import_positions([positions()])["games"][0]["status"], "unchanged")
         sheet = tables(self.ledger.report())["个人统计"]
-        column = sheet[0].index("常用位置")
-        self.assertEqual(next(row for row in sheet[1:] if row[0] == "选手0")[column], "中100%")
-        self.assertEqual(next(row for row in sheet[1:] if row[0] == "选手10")[column], "")
+        self.assertNotIn("常用位置", sheet[0])
+        self.assertEqual(len(sheet[0]), 19)
         writes = [w for w in client.writes if w["sheetId"] == "个人统计"]
-        self.assertEqual(writes[-1]["gridData"]["rows"][1]["values"][column]["cellValue"], {"text": "中100%"})
+        self.assertTrue(all(len(row["values"]) == 19 for row in writes[-1]["gridData"]["rows"]))
 
 
 if __name__ == "__main__":

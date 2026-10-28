@@ -6,7 +6,7 @@ from decimal import Decimal
 from hashlib import sha256
 from sqlite3 import Connection
 
-from .domain import POSITIONS, money, series_state
+from .domain import money, series_state
 from .errors import LedgerError
 
 
@@ -37,7 +37,6 @@ def read_report(db: Connection) -> dict:
 
 
 def build_report(players: list, accounts: list, series: list, details: list, rewards: list) -> dict:
-    position_labels = dict(zip(POSITIONS, ("上", "野", "中", "下", "辅")))
     states = {row["id"]: row for row in series}
     performances = defaultdict(list)
     allocations = defaultdict(list)
@@ -65,12 +64,7 @@ def build_report(players: list, accounts: list, series: list, details: list, rew
         mvp_rows = [row for row in rows if row["mvp"] is not None]
         winner_mvp = sum(row["mvp"] and row["team"] == row["winner"] for row in mvp_rows)
         loser_mvp = sum(row["mvp"] and row["team"] != row["winner"] for row in mvp_rows)
-        positions = Counter(row["position"] for row in rows if row["position"] is not None)
-        common_positions = sorted(positions, key=lambda p: (-positions[p], POSITIONS.index(p)))[:3]
-        common_position = "，".join(f"{position_labels[p]}{positions[p] / len(rows):.1%}".replace(".0%", "%")
-                                   for p in common_positions) or None
         summaries.append({**player, "accounts": aliases[player_id], "game_ids": game_ids[player_id],
-                          "common_position": common_position,
                           "games": len(rows), "game_wins": game_wins,
                           "game_win_rate": game_wins / len(rows) if rows else None,
                           "series": len(participation), "completed_series": len(completed),

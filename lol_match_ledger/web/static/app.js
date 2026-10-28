@@ -71,11 +71,11 @@ async function reload() {
   $("game-count").textContent = series.reduce((sum, s) => sum + s.games, 0);
   $("reward-total").textContent = players.reduce((sum, p) => sum + Number(p.reward), 0).toFixed(2);
   table("player-stats", ["姓名", "奖金（元）", "参赛场次", "系列赛胜场", "系列赛胜率", "出场局数", "小局胜场", "小局胜率", "击杀", "死亡", "助攻", "累计 KDA",
-    "场均击杀", "场均死亡", "场均助攻", "场均评分", "胜方 MVP（次）", "败方 MVP（次）", "场均 MVP", "常用位置"],
+    "场均击杀", "场均死亡", "场均助攻", "场均评分", "胜方 MVP（次）", "败方 MVP（次）", "场均 MVP"],
     [...players].sort(playerOrder).map(p => [p.name, p.reward, p.series, p.series_wins, percent(p.series_win_rate), p.games, p.game_wins,
       percent(p.game_win_rate), p.kills, p.deaths, p.assists, p.kda == null ? (p.games ? "无死亡" : "—") : p.kda.toFixed(2),
       decimal(p.avg_kills), decimal(p.avg_deaths), decimal(p.avg_assists), decimal(p.avg_rating),
-      p.winner_mvp ?? "—", p.loser_mvp ?? "—", percent(p.mvp_rate), p.common_position ?? "—"]));
+      p.winner_mvp ?? "—", p.loser_mvp ?? "—", percent(p.mvp_rate)]));
   const teamMembers = new Map();
   state.report.games.forEach(g => {
     if (!teamMembers.has(g.series_id)) teamMembers.set(g.series_id, new Map());

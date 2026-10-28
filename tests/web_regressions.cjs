@@ -78,7 +78,7 @@ const statPlayer = (name, reward="200.00", seriesRate=0.5, gameRate=0.5, games=4
   ({name,accounts:[],game_ids:[],reward,series:2,series_wins:1,series_win_rate:seriesRate,games,game_wins:2,
     game_win_rate:gameRate,kills:6,deaths:3,assists:8,kda:14/3,
     avg_kills:6/games,avg_deaths:3/games,avg_assists:8/games,avg_rating:rating,
-    winner_mvp:null,loser_mvp:null,mvp_rate:null,common_position:null});
+    winner_mvp:null,loser_mvp:null,mvp_rate:null});
 const renderedRows = id => [...element(id).innerHTML.matchAll(/<tr>(.*?)<\/tr>/g)]
   .map(match => [...match[1].matchAll(/<t[dh]>(.*?)<\/t[dh]>/g)].map(cell => cell[1]));
 
@@ -314,17 +314,17 @@ async function run() {
       const expected=["reward-high","zero-rates","few-games","many-games-b","many-games-a","game-low","series-low","zero-rating","null-series","null-game","reward-low"];
       const rows=renderedRows("player-stats");
       assert.deepEqual(rows[0],["姓名","奖金（元）","参赛场次","系列赛胜场","系列赛胜率","出场局数","小局胜场","小局胜率","击杀","死亡","助攻","累计 KDA",
-        "场均击杀","场均死亡","场均助攻","场均评分","胜方 MVP（次）","败方 MVP（次）","场均 MVP","常用位置"]);
+        "场均击杀","场均死亡","场均助攻","场均评分","胜方 MVP（次）","败方 MVP（次）","场均 MVP"]);
       assert.deepEqual(rows.slice(1).map(row=>row[0]),expected);
       assert.equal(rows.find(row=>row[0]==="reward-high")[4],"0.00%");
       assert.equal(rows.find(row=>row[0]==="null-series")[4],"—");
       assert.equal(rows.find(row=>row[0]==="null-series")[15],"—");
-      assert.deepEqual(rows.find(row=>row[0]==="reward-high").slice(12),["6.00","3.00","8.00","0.00","—","—","—","—"]);
-      Object.assign(server.report.players[0],{avg_rating:13.234,winner_mvp:1,loser_mvp:0,mvp_rate:1/3,common_position:"中30%，辅20%，野20%"});
+      assert.deepEqual(rows.find(row=>row[0]==="reward-high").slice(12),["6.00","3.00","8.00","0.00","—","—","—"]);
+      Object.assign(server.report.players[0],{avg_rating:13.234,winner_mvp:1,loser_mvp:0,mvp_rate:1/3});
       await refresh();
       assert.deepEqual(renderedRows("player-stats").slice(1).map(row=>row[0]),["reward-high","game-low",...expected.filter(name=>!["reward-high","game-low"].includes(name))]);
       const changed=renderedRows("player-stats").find(row=>row[0]==="game-low");
-      assert.deepEqual(changed.slice(12),["0.60","0.30","0.80","13.23","1","0","33.33%","中30%，辅20%，野20%"]);
+      assert.deepEqual(changed.slice(12),["0.60","0.30","0.80","13.23","1","0","33.33%"]);
       const seriesRows=renderedRows("series-stats");
       assert.deepEqual(seriesRows[0],["日期","赛制","A队队员","B队队员","A胜局","B胜局","胜方","每人奖金（元）"]);
       assert.deepEqual(seriesRows[1],["2026-10-12","BO3","替补甲、队员甲","队员乙","1","2","B队","500"]);
