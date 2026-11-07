@@ -8,7 +8,7 @@ from uuid import uuid4
 
 from .domain import boolean, integer, money, money_cents, normalize_game, normalize_screenshot, normalize_series, position, rating, record, series_state, text, validate_mvp
 from .errors import LedgerError
-from .reports import game_revisions, read_report
+from .reports import entry_context, game_revisions, read_report
 
 
 class Ledger:
@@ -17,6 +17,7 @@ class Ledger:
         path.parent.mkdir(parents=True, exist_ok=True)
         self.db = sqlite3.connect(path, timeout=timeout)
         self.db.row_factory = sqlite3.Row
+        self._writing = False
         try:
             self.db.execute("PRAGMA foreign_keys = ON")
             self.db.executescript(Path(__file__).with_name("schema.sql").read_text(encoding="utf-8"))
@@ -75,10 +76,17 @@ class Ledger:
 
     @contextmanager
     def _write(self):
+        if self._writing:
+            yield
+            return
         # Lock before any read used to validate a write, not only at the first INSERT.
         with self.db:
             self.db.execute("BEGIN IMMEDIATE")
-            yield
+            self._writing = True
+            try:
+                yield
+            finally:
+                self._writing = False
 
     def import_players(self, document: dict) -> dict:
         record(document, "人员文件")
@@ -285,6 +293,50 @@ class Ledger:
                 results.append({"series_id": series_id, "game_number": number, "status": status})
             states = [self._validate_series(series_id) for series_id in sorted(affected)]
         return {"games": results, "series": states}
+
+    def import_entry(self, document: dict) -> dict:
+        series = normalize_series(document.get("series"))
+        games = document.get("games")
+        if not isinstance(games, list) or not games:
+            raise LedgerError("整场录入 games 必须包含至少一局")
+        for game in games:
+            if text(record(game, "小局").get("series_id"), "series_id") != series["id"]:
+                raise LedgerError("整场录入只能包含同一场比赛")
+        amount = money_cents(document["winner_reward"]) if "winner_reward" in document else None
+        with self._write():
+            registration = self.add_series(document["series"])
+            for game in games:
+                previous = self.db.execute("SELECT source FROM games WHERE series_id=? AND number=?",
+                                           (series["id"], game.get("game_number"))).fetchone()
+                if previous and previous["source"] != game.get("source"):
+                    raise LedgerError("已有小局原图来源冲突，请核对后用 import --replace 更正")
+            result = self.import_games(games)
+            state = result["series"][0]
+            if amount is not None:
+                if not state["winner"]:
+                    raise LedgerError("整场比赛结束后才能登记胜方奖金")
+                winners = list(self.db.execute("""
+                    SELECT DISTINCT p.id, p.name FROM performances g JOIN players p ON g.player_id=p.id
+                    WHERE g.series_id=? AND g.team=? ORDER BY p.id
+                """, (series["id"], state["winner"])))
+                recipients = {p["id"] for p in winners}
+                for reward in self.db.execute("SELECT * FROM rewards WHERE series_id=?", (series["id"],)):
+                    if reward["player_id"] not in recipients or reward["amount_cents"] != amount:
+                        raise LedgerError("已有奖金与本次胜方每人金额冲突，请核对后用 reward / delete-reward 更正")
+                for person in winners:
+                    self.set_reward(series["id"], person["id"], money(amount), person["name"])
+            report = read_report(self.db)
+            context = entry_context(report, series["id"])
+            saved = {g["game_number"]: g for g in context["games"]}
+            rewards = [r for r in report["rewards"] if r["series_id"] == series["id"]]
+            return {"registration": registration["status"], "series": state,
+                    "games": [{**g, "players": len(saved[g["game_number"]]["players"]),
+                               "source": saved[g["game_number"]]["source"]} for g in result["games"]],
+                    "next_game": context["next_game"],
+                    "participants": {team: sorted({p["name"] for g in context["games"] for p in g["players"]
+                                                   if p["team"] == team})
+                                     for team in (series["team_a"], series["team_b"])},
+                    "rewards": [{"name": r["name"], "amount": r["amount"]} for r in rewards]}
 
     def import_positions(self, documents: list, replace: bool = False) -> dict:
         if not isinstance(documents, list) or not documents:

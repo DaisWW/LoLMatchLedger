@@ -1,9 +1,12 @@
 import json
+import os
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+
+from test_tencent_images import PNG
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,10 +20,11 @@ class CliTests(unittest.TestCase):
     def tearDown(self):
         self.directory.cleanup()
 
-    def run_cli(self, *arguments, expected=0):
+    def run_cli(self, *arguments, expected=0, cwd=ROOT):
         process = subprocess.run([sys.executable, "-m", "lol_match_ledger", "--db", str(self.db),
                                   "--credentials", str(Path(self.directory.name) / "missing.json"), *arguments],
-                                 cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+                                 cwd=cwd, env={**os.environ, "PYTHONPATH": str(ROOT)},
+                                 capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(process.returncode, expected, process.stdout + process.stderr)
         return json.loads(process.stdout if expected == 0 else process.stderr)
 
@@ -49,6 +53,31 @@ class CliTests(unittest.TestCase):
         file = Path(self.directory.name) / "invalid.json"
         file.write_text('{"players": [null]}', encoding="utf-8")
         self.assertIn("JSON 对象", self.run_cli("players", str(file), expected=1)["error"])
+
+    def test_entry_cli_previews_and_imports_one_reusable_document(self):
+        directory = Path(self.directory.name)
+        self.run_cli("players", str(ROOT / "examples/players.json"), cwd=directory)
+        source = directory / "original.png"
+        source.write_bytes(PNG)
+        document = json.loads((ROOT / "examples/entry.json").read_text(encoding="utf-8"))
+        for game in document["games"]:
+            game["source"] = str(source)
+        path = directory / "entry.json"
+        path.write_text(json.dumps(document, ensure_ascii=False), encoding="utf-8")
+        before = self.db.read_bytes()
+        preview = self.run_cli("entry", str(path), "--dry-run", cwd=directory)
+        self.assertFalse(preview["local_saved"])
+        self.assertEqual(self.db.read_bytes(), before)
+        self.assertFalse((directory / "screenshots").exists())
+        result = self.run_cli("entry", str(path), cwd=directory)
+        self.assertTrue(result["local_saved"])
+        self.assertEqual((result["series"]["score_a"], result["series"]["score_b"]), (2, 1))
+        self.assertEqual(len(result["rewards"]), 5)
+        repeat = self.run_cli("entry", str(path), cwd=directory)
+        self.assertTrue(all(g["status"] == "unchanged" for g in repeat["games"]))
+        self.assertIn("不能", self.run_cli("entry", str(path), "--dry-run", "--sync", expected=1, cwd=directory)["error"])
+        path.write_text("[]", encoding="utf-8")
+        self.assertIn("JSON 对象", self.run_cli("entry", str(path), expected=1, cwd=directory)["error"])
 
     def test_positions_only_cli_patches_existing_games_and_preserves_local_data_on_sync_failure(self):
         self.run_cli("players", "examples/players.json")

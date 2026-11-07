@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LoLMatchLedger screenshot entry",
+  "type": "object",
+  "required": ["series", "games"],
+  "additionalProperties": false,
+  "properties": {
+    "series": {
+      "type": "object",
+      "required": ["id", "date", "format", "teams"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "date": {"type": "string", "format": "date"},
+        "format": {"enum": ["BO3", "BO5"]},
+        "teams": {"type": "array", "minItems": 2, "maxItems": 2, "uniqueItems": true,
+                  "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "games": {"type": "array", "minItems": 1, "maxItems": 5, "items": {"$ref": "game.schema.json"}},
+    "winner_reward": {
+      "description": "可选，整场胜方每位实际参赛者的金额，按人去重并包含替补；不能填总奖金池",
+      "oneOf": [
+        {"type": "number", "minimum": 0, "maximum": 10000000000, "multipleOf": 0.01},
+        {"type": "string", "pattern": "^[0-9]+(?:\\.[0-9]{1,2}0*)?$"}
+      ]
+    }
+  }
+}

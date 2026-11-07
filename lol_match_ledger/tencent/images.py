@@ -20,23 +20,27 @@ def prepare_images(content, client):
                     continue
                 if not client.supports_images:
                     raise LedgerError("原图上传需要腾讯个人 token，请执行 auth-token 后重新同步")
-                path = Path(value["image"])
-                if any(part.casefold() == ".secrets" for part in path.resolve().parts):
-                    raise LedgerError("截图路径不能指向 .secrets 目录")
-                try:
-                    if path.stat().st_size > MAX_IMAGE_BYTES:
-                        raise LedgerError(f"截图超过腾讯单图 10 MB 限制：{path}")
-                    data = path.read_bytes()
-                except OSError:
-                    raise LedgerError(f"无法读取原始截图：{path}；请恢复归档文件后重新同步") from None
-                if len(data) > MAX_IMAGE_BYTES:
-                    raise LedgerError(f"截图超过腾讯单图 10 MB 限制：{path}")
-                width, height = _png_size(data, path)
+                data, width, height = read_png(value["image"])
                 images[title, row_index, column] = {
                     "content": base64.b64encode(data).decode("ascii"),
                     "height": IMAGE_WIDTH * height / width * 0.75,
                 }
     return images
+
+
+def read_png(path):
+    path = Path(path)
+    if any(part.casefold() == ".secrets" for part in path.resolve().parts):
+        raise LedgerError("截图路径不能指向 .secrets 目录")
+    try:
+        if path.stat().st_size > MAX_IMAGE_BYTES:
+            raise LedgerError(f"截图超过腾讯单图 10 MB 限制：{path}")
+        data = path.read_bytes()
+    except OSError:
+        raise LedgerError(f"无法读取原始截图：{path}；请恢复归档文件后重新同步") from None
+    if len(data) > MAX_IMAGE_BYTES:
+        raise LedgerError(f"截图超过腾讯单图 10 MB 限制：{path}")
+    return data, *_png_size(data, path)
 
 
 def _png_size(data, path):

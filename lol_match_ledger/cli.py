@@ -7,6 +7,7 @@ import sys
 
 from .app import Application
 from .config import load_settings
+from .domain import record
 from .errors import LedgerError, error_result
 from .jsonio import load_json
 
@@ -34,6 +35,10 @@ def parser():
         if name in ("import", "positions"):
             command.add_argument("--replace", action="store_true", help="明确更正已有小局")
             command.add_argument("--sync", action="store_true", help="本地录入后同步腾讯表格")
+    entry = commands.add_parser("entry", help="归档原图并一次录入比赛、整批小局与胜方每人奖金")
+    entry.add_argument("file", help="包含 series、games 和可选 winner_reward 的 JSON 文件")
+    entry.add_argument("--dry-run", action="store_true", help="在临时账本副本中预检，不写账本、原图或腾讯")
+    entry.add_argument("--sync", action="store_true", help="本地录入后同步腾讯表格")
     delete = commands.add_parser("delete-game", help="撤销误录小局；只能保留连续有效的小局")
     delete.add_argument("series_id")
     delete.add_argument("game_number", type=int, metavar="number")
@@ -63,6 +68,8 @@ def parser():
 
 
 def command_document(args) -> dict:
+    if args.command == "entry":
+        return {**record(load_json(args.file), "整场录入文件"), "dry_run": args.dry_run, "sync": args.sync}
     if args.command in ("players", "series"):
         return load_json(args.file)
     if args.command in ("import", "positions"):

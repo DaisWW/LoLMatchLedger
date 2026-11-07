@@ -6,6 +6,7 @@ from urllib.parse import urlsplit
 
 from .config import Settings
 from .domain import boolean, record, text
+from .entry import import_entry, preview_ledger
 from .errors import LedgerError, SyncFailed
 from .jsonio import load_json, save_json
 from .ledger import Ledger
@@ -41,7 +42,12 @@ class Application:
             return {"sheets": self._client().sheets(self._target()["file_id"])}
 
         sync_after = boolean(document.get("sync", False), "sync")
-        with Ledger(settings.db, timeout=settings.sqlite_timeout) as ledger:
+        dry_run = command == "entry" and boolean(document.get("dry_run", False), "dry_run")
+        if dry_run and sync_after:
+            raise LedgerError("--dry-run 不能与 --sync 同时使用")
+        store = (preview_ledger(settings.db, settings.sqlite_timeout) if dry_run else
+                 Ledger(settings.db, timeout=settings.sqlite_timeout))
+        with store as ledger:
             if command == "init":
                 result = {"initialized": True}
             elif command == "state":
@@ -55,6 +61,8 @@ class Application:
                 result = ledger.add_series(document)
             elif command == "import":
                 result = ledger.import_games(document.get("games"), document.get("replace", False))
+            elif command == "entry":
+                result = import_entry(ledger, document, dry_run)
             elif command == "positions":
                 result = ledger.import_positions(document.get("games"), document.get("replace", False))
             elif command == "reward":
@@ -82,7 +90,7 @@ class Application:
                 result = self._publish(ledger)
             else:
                 raise LedgerError(f"未知操作：{command}")
-            if sync_after and command in ("import", "positions", "reward"):
+            if sync_after and command in ("import", "positions", "reward", "entry"):
                 try:
                     result["sync"] = self._publish(ledger)
                 except (LedgerError, OSError, sqlite3.Error) as error:

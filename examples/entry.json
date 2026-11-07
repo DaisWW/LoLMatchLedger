@@ -1,0 +1,51 @@
+{
+  "series": {"id": "demo-bo3", "date": "2026-10-12", "format": "BO3", "teams": ["甲队", "乙队"]},
+  "winner_reward": "200.00",
+  "games": [
+    {
+      "series_id": "demo-bo3", "game_number": 1, "winner": "甲队", "source": "demo-game1.png",
+      "players": [
+        {"account": "Demo01", "team": "甲队", "champion": "阿狸", "kills": 8, "deaths": 2, "assists": 10},
+        {"account": "Demo02", "team": "甲队", "champion": "盖伦", "kills": 3, "deaths": 4, "assists": 8},
+        {"account": "Demo03", "team": "甲队", "champion": "李青", "kills": 6, "deaths": 3, "assists": 12},
+        {"account": "Demo04", "team": "甲队", "champion": "金克丝", "kills": 9, "deaths": 3, "assists": 7},
+        {"account": "Demo05", "team": "甲队", "champion": "蕾欧娜", "kills": 1, "deaths": 4, "assists": 20},
+        {"account": "Demo06", "team": "乙队", "champion": "安妮", "kills": 5, "deaths": 5, "assists": 4},
+        {"account": "Demo07", "team": "乙队", "champion": "诺克萨斯之手", "kills": 3, "deaths": 6, "assists": 5},
+        {"account": "Demo08", "team": "乙队", "champion": "赵信", "kills": 4, "deaths": 5, "assists": 7},
+        {"account": "Demo09", "team": "乙队", "champion": "艾希", "kills": 3, "deaths": 6, "assists": 8},
+        {"account": "Demo10", "team": "乙队", "champion": "布隆", "kills": 1, "deaths": 5, "assists": 12}
+      ]
+    },
+    {
+      "series_id": "demo-bo3", "game_number": 2, "winner": "乙队", "source": "demo-game2.png",
+      "players": [
+        {"account": "Demo01", "team": "甲队", "champion": "阿狸", "kills": 4, "deaths": 4, "assists": 5},
+        {"account": "Demo02", "team": "甲队", "champion": "盖伦", "kills": 2, "deaths": 6, "assists": 4},
+        {"account": "Demo03", "team": "甲队", "champion": "李青", "kills": 3, "deaths": 5, "assists": 6},
+        {"account": "Demo04", "team": "甲队", "champion": "金克丝", "kills": 5, "deaths": 4, "assists": 4},
+        {"account": "Demo05", "team": "甲队", "champion": "蕾欧娜", "kills": 1, "deaths": 7, "assists": 10},
+        {"account": "Demo06", "team": "乙队", "champion": "安妮", "kills": 8, "deaths": 2, "assists": 10},
+        {"account": "Demo07", "team": "乙队", "champion": "诺克萨斯之手", "kills": 5, "deaths": 3, "assists": 8},
+        {"account": "Demo08", "team": "乙队", "champion": "赵信", "kills": 6, "deaths": 3, "assists": 12},
+        {"account": "Demo09", "team": "乙队", "champion": "艾希", "kills": 6, "deaths": 4, "assists": 9},
+        {"account": "Demo10", "team": "乙队", "champion": "布隆", "kills": 1, "deaths": 3, "assists": 18}
+      ]
+    },
+    {
+      "series_id": "demo-bo3", "game_number": 3, "winner": "甲队", "source": "demo-game3.png",
+      "players": [
+        {"account": "Demo01", "team": "甲队", "champion": "阿狸", "kills": 10, "deaths": 3, "assists": 8},
+        {"account": "Demo02", "team": "甲队", "champion": "盖伦", "kills": 4, "deaths": 3, "assists": 6},
+        {"account": "Demo03", "team": "甲队", "champion": "李青", "kills": 5, "deaths": 4, "assists": 11},
+        {"account": "Demo04", "team": "甲队", "champion": "金克丝", "kills": 8, "deaths": 3, "assists": 9},
+        {"account": "Demo05", "team": "甲队", "champion": "蕾欧娜", "kills": 2, "deaths": 4, "assists": 21},
+        {"account": "Demo06", "team": "乙队", "champion": "安妮", "kills": 5, "deaths": 5, "assists": 6},
+        {"account": "Demo07", "team": "乙队", "champion": "诺克萨斯之手", "kills": 3, "deaths": 6, "assists": 7},
+        {"account": "Demo08", "team": "乙队", "champion": "赵信", "kills": 4, "deaths": 6, "assists": 7},
+        {"account": "Demo09", "team": "乙队", "champion": "艾希", "kills": 4, "deaths": 7, "assists": 5},
+        {"account": "Demo10", "team": "乙队", "champion": "布隆", "kills": 1, "deaths": 5, "assists": 12}
+      ]
+    }
+  ]
+}

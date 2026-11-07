@@ -47,6 +47,8 @@ python -m lol_match_ledger --db data/season.sqlite3 ui --port 8766
 | 读取人员与比赛 | `context` |
 | 读取某场比赛及完整已录小局 | `context --series MATCH_ID` |
 | 登记人员 / 增加账号 | `players input/players.json` |
+| 整场截图预检（不写入） | `entry input/entry.json --dry-run` |
+| 归档原图、录入整场与胜方每人奖金并同步 | `entry input/entry.json --sync` |
 | 新建比赛 | `series input/series.json` |
 | 录入小局或整批小局 | `import input/games.json` |
 | 明确更正小局 / 来源 | `import input/corrected.json --replace` |
@@ -58,6 +60,8 @@ python -m lol_match_ledger --db data/season.sqlite3 ui --port 8766
 | 发布完整统计 | `sync` |
 
 `import` 和 `reward` 可加 `--sync`。重复小局跳过，战绩冲突必须明确 `--replace`；整批失败全部回滚。来源或账号别名变化不算新小局；只改来源也需 `--replace`，普通重复导入保留原来源。
+
+日常 AI 截图录入优先使用 `entry`：同一份 JSON 包含 `series`、标准格式的 `games` 数组，以及可选的 `winner_reward` 每人金额。先预检，再正式录入；无需同步时省略 `--sync`。原图自动按日期、局号与 SHA-256 归档，比赛、战绩与胜方奖金在同一事务内保存，替补按全场实际出场者去重。回执从账本回读比分、参赛名单、人数和奖金。冲突不会覆盖；更正仍用已有的单项命令。格式、原图与预检规则见 [AI 录入说明](ai-entry.md)。
 
 奖金只登记每人金额；不使用 `--paid`，不显示已发或待发。人员和比赛格式参考 `examples/players.json`、`examples/series.json`，小局参考 `examples/games.json`。
 
