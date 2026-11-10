@@ -47,8 +47,8 @@ python -m lol_match_ledger --db data/season.sqlite3 ui --port 8766
 | 读取人员与比赛 | `context` |
 | 读取某场比赛及完整已录小局 | `context --series MATCH_ID` |
 | 登记人员 / 增加账号 | `players input/players.json` |
-| 整场截图预检（不写入） | `entry input/entry.json --dry-run` |
-| 归档原图、录入整场与胜方每人奖金并同步 | `entry input/entry.json --sync` |
+| 整场截图预检（不写入） | `entry input/records/MATCH_ID.json --dry-run` |
+| 归档原图、录入整场与胜方每人奖金并同步 | `entry input/records/MATCH_ID.json --sync` |
 | 新建比赛 | `series input/series.json` |
 | 录入小局或整批小局 | `import input/games.json` |
 | 明确更正小局 / 来源 | `import input/corrected.json --replace` |
@@ -141,4 +141,6 @@ OAuth 授权时按提示扫码，复制跳转后的完整地址。Client Secret 
 
 停止网页及录入命令后备份账本文件、目标配置和同步状态；默认都在 `data/`。同时备份 `screenshots/` 原图和 `input/` 录入 JSON。自定义路径时备份对应文件。腾讯表格不能恢复本地账本；换电脑后重新授权或安全迁移凭据。
 
-`data/`、`.secrets/`、`input/`、`screenshots/` 和 `config.toml` 已被 Git 忽略。不要提交真实战绩、截图或凭据。
+核对且正式保存的整场录入 JSON 按比赛编号放在 `input/records/MATCH_ID.json`，纳入 Git 保存录入历史；`source` 使用正式回执里的归档截图相对路径，更正后同步更新对应 JSON。截图是原始证据，JSON 是结构化录入记录，Git 中的 JSON 不能代替原图和账本备份。
+
+`input/records/*.json` 可由 Git 跟踪；其余 `input/` 内容、`data/`、`.secrets/`、`screenshots/` 和 `config.toml` 继续忽略。只暂存核对后的正式 JSON 和本次任务文件，不提交截图、SQLite、凭据、临时报告或处理脚本。
