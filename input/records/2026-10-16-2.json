@@ -1,0 +1,740 @@
+{
+  "series": {
+    "id": "2026-10-16-2",
+    "date": "2026-10-16",
+    "format": "BO5",
+    "teams": [
+      "月文队",
+      "新展队"
+    ]
+  },
+  "games": [
+    {
+      "series_id": "2026-10-16-2",
+      "game_number": 1,
+      "winner": "新展队",
+      "source": "screenshots/2026-10-16/second/game-1.png",
+      "players": [
+        {
+          "name": "波波",
+          "team": "新展队",
+          "champion": "劫",
+          "kills": 5,
+          "deaths": 6,
+          "assists": 17,
+          "account": "无敌可爱",
+          "rating": 10.4,
+          "mvp": false,
+          "position": "中单"
+        },
+        {
+          "name": "名宇",
+          "team": "新展队",
+          "champion": "斯维因",
+          "kills": 4,
+          "deaths": 4,
+          "assists": 22,
+          "account": "Fajor#27107",
+          "rating": 8.9,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "小豪",
+          "team": "新展队",
+          "champion": "沃里克",
+          "kills": 15,
+          "deaths": 5,
+          "assists": 9,
+          "account": "毕加索",
+          "rating": 12.2,
+          "mvp": true,
+          "position": "打野"
+        },
+        {
+          "name": "小陆",
+          "team": "新展队",
+          "champion": "贾克斯",
+          "kills": 5,
+          "deaths": 8,
+          "assists": 7,
+          "account": "莫、 LBB#50891",
+          "rating": 8.7,
+          "mvp": false,
+          "position": "上单"
+        },
+        {
+          "name": "新展",
+          "team": "新展队",
+          "champion": "克格莫",
+          "kills": 13,
+          "deaths": 5,
+          "assists": 15,
+          "account": "小科比肘妈妈#26637",
+          "rating": 11.9,
+          "mvp": false,
+          "position": "下路"
+        },
+        {
+          "name": "表弟",
+          "team": "月文队",
+          "champion": "德莱厄斯",
+          "kills": 8,
+          "deaths": 7,
+          "assists": 6,
+          "account": "、 念一支花开#44866",
+          "rating": 10.9,
+          "mvp": false,
+          "position": "上单"
+        },
+        {
+          "name": "陈飞",
+          "team": "月文队",
+          "champion": "拉莫斯",
+          "kills": 3,
+          "deaths": 9,
+          "assists": 11,
+          "account": "武汉洛文#60325",
+          "rating": 7.2,
+          "mvp": false,
+          "position": "打野"
+        },
+        {
+          "name": "黄鑫",
+          "team": "月文队",
+          "champion": "泽拉斯",
+          "kills": 7,
+          "deaths": 5,
+          "assists": 12,
+          "account": "菩提树",
+          "rating": 11.2,
+          "mvp": true,
+          "position": "下路"
+        },
+        {
+          "name": "小白",
+          "team": "月文队",
+          "champion": "永恩",
+          "kills": 6,
+          "deaths": 11,
+          "assists": 6,
+          "account": "峡谷努努王#53846",
+          "rating": 8.9,
+          "mvp": false,
+          "position": "中单"
+        },
+        {
+          "name": "月文",
+          "team": "月文队",
+          "champion": "加里奥",
+          "kills": 4,
+          "deaths": 10,
+          "assists": 14,
+          "account": "西郊比克王#53115",
+          "rating": 5.4,
+          "mvp": false,
+          "position": "辅助"
+        }
+      ],
+      "screenshot": {
+        "duration_minutes": 38,
+        "headline": "28/42",
+        "players": [
+          {
+            "account": "西郊比克王#53115",
+            "damage": "20.2k",
+            "display_name": "西郊比克王#53115",
+            "gold": "11.00k",
+            "mvp": false,
+            "rating": "5.4"
+          },
+          {
+            "account": "武汉洛文#60325",
+            "damage": "12.8k",
+            "display_name": "武汉洛文#60325",
+            "gold": "13.46k",
+            "mvp": false,
+            "rating": "7.2"
+          },
+          {
+            "account": "峡谷努努王#53846",
+            "damage": "25.6k",
+            "display_name": "峡谷努努王#53846",
+            "gold": "16.45k",
+            "mvp": false,
+            "rating": "8.9"
+          },
+          {
+            "account": "、 念一支花开#44866",
+            "damage": "29.8k",
+            "display_name": "、 念一支花开#44866",
+            "gold": "16.52k",
+            "mvp": false,
+            "rating": "10.9"
+          },
+          {
+            "account": "菩提树",
+            "damage": "42.8k",
+            "display_name": "菩提树下的回眸、#53…",
+            "gold": "16.78k",
+            "mvp": true,
+            "rating": "11.2"
+          },
+          {
+            "account": "无敌可爱",
+            "damage": "29.2k",
+            "display_name": "无敌可爱软萌影酱#99…",
+            "gold": "18.11k",
+            "mvp": false,
+            "rating": "10.4"
+          },
+          {
+            "account": "小科比肘妈妈#26637",
+            "damage": "44.5k",
+            "display_name": "小科比肘妈妈#26637",
+            "gold": "18.73k",
+            "mvp": false,
+            "rating": "11.9"
+          },
+          {
+            "account": "Fajor#27107",
+            "damage": "20.8k",
+            "display_name": "Fajor#27107",
+            "gold": "12.61k",
+            "mvp": false,
+            "rating": "8.9"
+          },
+          {
+            "account": "毕加索",
+            "damage": "25.4k",
+            "display_name": "毕加索真不如桐叶#82…",
+            "gold": "17.95k",
+            "mvp": true,
+            "rating": "12.2"
+          },
+          {
+            "account": "莫、 LBB#50891",
+            "damage": "31.3k",
+            "display_name": "莫、 LBB#50891",
+            "gold": "16.54k",
+            "mvp": false,
+            "rating": "8.7"
+          }
+        ],
+        "teams": {
+          "新展队": {
+            "assists": 70,
+            "deaths": 28,
+            "gold": "83.96k",
+            "kills": 42,
+            "objectives": [
+              11,
+              3,
+              1,
+              4
+            ]
+          },
+          "月文队": {
+            "assists": 49,
+            "deaths": 42,
+            "gold": "74.22k",
+            "kills": 28,
+            "objectives": [
+              3,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "time": "23:50",
+        "type": "未知"
+      }
+    },
+    {
+      "series_id": "2026-10-16-2",
+      "game_number": 2,
+      "winner": "新展队",
+      "source": "screenshots/2026-10-16/second/game-2.png",
+      "players": [
+        {
+          "name": "波波",
+          "team": "新展队",
+          "champion": "卢锡安",
+          "kills": 7,
+          "deaths": 4,
+          "assists": 5,
+          "account": "无敌可爱",
+          "rating": 9.0,
+          "mvp": false,
+          "position": "下路"
+        },
+        {
+          "name": "名宇",
+          "team": "新展队",
+          "champion": "米利欧",
+          "kills": 0,
+          "deaths": 4,
+          "assists": 12,
+          "account": "Fajor#27107",
+          "rating": 5.0,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "小豪",
+          "team": "新展队",
+          "champion": "黛安娜",
+          "kills": 2,
+          "deaths": 2,
+          "assists": 12,
+          "account": "毕加索",
+          "rating": 10.3,
+          "mvp": false,
+          "position": "打野"
+        },
+        {
+          "name": "小陆",
+          "team": "新展队",
+          "champion": "菲奥娜",
+          "kills": 8,
+          "deaths": 4,
+          "assists": 5,
+          "account": "莫、 LBB#50891",
+          "rating": 10.8,
+          "mvp": false,
+          "position": "上单"
+        },
+        {
+          "name": "新展",
+          "team": "新展队",
+          "champion": "内瑟斯",
+          "kills": 5,
+          "deaths": 1,
+          "assists": 5,
+          "account": "小科比肘妈妈#26637",
+          "rating": 12.8,
+          "mvp": true,
+          "position": "中单"
+        },
+        {
+          "name": "表弟",
+          "team": "月文队",
+          "champion": "永恩",
+          "kills": 1,
+          "deaths": 7,
+          "assists": 3,
+          "account": "、 念一支花开#44866",
+          "rating": 5.5,
+          "mvp": false,
+          "position": "上单"
+        },
+        {
+          "name": "陈飞",
+          "team": "月文队",
+          "champion": "莉莉娅",
+          "kills": 3,
+          "deaths": 4,
+          "assists": 5,
+          "account": "武汉洛文#60325",
+          "rating": 9.9,
+          "mvp": false,
+          "position": "打野"
+        },
+        {
+          "name": "黄鑫",
+          "team": "月文队",
+          "champion": "烬",
+          "kills": 9,
+          "deaths": 5,
+          "assists": 2,
+          "account": "菩提树",
+          "rating": 11.3,
+          "mvp": true,
+          "position": "下路"
+        },
+        {
+          "name": "小白",
+          "team": "月文队",
+          "champion": "诺提勒斯",
+          "kills": 1,
+          "deaths": 3,
+          "assists": 10,
+          "account": "峡谷努努王#53846",
+          "rating": 7.6,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "月文",
+          "team": "月文队",
+          "champion": "加里奥",
+          "kills": 0,
+          "deaths": 3,
+          "assists": 3,
+          "account": "西郊比克王#53115",
+          "rating": 6.2,
+          "mvp": false,
+          "position": "中单"
+        }
+      ],
+      "screenshot": {
+        "duration_minutes": 25,
+        "headline": "14/22",
+        "players": [
+          {
+            "account": "、 念一支花开#44866",
+            "damage": "13.6k",
+            "display_name": "、 念一支花开#44866",
+            "gold": "7.78k",
+            "mvp": false,
+            "rating": "5.5"
+          },
+          {
+            "account": "武汉洛文#60325",
+            "damage": "11.7k",
+            "display_name": "武汉洛文#60325",
+            "gold": "9.26k",
+            "mvp": false,
+            "rating": "9.9"
+          },
+          {
+            "account": "菩提树",
+            "damage": "22.0k",
+            "display_name": "菩提树下的回眸、#53…",
+            "gold": "12.68k",
+            "mvp": true,
+            "rating": "11.3"
+          },
+          {
+            "account": "西郊比克王#53115",
+            "damage": "10.2k",
+            "display_name": "西郊比克王#53115",
+            "gold": "6.87k",
+            "mvp": false,
+            "rating": "6.2"
+          },
+          {
+            "account": "峡谷努努王#53846",
+            "damage": "7.9k",
+            "display_name": "峡谷努努王#53846",
+            "gold": "6.63k",
+            "mvp": false,
+            "rating": "7.6"
+          },
+          {
+            "account": "无敌可爱",
+            "damage": "19.4k",
+            "display_name": "无敌可爱软萌影酱#99…",
+            "gold": "11.81k",
+            "mvp": false,
+            "rating": "9.0"
+          },
+          {
+            "account": "毕加索",
+            "damage": "9.0k",
+            "display_name": "毕加索真不如桐叶#82…",
+            "gold": "9.95k",
+            "mvp": false,
+            "rating": "10.3"
+          },
+          {
+            "account": "莫、 LBB#50891",
+            "damage": "18.9k",
+            "display_name": "莫、 LBB#50891",
+            "gold": "12.04k",
+            "mvp": false,
+            "rating": "10.8"
+          },
+          {
+            "account": "Fajor#27107",
+            "damage": "5.0k",
+            "display_name": "Fajor#27107",
+            "gold": "6.67k",
+            "mvp": false,
+            "rating": "5.0"
+          },
+          {
+            "account": "小科比肘妈妈#26637",
+            "damage": "11.2k",
+            "display_name": "小科比肘妈妈#26637",
+            "gold": "11.27k",
+            "mvp": true,
+            "rating": "12.8"
+          }
+        ],
+        "teams": {
+          "新展队": {
+            "assists": 39,
+            "deaths": 15,
+            "gold": "51.75k",
+            "kills": 22,
+            "objectives": [
+              9,
+              2,
+              0,
+              3
+            ]
+          },
+          "月文队": {
+            "assists": 23,
+            "deaths": 22,
+            "gold": "43.23k",
+            "kills": 14,
+            "objectives": [
+              1,
+              0,
+              0,
+              1
+            ]
+          }
+        },
+        "time": "00:39",
+        "type": "未知"
+      }
+    },
+    {
+      "series_id": "2026-10-16-2",
+      "game_number": 3,
+      "winner": "新展队",
+      "source": "screenshots/2026-10-16/second/game-3.png",
+      "players": [
+        {
+          "name": "波波",
+          "team": "新展队",
+          "champion": "芸阿娜",
+          "kills": 3,
+          "deaths": 2,
+          "assists": 11,
+          "account": "无敌可爱",
+          "rating": 9.9,
+          "mvp": false,
+          "position": "下路"
+        },
+        {
+          "name": "名宇",
+          "team": "新展队",
+          "champion": "茂凯",
+          "kills": 0,
+          "deaths": 4,
+          "assists": 18,
+          "account": "Fajor#27107",
+          "rating": 5.8,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "小豪",
+          "team": "新展队",
+          "champion": "艾克",
+          "kills": 9,
+          "deaths": 1,
+          "assists": 8,
+          "account": "毕加索",
+          "rating": 11.7,
+          "mvp": false,
+          "position": "打野"
+        },
+        {
+          "name": "小陆",
+          "team": "新展队",
+          "champion": "艾瑞莉娅",
+          "kills": 10,
+          "deaths": 0,
+          "assists": 3,
+          "account": "莫、 LBB#50891",
+          "rating": 13.6,
+          "mvp": true,
+          "position": "上单"
+        },
+        {
+          "name": "新展",
+          "team": "新展队",
+          "champion": "内瑟斯",
+          "kills": 6,
+          "deaths": 1,
+          "assists": 7,
+          "account": "小科比肘妈妈#26637",
+          "rating": 11.5,
+          "mvp": false,
+          "position": "中单"
+        },
+        {
+          "name": "表弟",
+          "team": "月文队",
+          "champion": "永恩",
+          "kills": 1,
+          "deaths": 6,
+          "assists": 0,
+          "account": "、 念一支花开#44866",
+          "rating": 5.2,
+          "mvp": false,
+          "position": "中单"
+        },
+        {
+          "name": "陈飞",
+          "team": "月文队",
+          "champion": "黛安娜",
+          "kills": 1,
+          "deaths": 5,
+          "assists": 0,
+          "account": "武汉洛文#60325",
+          "rating": 4.4,
+          "mvp": false,
+          "position": "打野"
+        },
+        {
+          "name": "黄鑫",
+          "team": "月文队",
+          "champion": "金克丝",
+          "kills": 5,
+          "deaths": 5,
+          "assists": 2,
+          "account": "菩提树",
+          "rating": 8.7,
+          "mvp": true,
+          "position": "下路"
+        },
+        {
+          "name": "小白",
+          "team": "月文队",
+          "champion": "锤石",
+          "kills": 1,
+          "deaths": 6,
+          "assists": 5,
+          "account": "峡谷努努王#53846",
+          "rating": 6.3,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "月文",
+          "team": "月文队",
+          "champion": "约里克",
+          "kills": 0,
+          "deaths": 6,
+          "assists": 1,
+          "account": "西郊比克王#53115",
+          "rating": 4.9,
+          "mvp": false,
+          "position": "上单"
+        }
+      ],
+      "screenshot": {
+        "duration_minutes": 25,
+        "headline": "8/28",
+        "players": [
+          {
+            "account": "、 念一支花开#44866",
+            "damage": "13.0k",
+            "display_name": "、 念一支花开#44866",
+            "gold": "7.68k",
+            "mvp": false,
+            "rating": "5.2"
+          },
+          {
+            "account": "武汉洛文#60325",
+            "damage": "5.5k",
+            "display_name": "武汉洛文#60325",
+            "gold": "7.69k",
+            "mvp": false,
+            "rating": "4.4"
+          },
+          {
+            "account": "峡谷努努王#53846",
+            "damage": "7.7k",
+            "display_name": "峡谷努努王#53846",
+            "gold": "6.79k",
+            "mvp": false,
+            "rating": "6.3"
+          },
+          {
+            "account": "西郊比克王#53115",
+            "damage": "7.8k",
+            "display_name": "西郊比克王#53115",
+            "gold": "7.92k",
+            "mvp": false,
+            "rating": "4.9"
+          },
+          {
+            "account": "菩提树",
+            "damage": "15.1k",
+            "display_name": "菩提树下的回眸、#53…",
+            "gold": "11.21k",
+            "mvp": true,
+            "rating": "8.7"
+          },
+          {
+            "account": "Fajor#27107",
+            "damage": "6.1k",
+            "display_name": "Fajor#27107",
+            "gold": "7.75k",
+            "mvp": false,
+            "rating": "5.8"
+          },
+          {
+            "account": "毕加索",
+            "damage": "12.1k",
+            "display_name": "毕加索真不如桐叶#82…",
+            "gold": "12.44k",
+            "mvp": false,
+            "rating": "11.7"
+          },
+          {
+            "account": "小科比肘妈妈#26637",
+            "damage": "19.5k",
+            "display_name": "小科比肘妈妈#26637",
+            "gold": "11.10k",
+            "mvp": false,
+            "rating": "11.5"
+          },
+          {
+            "account": "无敌可爱",
+            "damage": "16.2k",
+            "display_name": "无敌可爱软萌影酱#99…",
+            "gold": "11.46k",
+            "mvp": false,
+            "rating": "9.9"
+          },
+          {
+            "account": "莫、 LBB#50891",
+            "damage": "20.5k",
+            "display_name": "莫、 LBB#50891",
+            "gold": "14.42k",
+            "mvp": true,
+            "rating": "13.6"
+          }
+        ],
+        "teams": {
+          "新展队": {
+            "assists": 47,
+            "deaths": 8,
+            "gold": "57.17k",
+            "kills": 28,
+            "objectives": [
+              10,
+              2,
+              1,
+              2
+            ]
+          },
+          "月文队": {
+            "assists": 8,
+            "deaths": 28,
+            "gold": "41.29k",
+            "kills": 8,
+            "objectives": [
+              2,
+              0,
+              0,
+              2
+            ]
+          }
+        },
+        "time": "01:12",
+        "type": "未知"
+      }
+    }
+  ],
+  "winner_reward": "200.00"
+}

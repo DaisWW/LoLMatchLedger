@@ -11,6 +11,9 @@ data/
 !/input/records/
 /input/records/*
 !/input/records/*.json
+!/input/audits/
+/input/audits/*
+!/input/audits/*.json
 screenshots/
 output/
 config.toml

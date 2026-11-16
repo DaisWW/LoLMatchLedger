@@ -28,6 +28,7 @@ def report(players=0):
                          "kills": 5, "deaths": 0, "assists": 2, "kda": None,
                          "avg_kills": 5, "avg_deaths": 0, "avg_assists": 2, "avg_rating": None,
                          "winner_mvp": None, "loser_mvp": None, "mvp_rate": None,
+                         "common_positions": [], "position_games": 0, "unknown_position_games": 1,
                          "reward": "12.34"} for i in range(players)],
             "series": [], "games": [], "rewards": []}
 
@@ -180,13 +181,13 @@ print(json.dumps({**result, "snapshot_called": snapshot_called}, ensure_ascii=Tr
         self.client.metadata["个人统计"] = {"title": "个人统计", "sheetId": "个人统计", "rowTotal": 1500, "columnTotal": 26}
         sync(self.client, "file", report(1300), self.state)
         writes = [r for r in self.client.writes if r["sheetId"] == "个人统计"]
-        self.assertEqual([r["gridData"]["startRow"] for r in writes], [0, 526, 1052])
+        self.assertEqual([r["gridData"]["startRow"] for r in writes], [0, 500, 1000])
         self.assertEqual(sum(len(r["gridData"]["rows"]) for r in writes), 1301)
 
     def test_new_sheet_capacity_respects_creation_limit(self):
         with self.assertRaisesRegex(LedgerError, "扩展"):
             sync(self.client, "file", report(1300), self.state)
-        self.assertEqual(self.client.metadata["个人统计"]["rowTotal"], 526)
+        self.assertEqual(self.client.metadata["个人统计"]["rowTotal"], 500)
         self.assertFalse(json.loads(self.state.read_text(encoding="utf-8"))["complete"])
 
     def test_existing_capacity_is_checked_without_deleting_sheets(self):
@@ -305,8 +306,8 @@ print(json.dumps({**result, "snapshot_called": snapshot_called}, ensure_ascii=Tr
         self.assertTrue(all("人员ID" not in rows[0] for rows in content.values()))
         self.assertNotIn("已发(元)", content["个人统计"][0])
 
-    def test_removed_columns_clear_previous_common_position_id_and_alias_values(self):
-        widths = {"个人统计":20,"比赛记录":9,"小局明细":20,"人员名单":3}
+    def test_removed_columns_clear_previous_id_and_alias_values(self):
+        widths = {"个人统计":21,"比赛记录":9,"小局明细":20,"人员名单":3}
         self.state.write_text(json.dumps({"file_id":"file", "sheets":{
             title:{"rows":3,"columns":width} for title,width in widths.items()}}),encoding="utf-8")
         content = tables(report(1))
@@ -319,7 +320,7 @@ print(json.dumps({**result, "snapshot_called": snapshot_called}, ensure_ascii=Tr
             for row in rows:
                 self.assertTrue(all(cell["cellValue"]=={"text":""} for cell in row["values"][width:]))
         state = json.loads(self.state.read_text(encoding="utf-8"))
-        self.assertEqual(state["sheets"]["个人统计"]["columns"],19)
+        self.assertEqual(state["sheets"]["个人统计"]["columns"],20)
         self.assertEqual(state["sheets"]["人员名单"]["columns"],2)
 
     def test_configured_timeout_empty_success_and_invalid_api_data(self):

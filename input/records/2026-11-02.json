@@ -1,0 +1,1224 @@
+{
+  "series": {
+    "id": "2026-11-02",
+    "date": "2026-11-02",
+    "format": "BO5",
+    "teams": [
+      "月文队",
+      "黄鑫队"
+    ]
+  },
+  "games": [
+    {
+      "series_id": "2026-11-02",
+      "game_number": 1,
+      "winner": "月文队",
+      "source": "screenshots/2026-11-02/game-1.png",
+      "players": [
+        {
+          "name": "表弟",
+          "team": "月文队",
+          "champion": "图奇",
+          "kills": 12,
+          "deaths": 4,
+          "assists": 5,
+          "account": "、 念一支花开#44866",
+          "rating": 10.2,
+          "mvp": false,
+          "position": "下路"
+        },
+        {
+          "name": "波波",
+          "team": "月文队",
+          "champion": "泽拉斯",
+          "kills": 7,
+          "deaths": 0,
+          "assists": 11,
+          "account": "无敌可爱软萌影酱",
+          "rating": 13.2,
+          "mvp": true,
+          "position": "中单"
+        },
+        {
+          "name": "余聪",
+          "team": "月文队",
+          "champion": "蕾欧娜",
+          "kills": 2,
+          "deaths": 2,
+          "assists": 11,
+          "account": "天堂下来客#21992",
+          "rating": 9.1,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "小豪",
+          "team": "月文队",
+          "champion": "安蓓萨",
+          "kills": 4,
+          "deaths": 3,
+          "assists": 7,
+          "account": "毕加索真不如桐叶",
+          "rating": 10.3,
+          "mvp": false,
+          "position": "打野"
+        },
+        {
+          "name": "月文",
+          "team": "月文队",
+          "champion": "约里克",
+          "kills": 4,
+          "deaths": 4,
+          "assists": 5,
+          "account": "西郊比克王#53115",
+          "rating": 9.4,
+          "mvp": false,
+          "position": "上单"
+        },
+        {
+          "name": "陈飞",
+          "team": "黄鑫队",
+          "champion": "布里茨",
+          "kills": 1,
+          "deaths": 4,
+          "assists": 7,
+          "account": "武汉洛文#60325",
+          "rating": 6.5,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "黄鑫",
+          "team": "黄鑫队",
+          "champion": "斯莫德",
+          "kills": 2,
+          "deaths": 6,
+          "assists": 6,
+          "account": "菩提树下的回眸",
+          "rating": 8.6,
+          "mvp": false,
+          "position": "下路"
+        },
+        {
+          "name": "金言",
+          "team": "黄鑫队",
+          "champion": "维迦",
+          "kills": 4,
+          "deaths": 5,
+          "assists": 5,
+          "account": "ZERO小女子有礼了",
+          "rating": 9.6,
+          "mvp": true,
+          "position": "中单"
+        },
+        {
+          "name": "大胜",
+          "team": "黄鑫队",
+          "champion": "永恩",
+          "kills": 1,
+          "deaths": 8,
+          "assists": 3,
+          "account": "小试牛刀嘿嘿#21350",
+          "rating": 6.3,
+          "mvp": false,
+          "position": "上单"
+        },
+        {
+          "name": "王硕",
+          "team": "黄鑫队",
+          "champion": "赵信",
+          "kills": 5,
+          "deaths": 6,
+          "assists": 1,
+          "account": "已婚男孩RTG#38770",
+          "rating": 9.4,
+          "mvp": false,
+          "position": "打野"
+        }
+      ],
+      "screenshot": {
+        "duration_minutes": 34,
+        "headline": "29/13",
+        "players": [
+          {
+            "account": "天堂下来客#21992",
+            "damage": "8.4k",
+            "display_name": "天堂下来客#21992",
+            "gold": "10.42k",
+            "mvp": false,
+            "rating": "9.1"
+          },
+          {
+            "account": "西郊比克王#53115",
+            "damage": "23.0k",
+            "display_name": "西郊比克王#53115",
+            "gold": "12.63k",
+            "mvp": false,
+            "rating": "9.4"
+          },
+          {
+            "account": "毕加索真不如桐叶",
+            "damage": "17.7k",
+            "display_name": "毕加索真不如桐叶#82...",
+            "gold": "14.44k",
+            "mvp": false,
+            "rating": "10.3"
+          },
+          {
+            "account": "无敌可爱软萌影酱",
+            "damage": "44.3k",
+            "display_name": "无敌可爱软萌影酱#99...",
+            "gold": "13.66k",
+            "mvp": true,
+            "rating": "13.2"
+          },
+          {
+            "account": "、 念一支花开#44866",
+            "damage": "27.1k",
+            "display_name": "、 念一支花开#44866",
+            "gold": "15.92k",
+            "mvp": false,
+            "rating": "10.2"
+          },
+          {
+            "account": "ZERO小女子有礼了",
+            "damage": "24.4k",
+            "display_name": "ZERO小女子有礼了#7...",
+            "gold": "11.77k",
+            "mvp": true,
+            "rating": "9.6"
+          },
+          {
+            "account": "武汉洛文#60325",
+            "damage": "7.4k",
+            "display_name": "武汉洛文#60325",
+            "gold": "7.86k",
+            "mvp": false,
+            "rating": "6.5"
+          },
+          {
+            "account": "菩提树下的回眸",
+            "damage": "14.8k",
+            "display_name": "菩提树下的回眸丶 #53...",
+            "gold": "13.05k",
+            "mvp": false,
+            "rating": "8.6"
+          },
+          {
+            "account": "小试牛刀嘿嘿#21350",
+            "damage": "17.4k",
+            "display_name": "小试牛刀嘿嘿#21350",
+            "gold": "11.21k",
+            "mvp": false,
+            "rating": "6.3"
+          },
+          {
+            "account": "已婚男孩RTG#38770",
+            "damage": "17.2k",
+            "display_name": "已婚男孩RTG#38770",
+            "gold": "13.81k",
+            "mvp": false,
+            "rating": "9.4"
+          }
+        ],
+        "teams": {
+          "月文队": {
+            "assists": 39,
+            "deaths": 13,
+            "gold": "67.07k",
+            "kills": 29,
+            "objectives": [
+              11,
+              3,
+              0,
+              4
+            ]
+          },
+          "黄鑫队": {
+            "assists": 22,
+            "deaths": 29,
+            "gold": "57.69k",
+            "kills": 13,
+            "objectives": [
+              2,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "time": "21:56",
+        "type": "未知"
+      }
+    },
+    {
+      "series_id": "2026-11-02",
+      "game_number": 2,
+      "winner": "黄鑫队",
+      "source": "screenshots/2026-11-02/game-2.png",
+      "players": [
+        {
+          "name": "表弟",
+          "team": "月文队",
+          "champion": "韦鲁斯",
+          "kills": 11,
+          "deaths": 4,
+          "assists": 5,
+          "account": "、 念一支花开#44866",
+          "rating": 9.9,
+          "mvp": true,
+          "position": "下路"
+        },
+        {
+          "name": "波波",
+          "team": "月文队",
+          "champion": "菲兹",
+          "kills": 4,
+          "deaths": 4,
+          "assists": 9,
+          "account": "无敌可爱软萌影酱",
+          "rating": 7.0,
+          "mvp": false,
+          "position": "中单"
+        },
+        {
+          "name": "余聪",
+          "team": "月文队",
+          "champion": "蕾欧娜",
+          "kills": 1,
+          "deaths": 7,
+          "assists": 11,
+          "account": "天堂下来客#21992",
+          "rating": 3.2,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "小豪",
+          "team": "月文队",
+          "champion": "塞拉斯",
+          "kills": 2,
+          "deaths": 5,
+          "assists": 16,
+          "account": "毕加索真不如桐叶",
+          "rating": 9.2,
+          "mvp": false,
+          "position": "打野"
+        },
+        {
+          "name": "月文",
+          "team": "月文队",
+          "champion": "永恩",
+          "kills": 3,
+          "deaths": 7,
+          "assists": 10,
+          "account": "西郊比克王#53115",
+          "rating": 5.7,
+          "mvp": false,
+          "position": "上单"
+        },
+        {
+          "name": "陈飞",
+          "team": "黄鑫队",
+          "champion": "洛",
+          "kills": 1,
+          "deaths": 7,
+          "assists": 21,
+          "account": "武汉洛文#60325",
+          "rating": 4.1,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "黄鑫",
+          "team": "黄鑫队",
+          "champion": "霞",
+          "kills": 16,
+          "deaths": 3,
+          "assists": 8,
+          "account": "菩提树下的回眸",
+          "rating": 13.9,
+          "mvp": true,
+          "position": "下路"
+        },
+        {
+          "name": "金言",
+          "team": "黄鑫队",
+          "champion": "艾尼维亚",
+          "kills": 5,
+          "deaths": 3,
+          "assists": 11,
+          "account": "ZERO小女子有礼了",
+          "rating": 7.1,
+          "mvp": false,
+          "position": "中单"
+        },
+        {
+          "name": "大胜",
+          "team": "黄鑫队",
+          "champion": "墨菲特",
+          "kills": 3,
+          "deaths": 4,
+          "assists": 14,
+          "account": "小试牛刀嘿嘿#21350",
+          "rating": 7.6,
+          "mvp": false,
+          "position": "上单"
+        },
+        {
+          "name": "王硕",
+          "team": "黄鑫队",
+          "champion": "波比",
+          "kills": 2,
+          "deaths": 4,
+          "assists": 20,
+          "account": "已婚男孩RTG#38770",
+          "rating": 7.8,
+          "mvp": false,
+          "position": "打野"
+        }
+      ],
+      "screenshot": {
+        "duration_minutes": 35,
+        "headline": "21/27",
+        "players": [
+          {
+            "account": "、 念一支花开#44866",
+            "damage": "37.4k",
+            "display_name": "、 念一支花开#44866",
+            "gold": "16.67k",
+            "mvp": true,
+            "rating": "9.9"
+          },
+          {
+            "account": "西郊比克王#53115",
+            "damage": "19.0k",
+            "display_name": "西郊比克王#53115",
+            "gold": "11.96k",
+            "mvp": false,
+            "rating": "5.7"
+          },
+          {
+            "account": "毕加索真不如桐叶",
+            "damage": "16.5k",
+            "display_name": "毕加索真不如桐叶#82...",
+            "gold": "15.52k",
+            "mvp": false,
+            "rating": "9.2"
+          },
+          {
+            "account": "无敌可爱软萌影酱",
+            "damage": "21.2k",
+            "display_name": "无敌可爱软萌影酱#99...",
+            "gold": "12.03k",
+            "mvp": false,
+            "rating": "7.0"
+          },
+          {
+            "account": "天堂下来客#21992",
+            "damage": "6.0k",
+            "display_name": "天堂下来客#21992",
+            "gold": "8.69k",
+            "mvp": false,
+            "rating": "3.2"
+          },
+          {
+            "account": "武汉洛文#60325",
+            "damage": "6.5k",
+            "display_name": "武汉洛文#60325",
+            "gold": "10.14k",
+            "mvp": false,
+            "rating": "4.1"
+          },
+          {
+            "account": "ZERO小女子有礼了",
+            "damage": "21.3k",
+            "display_name": "ZERO小女子有礼了#7...",
+            "gold": "11.66k",
+            "mvp": false,
+            "rating": "7.1"
+          },
+          {
+            "account": "小试牛刀嘿嘿#21350",
+            "damage": "16.3k",
+            "display_name": "小试牛刀嘿嘿#21350",
+            "gold": "11.18k",
+            "mvp": false,
+            "rating": "7.6"
+          },
+          {
+            "account": "已婚男孩RTG#38770",
+            "damage": "13.3k",
+            "display_name": "已婚男孩RTG#38770",
+            "gold": "12.67k",
+            "mvp": false,
+            "rating": "7.8"
+          },
+          {
+            "account": "菩提树下的回眸",
+            "damage": "38.2k",
+            "display_name": "菩提树下的回眸丶 #53...",
+            "gold": "19.38k",
+            "mvp": true,
+            "rating": "13.9"
+          }
+        ],
+        "teams": {
+          "月文队": {
+            "assists": 51,
+            "deaths": 27,
+            "gold": "64.87k",
+            "kills": 21,
+            "objectives": [
+              5,
+              0,
+              0,
+              1
+            ]
+          },
+          "黄鑫队": {
+            "assists": 74,
+            "deaths": 21,
+            "gold": "65.02k",
+            "kills": 27,
+            "objectives": [
+              8,
+              1,
+              1,
+              4
+            ]
+          }
+        },
+        "time": "22:48",
+        "type": "未知"
+      }
+    },
+    {
+      "series_id": "2026-11-02",
+      "game_number": 3,
+      "winner": "月文队",
+      "source": "screenshots/2026-11-02/game-3.png",
+      "players": [
+        {
+          "name": "表弟",
+          "team": "月文队",
+          "champion": "图奇",
+          "kills": 10,
+          "deaths": 8,
+          "assists": 6,
+          "account": "、 念一支花开#44866",
+          "rating": 7.2,
+          "mvp": false,
+          "position": "下路"
+        },
+        {
+          "name": "波波",
+          "team": "月文队",
+          "champion": "永恩",
+          "kills": 12,
+          "deaths": 7,
+          "assists": 10,
+          "account": "无敌可爱软萌影酱",
+          "rating": 11.5,
+          "mvp": true,
+          "position": "中单"
+        },
+        {
+          "name": "陈翔",
+          "team": "月文队",
+          "champion": "萨勒芬妮",
+          "kills": 2,
+          "deaths": 6,
+          "assists": 25,
+          "account": "打你了怎么着#33028",
+          "rating": 8.0,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "小豪",
+          "team": "月文队",
+          "champion": "黛安娜",
+          "kills": 6,
+          "deaths": 10,
+          "assists": 12,
+          "account": "毕加索真不如桐叶",
+          "rating": 8.2,
+          "mvp": false,
+          "position": "打野"
+        },
+        {
+          "name": "月文",
+          "team": "月文队",
+          "champion": "约里克",
+          "kills": 0,
+          "deaths": 5,
+          "assists": 15,
+          "account": "西郊比克王#53115",
+          "rating": 9.8,
+          "mvp": false,
+          "position": "上单"
+        },
+        {
+          "name": "陈飞",
+          "team": "黄鑫队",
+          "champion": "布里茨",
+          "kills": 3,
+          "deaths": 4,
+          "assists": 23,
+          "account": "武汉洛文#60325",
+          "rating": 9.4,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "黄鑫",
+          "team": "黄鑫队",
+          "champion": "凯特琳",
+          "kills": 15,
+          "deaths": 10,
+          "assists": 9,
+          "account": "菩提树下的回眸",
+          "rating": 10.8,
+          "mvp": false,
+          "position": "下路"
+        },
+        {
+          "name": "金言",
+          "team": "黄鑫队",
+          "champion": "加里奥",
+          "kills": 2,
+          "deaths": 4,
+          "assists": 20,
+          "account": "ZERO小女子有礼了",
+          "rating": 10.1,
+          "mvp": false,
+          "position": "中单"
+        },
+        {
+          "name": "大胜",
+          "team": "黄鑫队",
+          "champion": "墨菲特",
+          "kills": 11,
+          "deaths": 3,
+          "assists": 11,
+          "account": "小试牛刀嘿嘿#21350",
+          "rating": 13.3,
+          "mvp": true,
+          "position": "上单"
+        },
+        {
+          "name": "王硕",
+          "team": "黄鑫队",
+          "champion": "赵信",
+          "kills": 5,
+          "deaths": 9,
+          "assists": 18,
+          "account": "已婚男孩RTG#38770",
+          "rating": 9.6,
+          "mvp": false,
+          "position": "打野"
+        }
+      ],
+      "screenshot": {
+        "duration_minutes": 46,
+        "headline": "30/36",
+        "players": [
+          {
+            "account": "西郊比克王#53115",
+            "damage": "30.1k",
+            "display_name": "西郊比克王#53115",
+            "gold": "15.81k",
+            "mvp": false,
+            "rating": "9.8"
+          },
+          {
+            "account": "毕加索真不如桐叶",
+            "damage": "30.1k",
+            "display_name": "毕加索真不如桐叶#82...",
+            "gold": "20.18k",
+            "mvp": false,
+            "rating": "8.2"
+          },
+          {
+            "account": "、 念一支花开#44866",
+            "damage": "29.6k",
+            "display_name": "、 念一支花开#44866",
+            "gold": "18.12k",
+            "mvp": false,
+            "rating": "7.2"
+          },
+          {
+            "account": "打你了怎么着#33028",
+            "damage": "24.4k",
+            "display_name": "打你了怎么着#33028",
+            "gold": "13.83k",
+            "mvp": false,
+            "rating": "8.0"
+          },
+          {
+            "account": "无敌可爱软萌影酱",
+            "damage": "48.5k",
+            "display_name": "无敌可爱软萌影酱#99...",
+            "gold": "19.64k",
+            "mvp": true,
+            "rating": "11.5"
+          },
+          {
+            "account": "已婚男孩RTG#38770",
+            "damage": "27.9k",
+            "display_name": "已婚男孩RTG#38770",
+            "gold": "18.22k",
+            "mvp": false,
+            "rating": "9.6"
+          },
+          {
+            "account": "小试牛刀嘿嘿#21350",
+            "damage": "35.7k",
+            "display_name": "小试牛刀嘿嘿#21350",
+            "gold": "18.03k",
+            "mvp": true,
+            "rating": "13.3"
+          },
+          {
+            "account": "菩提树下的回眸",
+            "damage": "37.6k",
+            "display_name": "菩提树下的回眸丶 #53...",
+            "gold": "23.70k",
+            "mvp": false,
+            "rating": "10.8"
+          },
+          {
+            "account": "ZERO小女子有礼了",
+            "damage": "43.3k",
+            "display_name": "ZERO小女子有礼了#7...",
+            "gold": "15.52k",
+            "mvp": false,
+            "rating": "10.1"
+          },
+          {
+            "account": "武汉洛文#60325",
+            "damage": "15.7k",
+            "display_name": "武汉洛文#60325",
+            "gold": "13.01k",
+            "mvp": false,
+            "rating": "9.4"
+          }
+        ],
+        "teams": {
+          "月文队": {
+            "assists": 68,
+            "deaths": 36,
+            "gold": "87.58k",
+            "kills": 30,
+            "objectives": [
+              12,
+              5,
+              1,
+              3
+            ]
+          },
+          "黄鑫队": {
+            "assists": 81,
+            "deaths": 30,
+            "gold": "88.47k",
+            "kills": 36,
+            "objectives": [
+              3,
+              0,
+              2,
+              4
+            ]
+          }
+        },
+        "time": "23:34",
+        "type": "未知"
+      }
+    },
+    {
+      "series_id": "2026-11-02",
+      "game_number": 4,
+      "winner": "黄鑫队",
+      "source": "screenshots/2026-11-02/game-4.png",
+      "players": [
+        {
+          "name": "表弟",
+          "team": "月文队",
+          "champion": "卢锡安",
+          "kills": 4,
+          "deaths": 7,
+          "assists": 2,
+          "account": "、 念一支花开#44866",
+          "rating": 4.0,
+          "mvp": false,
+          "position": "下路"
+        },
+        {
+          "name": "波波",
+          "team": "月文队",
+          "champion": "永恩",
+          "kills": 2,
+          "deaths": 7,
+          "assists": 2,
+          "account": "无敌可爱软萌影酱",
+          "rating": 5.6,
+          "mvp": false,
+          "position": "中单"
+        },
+        {
+          "name": "陈翔",
+          "team": "月文队",
+          "champion": "芮尔",
+          "kills": 1,
+          "deaths": 6,
+          "assists": 5,
+          "account": "打你了怎么着#33028",
+          "rating": 3.7,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "小豪",
+          "team": "月文队",
+          "champion": "科加斯",
+          "kills": 3,
+          "deaths": 4,
+          "assists": 5,
+          "account": "毕加索真不如桐叶",
+          "rating": 7.6,
+          "mvp": true,
+          "position": "打野"
+        },
+        {
+          "name": "月文",
+          "team": "月文队",
+          "champion": "莫德凯撒",
+          "kills": 1,
+          "deaths": 5,
+          "assists": 2,
+          "account": "西郊比克王#53115",
+          "rating": 6.8,
+          "mvp": false,
+          "position": "上单"
+        },
+        {
+          "name": "陈飞",
+          "team": "黄鑫队",
+          "champion": "锤石",
+          "kills": 0,
+          "deaths": 3,
+          "assists": 20,
+          "account": "武汉洛文#60325",
+          "rating": 6.4,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "黄鑫",
+          "team": "黄鑫队",
+          "champion": "卡莎",
+          "kills": 14,
+          "deaths": 2,
+          "assists": 7,
+          "account": "菩提树下的回眸",
+          "rating": 13.2,
+          "mvp": true,
+          "position": "下路"
+        },
+        {
+          "name": "金言",
+          "team": "黄鑫队",
+          "champion": "玛尔扎哈",
+          "kills": 8,
+          "deaths": 1,
+          "assists": 13,
+          "account": "ZERO小女子有礼了",
+          "rating": 10.9,
+          "mvp": false,
+          "position": "中单"
+        },
+        {
+          "name": "大胜",
+          "team": "黄鑫队",
+          "champion": "墨菲特",
+          "kills": 1,
+          "deaths": 1,
+          "assists": 9,
+          "account": "小试牛刀嘿嘿#21350",
+          "rating": 9.1,
+          "mvp": false,
+          "position": "上单"
+        },
+        {
+          "name": "王硕",
+          "team": "黄鑫队",
+          "champion": "贝蕾亚",
+          "kills": 6,
+          "deaths": 4,
+          "assists": 16,
+          "account": "已婚男孩RTG#38770",
+          "rating": 9.9,
+          "mvp": false,
+          "position": "打野"
+        }
+      ],
+      "screenshot": {
+        "duration_minutes": 31,
+        "headline": "29/11",
+        "players": [
+          {
+            "account": "武汉洛文#60325",
+            "damage": "5.2k",
+            "display_name": "武汉洛文#60325",
+            "gold": "9.06k",
+            "mvp": false,
+            "rating": "6.4"
+          },
+          {
+            "account": "菩提树下的回眸",
+            "damage": "38.2k",
+            "display_name": "菩提树下的回眸丶 #53...",
+            "gold": "17.05k",
+            "mvp": true,
+            "rating": "13.2"
+          },
+          {
+            "account": "已婚男孩RTG#38770",
+            "damage": "21.5k",
+            "display_name": "已婚男孩RTG#38770",
+            "gold": "14.56k",
+            "mvp": false,
+            "rating": "9.9"
+          },
+          {
+            "account": "ZERO小女子有礼了",
+            "damage": "26.0k",
+            "display_name": "ZERO小女子有礼了#7...",
+            "gold": "13.73k",
+            "mvp": false,
+            "rating": "10.9"
+          },
+          {
+            "account": "小试牛刀嘿嘿#21350",
+            "damage": "21.2k",
+            "display_name": "小试牛刀嘿嘿#21350",
+            "gold": "10.23k",
+            "mvp": false,
+            "rating": "9.1"
+          },
+          {
+            "account": "打你了怎么着#33028",
+            "damage": "5.7k",
+            "display_name": "打你了怎么着#33028",
+            "gold": "8.15k",
+            "mvp": false,
+            "rating": "3.7"
+          },
+          {
+            "account": "、 念一支花开#44866",
+            "damage": "14.6k",
+            "display_name": "、 念一支花开#44866",
+            "gold": "11.77k",
+            "mvp": false,
+            "rating": "4.0"
+          },
+          {
+            "account": "西郊比克王#53115",
+            "damage": "14.2k",
+            "display_name": "西郊比克王#53115",
+            "gold": "10.48k",
+            "mvp": false,
+            "rating": "6.8"
+          },
+          {
+            "account": "无敌可爱软萌影酱",
+            "damage": "16.3k",
+            "display_name": "无敌可爱软萌影酱#99...",
+            "gold": "10.70k",
+            "mvp": false,
+            "rating": "5.6"
+          },
+          {
+            "account": "毕加索真不如桐叶",
+            "damage": "12.0k",
+            "display_name": "毕加索真不如桐叶#82...",
+            "gold": "11.86k",
+            "mvp": true,
+            "rating": "7.6"
+          }
+        ],
+        "teams": {
+          "月文队": {
+            "assists": 16,
+            "deaths": 29,
+            "gold": "52.95k",
+            "kills": 11,
+            "objectives": [
+              3,
+              0,
+              0,
+              2
+            ]
+          },
+          "黄鑫队": {
+            "assists": 65,
+            "deaths": 11,
+            "gold": "64.64k",
+            "kills": 29,
+            "objectives": [
+              9,
+              2,
+              2,
+              3
+            ]
+          }
+        },
+        "time": "00:31",
+        "type": "未知"
+      }
+    },
+    {
+      "series_id": "2026-11-02",
+      "game_number": 5,
+      "winner": "黄鑫队",
+      "source": "screenshots/2026-11-02/game-5.png",
+      "players": [
+        {
+          "name": "表弟",
+          "team": "月文队",
+          "champion": "图奇",
+          "kills": 4,
+          "deaths": 4,
+          "assists": 0,
+          "account": "、 念一支花开#44866",
+          "rating": 6.2,
+          "mvp": false,
+          "position": "下路"
+        },
+        {
+          "name": "波波",
+          "team": "月文队",
+          "champion": "彗",
+          "kills": 1,
+          "deaths": 3,
+          "assists": 2,
+          "account": "无敌可爱软萌影酱",
+          "rating": 7.1,
+          "mvp": false,
+          "position": "中单"
+        },
+        {
+          "name": "陈翔",
+          "team": "月文队",
+          "champion": "诺提勒斯",
+          "kills": 0,
+          "deaths": 4,
+          "assists": 3,
+          "account": "打你了怎么着#33028",
+          "rating": 3.0,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "小豪",
+          "team": "月文队",
+          "champion": "凯隐",
+          "kills": 0,
+          "deaths": 4,
+          "assists": 2,
+          "account": "毕加索真不如桐叶",
+          "rating": 6.4,
+          "mvp": false,
+          "position": "打野"
+        },
+        {
+          "name": "月文",
+          "team": "月文队",
+          "champion": "约里克",
+          "kills": 0,
+          "deaths": 4,
+          "assists": 2,
+          "account": "西郊比克王#53115",
+          "rating": 7.2,
+          "mvp": true,
+          "position": "上单"
+        },
+        {
+          "name": "陈飞",
+          "team": "黄鑫队",
+          "champion": "锤石",
+          "kills": 1,
+          "deaths": 0,
+          "assists": 16,
+          "account": "武汉洛文#60325",
+          "rating": 9.4,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "黄鑫",
+          "team": "黄鑫队",
+          "champion": "凯特琳",
+          "kills": 9,
+          "deaths": 1,
+          "assists": 7,
+          "account": "菩提树下的回眸",
+          "rating": 12.9,
+          "mvp": true,
+          "position": "下路"
+        },
+        {
+          "name": "金言",
+          "team": "黄鑫队",
+          "champion": "辛德拉",
+          "kills": 1,
+          "deaths": 2,
+          "assists": 9,
+          "account": "ZERO小女子有礼了",
+          "rating": 6.0,
+          "mvp": false,
+          "position": "中单"
+        },
+        {
+          "name": "大胜",
+          "team": "黄鑫队",
+          "champion": "科加斯",
+          "kills": 6,
+          "deaths": 2,
+          "assists": 6,
+          "account": "小试牛刀嘿嘿#21350",
+          "rating": 9.9,
+          "mvp": false,
+          "position": "上单"
+        },
+        {
+          "name": "王硕",
+          "team": "黄鑫队",
+          "champion": "扎克",
+          "kills": 2,
+          "deaths": 0,
+          "assists": 13,
+          "account": "已婚男孩RTG#38770",
+          "rating": 10.4,
+          "mvp": false,
+          "position": "打野"
+        }
+      ],
+      "screenshot": {
+        "duration_minutes": 29,
+        "headline": "5/19",
+        "players": [
+          {
+            "account": "西郊比克王#53115",
+            "damage": "23.6k",
+            "display_name": "西郊比克王#53115",
+            "gold": "8.67k",
+            "mvp": true,
+            "rating": "7.2"
+          },
+          {
+            "account": "毕加索真不如桐叶",
+            "damage": "6.6k",
+            "display_name": "毕加索真不如桐叶#82...",
+            "gold": "9.64k",
+            "mvp": false,
+            "rating": "6.4"
+          },
+          {
+            "account": "无敌可爱软萌影酱",
+            "damage": "22.4k",
+            "display_name": "无敌可爱软萌影酱#99...",
+            "gold": "8.28k",
+            "mvp": false,
+            "rating": "7.1"
+          },
+          {
+            "account": "打你了怎么着#33028",
+            "damage": "3.4k",
+            "display_name": "打你了怎么着#33028",
+            "gold": "6.31k",
+            "mvp": false,
+            "rating": "3.0"
+          },
+          {
+            "account": "、 念一支花开#44866",
+            "damage": "18.9k",
+            "display_name": "、 念一支花开#44866",
+            "gold": "10.70k",
+            "mvp": false,
+            "rating": "6.2"
+          },
+          {
+            "account": "菩提树下的回眸",
+            "damage": "26.3k",
+            "display_name": "菩提树下的回眸丶 #53...",
+            "gold": "15.41k",
+            "mvp": true,
+            "rating": "12.9"
+          },
+          {
+            "account": "已婚男孩RTG#38770",
+            "damage": "9.1k",
+            "display_name": "已婚男孩RTG#38770",
+            "gold": "10.57k",
+            "mvp": false,
+            "rating": "10.4"
+          },
+          {
+            "account": "小试牛刀嘿嘿#21350",
+            "damage": "23.4k",
+            "display_name": "小试牛刀嘿嘿#21350",
+            "gold": "12.06k",
+            "mvp": false,
+            "rating": "9.9"
+          },
+          {
+            "account": "ZERO小女子有礼了",
+            "damage": "13.0k",
+            "display_name": "ZERO小女子有礼了#7...",
+            "gold": "8.63k",
+            "mvp": false,
+            "rating": "6.0"
+          },
+          {
+            "account": "武汉洛文#60325",
+            "damage": "4.8k",
+            "display_name": "武汉洛文#60325",
+            "gold": "8.35k",
+            "mvp": false,
+            "rating": "9.4"
+          }
+        ],
+        "teams": {
+          "月文队": {
+            "assists": 9,
+            "deaths": 19,
+            "gold": "43.60k",
+            "kills": 5,
+            "objectives": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          "黄鑫队": {
+            "assists": 51,
+            "deaths": 5,
+            "gold": "55.02k",
+            "kills": 19,
+            "objectives": [
+              7,
+              0,
+              1,
+              3
+            ]
+          }
+        },
+        "time": "01:12",
+        "type": "未知"
+      }
+    }
+  ],
+  "winner_reward": "200.00"
+}

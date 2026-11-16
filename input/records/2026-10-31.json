@@ -1,0 +1,740 @@
+{
+  "series": {
+    "id": "2026-10-31",
+    "date": "2026-10-31",
+    "format": "BO5",
+    "teams": [
+      "魏巍队",
+      "新展队"
+    ]
+  },
+  "games": [
+    {
+      "series_id": "2026-10-31",
+      "game_number": 1,
+      "winner": "新展队",
+      "source": "screenshots/2026-10-31/game-1.png",
+      "players": [
+        {
+          "name": "波波",
+          "team": "新展队",
+          "champion": "彗",
+          "kills": 7,
+          "deaths": 3,
+          "assists": 6,
+          "account": "无敌可爱软萌影酱",
+          "rating": 7.0,
+          "mvp": false,
+          "position": "中单"
+        },
+        {
+          "name": "金言",
+          "team": "新展队",
+          "champion": "内瑟斯",
+          "kills": 2,
+          "deaths": 1,
+          "assists": 6,
+          "account": "ZERO小女子有礼了",
+          "rating": 6.1,
+          "mvp": false,
+          "position": "上单"
+        },
+        {
+          "name": "名宇",
+          "team": "新展队",
+          "champion": "诺提勒斯",
+          "kills": 0,
+          "deaths": 0,
+          "assists": 23,
+          "account": "Fajor#27107",
+          "rating": 7.8,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "新展",
+          "team": "新展队",
+          "champion": "霞",
+          "kills": 13,
+          "deaths": 1,
+          "assists": 11,
+          "account": "小科比肘妈妈#26637",
+          "rating": 13.0,
+          "mvp": true,
+          "position": "下路"
+        },
+        {
+          "name": "叶集",
+          "team": "新展队",
+          "champion": "莉莉娅",
+          "kills": 8,
+          "deaths": 2,
+          "assists": 9,
+          "account": "阳光开朗大男孩#32617",
+          "rating": 9.5,
+          "mvp": false,
+          "position": "打野"
+        },
+        {
+          "name": "表弟",
+          "team": "魏巍队",
+          "champion": "瑟提",
+          "kills": 1,
+          "deaths": 3,
+          "assists": 0,
+          "account": "、 念一支花开#44866",
+          "rating": 8.0,
+          "mvp": true,
+          "position": "上单"
+        },
+        {
+          "name": "马凯",
+          "team": "魏巍队",
+          "champion": "璐璐",
+          "kills": 0,
+          "deaths": 5,
+          "assists": 1,
+          "account": "留下幸福的泪水#63927",
+          "rating": 3.7,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "魏巍",
+          "team": "魏巍队",
+          "champion": "芸阿娜",
+          "kills": 2,
+          "deaths": 7,
+          "assists": 0,
+          "account": "Nevermore0#65760",
+          "rating": 6.5,
+          "mvp": false,
+          "position": "下路"
+        },
+        {
+          "name": "小白",
+          "team": "魏巍队",
+          "champion": "孙悟空",
+          "kills": 2,
+          "deaths": 9,
+          "assists": 3,
+          "account": "峡谷努努王#53846",
+          "rating": 5.0,
+          "mvp": false,
+          "position": "打野"
+        },
+        {
+          "name": "月文",
+          "team": "魏巍队",
+          "champion": "永恩",
+          "kills": 2,
+          "deaths": 6,
+          "assists": 2,
+          "account": "西郊比克王#53115",
+          "rating": 6.4,
+          "mvp": false,
+          "position": "中单"
+        }
+      ],
+      "screenshot": {
+        "duration_minutes": 24,
+        "headline": "7/30",
+        "players": [
+          {
+            "account": "西郊比克王#53115",
+            "damage": "14.7k",
+            "display_name": "西郊比克王#53115",
+            "gold": "7.72k",
+            "mvp": false,
+            "rating": "6.4"
+          },
+          {
+            "account": "留下幸福的泪水#63927",
+            "damage": "4.6k",
+            "display_name": "留下幸福的泪水#63927",
+            "gold": "5.61k",
+            "mvp": false,
+            "rating": "3.7"
+          },
+          {
+            "account": "Nevermore0#65760",
+            "damage": "10.0k",
+            "display_name": "Nevermore0#65760",
+            "gold": "10.45k",
+            "mvp": false,
+            "rating": "6.5"
+          },
+          {
+            "account": "、 念一支花开#44866",
+            "damage": "12.2k",
+            "display_name": "、 念一支花开#44866",
+            "gold": "8.35k",
+            "mvp": true,
+            "rating": "8.0"
+          },
+          {
+            "account": "峡谷努努王#53846",
+            "damage": "13.0k",
+            "display_name": "峡谷努努王#53846",
+            "gold": "9.36k",
+            "mvp": false,
+            "rating": "5.0"
+          },
+          {
+            "account": "小科比肘妈妈#26637",
+            "damage": "27.6k",
+            "display_name": "小科比肘妈妈#26637",
+            "gold": "15.22k",
+            "mvp": true,
+            "rating": "13.0"
+          },
+          {
+            "account": "无敌可爱软萌影酱",
+            "damage": "21.8k",
+            "display_name": "无敌可爱软萌影酱#99...",
+            "gold": "10.68k",
+            "mvp": false,
+            "rating": "7.0"
+          },
+          {
+            "account": "阳光开朗大男孩#32617",
+            "damage": "12.0k",
+            "display_name": "阳光开朗大男孩#32617",
+            "gold": "12.40k",
+            "mvp": false,
+            "rating": "9.5"
+          },
+          {
+            "account": "ZERO小女子有礼了",
+            "damage": "16.6k",
+            "display_name": "ZERO小女子有礼了#7...",
+            "gold": "8.44k",
+            "mvp": false,
+            "rating": "6.1"
+          },
+          {
+            "account": "Fajor#27107",
+            "damage": "6.6k",
+            "display_name": "Fajor#27107",
+            "gold": "8.88k",
+            "mvp": false,
+            "rating": "7.8"
+          }
+        ],
+        "teams": {
+          "新展队": {
+            "assists": 55,
+            "deaths": 7,
+            "gold": "55.62k",
+            "kills": 30,
+            "objectives": [
+              8,
+              1,
+              1,
+              1
+            ]
+          },
+          "魏巍队": {
+            "assists": 6,
+            "deaths": 30,
+            "gold": "41.50k",
+            "kills": 7,
+            "objectives": [
+              2,
+              0,
+              0,
+              2
+            ]
+          }
+        },
+        "time": "21:14",
+        "type": "未知"
+      }
+    },
+    {
+      "series_id": "2026-10-31",
+      "game_number": 2,
+      "winner": "新展队",
+      "source": "screenshots/2026-10-31/game-2.png",
+      "players": [
+        {
+          "name": "波波",
+          "team": "新展队",
+          "champion": "阿卡丽",
+          "kills": 9,
+          "deaths": 0,
+          "assists": 3,
+          "account": "无敌可爱软萌影酱",
+          "rating": 11.0,
+          "mvp": false,
+          "position": "中单"
+        },
+        {
+          "name": "金言",
+          "team": "新展队",
+          "champion": "慎",
+          "kills": 4,
+          "deaths": 3,
+          "assists": 9,
+          "account": "ZERO小女子有礼了",
+          "rating": 9.5,
+          "mvp": false,
+          "position": "上单"
+        },
+        {
+          "name": "名宇",
+          "team": "新展队",
+          "champion": "萨勒芬妮",
+          "kills": 5,
+          "deaths": 6,
+          "assists": 15,
+          "account": "Fajor#27107",
+          "rating": 6.9,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "新展",
+          "team": "新展队",
+          "champion": "斯莫德",
+          "kills": 6,
+          "deaths": 2,
+          "assists": 14,
+          "account": "小科比肘妈妈#26637",
+          "rating": 13.7,
+          "mvp": true,
+          "position": "下路"
+        },
+        {
+          "name": "叶集",
+          "team": "新展队",
+          "champion": "贝蕾亚",
+          "kills": 8,
+          "deaths": 3,
+          "assists": 8,
+          "account": "阳光开朗大男孩#32617",
+          "rating": 13.2,
+          "mvp": false,
+          "position": "打野"
+        },
+        {
+          "name": "表弟",
+          "team": "魏巍队",
+          "champion": "盖伦",
+          "kills": 3,
+          "deaths": 4,
+          "assists": 2,
+          "account": "、 念一支花开#44866",
+          "rating": 12.0,
+          "mvp": true,
+          "position": "上单"
+        },
+        {
+          "name": "马凯",
+          "team": "魏巍队",
+          "champion": "加里奥",
+          "kills": 0,
+          "deaths": 5,
+          "assists": 1,
+          "account": "留下幸福的泪水#63927",
+          "rating": 5.6,
+          "mvp": false,
+          "position": "中单"
+        },
+        {
+          "name": "魏巍",
+          "team": "魏巍队",
+          "champion": "凯特琳",
+          "kills": 4,
+          "deaths": 5,
+          "assists": 4,
+          "account": "Nevermore0#65760",
+          "rating": 10.1,
+          "mvp": false,
+          "position": "下路"
+        },
+        {
+          "name": "小白",
+          "team": "魏巍队",
+          "champion": "泰隆",
+          "kills": 7,
+          "deaths": 7,
+          "assists": 2,
+          "account": "峡谷努努王#53846",
+          "rating": 11.5,
+          "mvp": false,
+          "position": "打野"
+        },
+        {
+          "name": "月文",
+          "team": "魏巍队",
+          "champion": "潘森",
+          "kills": 0,
+          "deaths": 11,
+          "assists": 6,
+          "account": "西郊比克王#53115",
+          "rating": 3.3,
+          "mvp": false,
+          "position": "辅助"
+        }
+      ],
+      "screenshot": {
+        "duration_minutes": 29,
+        "headline": "32/14",
+        "players": [
+          {
+            "account": "小科比肘妈妈#26637",
+            "damage": "24.7k",
+            "display_name": "小科比肘妈妈#26637",
+            "gold": "13.88k",
+            "mvp": true,
+            "rating": "13.7"
+          },
+          {
+            "account": "ZERO小女子有礼了",
+            "damage": "13.1k",
+            "display_name": "ZERO小女子有礼了#7...",
+            "gold": "10.55k",
+            "mvp": false,
+            "rating": "9.5"
+          },
+          {
+            "account": "Fajor#27107",
+            "damage": "9.2k",
+            "display_name": "Fajor#27107",
+            "gold": "9.16k",
+            "mvp": false,
+            "rating": "6.9"
+          },
+          {
+            "account": "无敌可爱软萌影酱",
+            "damage": "19.7k",
+            "display_name": "无敌可爱软萌影酱#99...",
+            "gold": "12.18k",
+            "mvp": false,
+            "rating": "11.0"
+          },
+          {
+            "account": "阳光开朗大男孩#32617",
+            "damage": "23.1k",
+            "display_name": "阳光开朗大男孩#32617",
+            "gold": "13.59k",
+            "mvp": false,
+            "rating": "13.2"
+          },
+          {
+            "account": "留下幸福的泪水#63927",
+            "damage": "8.9k",
+            "display_name": "留下幸福的泪水#63927",
+            "gold": "7.29k",
+            "mvp": false,
+            "rating": "5.6"
+          },
+          {
+            "account": "峡谷努努王#53846",
+            "damage": "22.4k",
+            "display_name": "峡谷努努王#53846",
+            "gold": "14.06k",
+            "mvp": false,
+            "rating": "11.5"
+          },
+          {
+            "account": "西郊比克王#53115",
+            "damage": "7.2k",
+            "display_name": "西郊比克王#53115",
+            "gold": "6.82k",
+            "mvp": false,
+            "rating": "3.3"
+          },
+          {
+            "account": "Nevermore0#65760",
+            "damage": "17.0k",
+            "display_name": "Nevermore0#65760",
+            "gold": "11.93k",
+            "mvp": false,
+            "rating": "10.1"
+          },
+          {
+            "account": "、 念一支花开#44866",
+            "damage": "23.3k",
+            "display_name": "、 念一支花开#44866",
+            "gold": "12.44k",
+            "mvp": true,
+            "rating": "12.0"
+          }
+        ],
+        "teams": {
+          "新展队": {
+            "assists": 49,
+            "deaths": 14,
+            "gold": "59.36k",
+            "kills": 32,
+            "objectives": [
+              5,
+              1,
+              1,
+              4
+            ]
+          },
+          "魏巍队": {
+            "assists": 15,
+            "deaths": 32,
+            "gold": "52.54k",
+            "kills": 14,
+            "objectives": [
+              3,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "time": "21:50",
+        "type": "未知"
+      }
+    },
+    {
+      "series_id": "2026-10-31",
+      "game_number": 3,
+      "winner": "新展队",
+      "source": "screenshots/2026-10-31/game-3.png",
+      "players": [
+        {
+          "name": "波波",
+          "team": "新展队",
+          "champion": "彗",
+          "kills": 7,
+          "deaths": 1,
+          "assists": 14,
+          "account": "无敌可爱软萌影酱",
+          "rating": 12.6,
+          "mvp": false,
+          "position": "中单"
+        },
+        {
+          "name": "金言",
+          "team": "新展队",
+          "champion": "瑟提",
+          "kills": 2,
+          "deaths": 6,
+          "assists": 3,
+          "account": "ZERO小女子有礼了",
+          "rating": 4.4,
+          "mvp": false,
+          "position": "上单"
+        },
+        {
+          "name": "名宇",
+          "team": "新展队",
+          "champion": "蕾欧娜",
+          "kills": 4,
+          "deaths": 5,
+          "assists": 20,
+          "account": "Fajor#27107",
+          "rating": 8.3,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "新展",
+          "team": "新展队",
+          "champion": "斯维因",
+          "kills": 7,
+          "deaths": 4,
+          "assists": 17,
+          "account": "小科比肘妈妈#26637",
+          "rating": 11.4,
+          "mvp": false,
+          "position": "下路"
+        },
+        {
+          "name": "叶集",
+          "team": "新展队",
+          "champion": "凯隐",
+          "kills": 12,
+          "deaths": 5,
+          "assists": 11,
+          "account": "阳光开朗大男孩#32617",
+          "rating": 12.8,
+          "mvp": true,
+          "position": "打野"
+        },
+        {
+          "name": "表弟",
+          "team": "魏巍队",
+          "champion": "亚托克斯",
+          "kills": 5,
+          "deaths": 5,
+          "assists": 3,
+          "account": "、 念一支花开#44866",
+          "rating": 9.0,
+          "mvp": false,
+          "position": "上单"
+        },
+        {
+          "name": "魏巍",
+          "team": "魏巍队",
+          "champion": "卡莎",
+          "kills": 4,
+          "deaths": 6,
+          "assists": 10,
+          "account": "Nevermore0#65760",
+          "rating": 9.7,
+          "mvp": true,
+          "position": "下路"
+        },
+        {
+          "name": "小白",
+          "team": "魏巍队",
+          "champion": "诺提勒斯",
+          "kills": 2,
+          "deaths": 9,
+          "assists": 12,
+          "account": "峡谷努努王#53846",
+          "rating": 3.8,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "小豪",
+          "team": "魏巍队",
+          "champion": "格雷福斯",
+          "kills": 8,
+          "deaths": 6,
+          "assists": 8,
+          "account": "毕加索真不如桐叶",
+          "rating": 8.8,
+          "mvp": false,
+          "position": "打野"
+        },
+        {
+          "name": "月文",
+          "team": "魏巍队",
+          "champion": "加里奥",
+          "kills": 2,
+          "deaths": 6,
+          "assists": 4,
+          "account": "西郊比克王#53115",
+          "rating": 5.9,
+          "mvp": false,
+          "position": "中单"
+        }
+      ],
+      "screenshot": {
+        "duration_minutes": 35,
+        "headline": "32/21",
+        "players": [
+          {
+            "account": "无敌可爱软萌影酱",
+            "damage": "27.7k",
+            "display_name": "无敌可爱软萌影酱#99...",
+            "gold": "15.06k",
+            "mvp": false,
+            "rating": "12.6"
+          },
+          {
+            "account": "阳光开朗大男孩#32617",
+            "damage": "39.4k",
+            "display_name": "阳光开朗大男孩#32617",
+            "gold": "17.19k",
+            "mvp": true,
+            "rating": "12.8"
+          },
+          {
+            "account": "小科比肘妈妈#26637",
+            "damage": "33.8k",
+            "display_name": "小科比肘妈妈#26637",
+            "gold": "15.65k",
+            "mvp": false,
+            "rating": "11.4"
+          },
+          {
+            "account": "Fajor#27107",
+            "damage": "10.3k",
+            "display_name": "Fajor#27107",
+            "gold": "10.89k",
+            "mvp": false,
+            "rating": "8.3"
+          },
+          {
+            "account": "ZERO小女子有礼了",
+            "damage": "14.3k",
+            "display_name": "ZERO小女子有礼了#7...",
+            "gold": "10.97k",
+            "mvp": false,
+            "rating": "4.4"
+          },
+          {
+            "account": "Nevermore0#65760",
+            "damage": "24.0k",
+            "display_name": "Nevermore0#65760",
+            "gold": "14.87k",
+            "mvp": true,
+            "rating": "9.7"
+          },
+          {
+            "account": "毕加索真不如桐叶",
+            "damage": "27.5k",
+            "display_name": "毕加索真不如桐叶#82...",
+            "gold": "15.01k",
+            "mvp": false,
+            "rating": "8.8"
+          },
+          {
+            "account": "、 念一支花开#44866",
+            "damage": "37.8k",
+            "display_name": "、 念一支花开#44866",
+            "gold": "12.91k",
+            "mvp": false,
+            "rating": "9.0"
+          },
+          {
+            "account": "西郊比克王#53115",
+            "damage": "20.4k",
+            "display_name": "西郊比克王#53115",
+            "gold": "10.33k",
+            "mvp": false,
+            "rating": "5.9"
+          },
+          {
+            "account": "峡谷努努王#53846",
+            "damage": "8.5k",
+            "display_name": "峡谷努努王#53846",
+            "gold": "9.07k",
+            "mvp": false,
+            "rating": "3.8"
+          }
+        ],
+        "teams": {
+          "新展队": {
+            "assists": 65,
+            "deaths": 21,
+            "gold": "69.77k",
+            "kills": 32,
+            "objectives": [
+              8,
+              1,
+              1,
+              4
+            ]
+          },
+          "魏巍队": {
+            "assists": 37,
+            "deaths": 32,
+            "gold": "62.19k",
+            "kills": 21,
+            "objectives": [
+              3,
+              0,
+              0,
+              1
+            ]
+          }
+        },
+        "time": "22:33",
+        "type": "未知"
+      }
+    }
+  ],
+  "winner_reward": "200.00"
+}

@@ -96,7 +96,9 @@ class CliTests(unittest.TestCase):
         self.assertEqual(failed["retry_args"][-1], "sync")
         report = self.run_cli("report")
         self.assertEqual(next(p for p in report["games"] if p["name"] == "小王" and p["game_number"] == 1)["position"], "辅助")
-        self.assertTrue(all("common_position" not in p for p in report["players"]))
+        player = next(p for p in report["players"] if p["name"] == "小王")
+        self.assertEqual(player["common_positions"], [{"position": "辅助", "games": 1, "rate": 1 / 3}])
+        self.assertEqual(player["unknown_position_games"], 2)
         self.assertEqual(len(report["games"]), 30)
 
     def test_context_returns_complete_reusable_inputs_for_ai(self):

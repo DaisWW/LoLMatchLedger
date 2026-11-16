@@ -44,14 +44,48 @@ class PositionTests(unittest.TestCase):
         return next(p for p in self.ledger.report()["games"]
                     if p["player_id"] == f"p{number}" and p["game_number"] == game_number)
 
-    def test_reports_keep_legacy_positions_without_common_position_statistics(self):
+    def test_common_positions_use_all_appearances_and_keep_unknown_visible(self):
         self.ledger.import_games([positioned_game(), game(2, "乙队")])
         report = self.ledger.report()
         for snapshot in (report, public_report(report)):
-            self.assertTrue(all("common_position" not in p for p in snapshot["players"]))
+            first = next(p for p in snapshot["players"] if p["name"] == "选手0")
+            self.assertEqual(first["common_positions"], [{"position": "上单", "games": 1, "rate": 0.5}])
+            self.assertEqual((first["position_games"], first["unknown_position_games"]), (1, 1))
+            absent = next(p for p in snapshot["players"] if p["name"] == "选手10")
+            self.assertEqual((absent["common_positions"], absent["unknown_position_games"]), ([], 0))
         self.assertEqual(self.performance(0)["position"], "上单")
         self.assertIsNone(self.performance(0, 2)["position"])
-        self.assertNotIn("常用位置", tables(report)["个人统计"][0])
+        self.assertEqual(tables(report)["个人统计"][1][-1], "上单 50.00%（1/2局）\n待确认 1/2局（50.00%）")
+
+    def test_top_three_ties_and_corrections_are_recalculated_from_details(self):
+        self.ledger.add_series({"id": "s2", "date": "2026-10-13", "format": "BO5", "teams": ["甲队", "乙队"]})
+        games = []
+        for number, value in enumerate(("辅助", "打野", "中单", "上单"), 1):
+            data = game(number, "甲队" if number % 2 else "乙队", series_id="s2")
+            data["players"][0]["position"] = value
+            games.append(data)
+        self.ledger.import_games(games)
+        first = self.ledger.report()["players"][0]
+        self.assertEqual(first["common_positions"], [{"position": value, "games": 1, "rate": 0.25}
+                                                    for value in ("上单", "打野", "中单")])
+        self.assertEqual((first["position_games"], first["unknown_position_games"]), (4, 0))
+        correction = {**positions(), "series_id": "s2"}
+        self.ledger.import_positions([correction], replace=True)
+        self.assertEqual(self.ledger.import_positions([correction])["games"][0]["status"], "unchanged")
+        self.assertEqual(self.ledger.report()["players"][0]["common_positions"], [
+            {"position": "中单", "games": 2, "rate": 0.5},
+            {"position": "上单", "games": 1, "rate": 0.25},
+            {"position": "打野", "games": 1, "rate": 0.25}])
+
+    def test_missing_positions_are_not_inferred_from_champion_or_other_players(self):
+        data = positioned_game()
+        data["players"][0].pop("position")
+        data["players"][0]["champion"] = "德莱厄斯"
+        self.ledger.import_games([data])
+        first = self.ledger.report()["players"][0]
+        self.assertEqual(first["common_positions"], [])
+        self.assertEqual((first["position_games"], first["unknown_position_games"]), (0, 1))
+        self.assertEqual(tables(self.ledger.report())["个人统计"][1][-1], "待确认 1/1局（100.00%）")
 
     def test_full_import_preserves_omitted_position_and_requires_replace_to_change_or_clear(self):
         self.ledger.import_games([positioned_game()])
@@ -89,6 +123,9 @@ class PositionTests(unittest.TestCase):
         stripped = copy.deepcopy(after)
         for row in stripped["games"]:
             row["position"] = None
+        for row, original in zip(stripped["players"], before["players"]):
+            for key in ("common_positions", "position_games", "unknown_position_games"):
+                row[key] = original[key]
         self.assertEqual(stripped, before)
         for value in ("辅助", None):
             with self.subTest(value=value), self.assertRaisesRegex(LedgerError, "位置冲突"):
@@ -170,7 +207,7 @@ class PositionTests(unittest.TestCase):
         with Ledger(legacy_path) as reopened:
             self.assertEqual(reopened.report(), after)
 
-    def test_legacy_position_sync_preserves_patch_without_publishing_common_position(self):
+    def test_position_sync_preserves_patch_and_publishes_proportion_after_retry(self):
         self.ledger.import_games([{**game(), "source": "人工录入"}])
         root = Path(self.directory.name)
         settings = Settings(db=self.path, credentials=root / "missing.json", target=root / "target.json")
@@ -185,10 +222,12 @@ class PositionTests(unittest.TestCase):
             self.assertTrue(app.execute("sync")["synced"])
         self.assertEqual(self.ledger.import_positions([positions()])["games"][0]["status"], "unchanged")
         sheet = tables(self.ledger.report())["个人统计"]
-        self.assertNotIn("常用位置", sheet[0])
-        self.assertEqual(len(sheet[0]), 19)
+        self.assertEqual(sheet[0][-1], "常用3个位置出场比例")
+        self.assertEqual(sheet[1][-1], "中单 100.00%（1/1局）")
+        self.assertEqual(len(sheet[0]), 20)
         writes = [w for w in client.writes if w["sheetId"] == "个人统计"]
-        self.assertTrue(all(len(row["values"]) == 19 for row in writes[-1]["gridData"]["rows"]))
+        self.assertTrue(all(len(row["values"]) == 20 for row in writes[-1]["gridData"]["rows"]))
+        self.assertEqual(writes[-1]["gridData"]["rows"][1]["values"][-1]["cellValue"], {"text": "中单 100.00%（1/1局）"})
 
 
 if __name__ == "__main__":

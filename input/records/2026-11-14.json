@@ -1,0 +1,982 @@
+{
+  "series": {
+    "id": "2026-11-14",
+    "date": "2026-11-14",
+    "format": "BO5",
+    "teams": [
+      "月文队",
+      "黄鑫队"
+    ]
+  },
+  "games": [
+    {
+      "series_id": "2026-11-14",
+      "game_number": 1,
+      "winner": "黄鑫队",
+      "source": "screenshots/2026-11-14/game-1-fcc554396c91f07b2db38df5103acf0ed0925bdd1d51c338f1dc6f261d8b0327.png",
+      "players": [
+        {
+          "name": "波波",
+          "team": "月文队",
+          "champion": "解脱者",
+          "kills": 3,
+          "deaths": 6,
+          "assists": 4,
+          "account": "小蜜疯提莫爽爽粉",
+          "rating": 5.3,
+          "mvp": false,
+          "position": "中单"
+        },
+        {
+          "name": "陈飞",
+          "team": "月文队",
+          "champion": "嘉文四世",
+          "kills": 2,
+          "deaths": 7,
+          "assists": 5,
+          "account": "武汉洛文#60325",
+          "rating": 3.9,
+          "mvp": false,
+          "position": "打野"
+        },
+        {
+          "name": "陈翔",
+          "team": "月文队",
+          "champion": "爆破鬼才",
+          "kills": 1,
+          "deaths": 4,
+          "assists": 1,
+          "account": "打你了怎么着#33028",
+          "rating": 4.7,
+          "mvp": false,
+          "position": "下路"
+        },
+        {
+          "name": "余武",
+          "team": "月文队",
+          "champion": "暮光之眼",
+          "kills": 1,
+          "deaths": 7,
+          "assists": 2,
+          "account": "Sharonu",
+          "rating": 3.0,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "小白",
+          "team": "月文队",
+          "champion": "德玛西亚之力",
+          "kills": 5,
+          "deaths": 5,
+          "assists": 2,
+          "account": "峡谷努努王#53846",
+          "rating": 9.2,
+          "mvp": true,
+          "position": "上单"
+        },
+        {
+          "name": "名宇",
+          "team": "黄鑫队",
+          "champion": "深海泰坦",
+          "kills": 3,
+          "deaths": 2,
+          "assists": 18,
+          "account": "Fajor#27107",
+          "rating": 6.3,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "马凯",
+          "team": "黄鑫队",
+          "champion": "奥术先驱",
+          "kills": 5,
+          "deaths": 5,
+          "assists": 12,
+          "account": "留下幸福的泪水#63927",
+          "rating": 5.1,
+          "mvp": false,
+          "position": "中单"
+        },
+        {
+          "name": "王硕",
+          "team": "黄鑫队",
+          "champion": "齐天大圣",
+          "kills": 4,
+          "deaths": 2,
+          "assists": 17,
+          "account": "已婚男孩RTG#38770",
+          "rating": 8.5,
+          "mvp": false,
+          "position": "打野"
+        },
+        {
+          "name": "魏巍",
+          "team": "黄鑫队",
+          "champion": "虚空之女",
+          "kills": 16,
+          "deaths": 0,
+          "assists": 6,
+          "account": "Nevermore0#65760",
+          "rating": 12.9,
+          "mvp": true,
+          "position": "下路"
+        },
+        {
+          "name": "小陆",
+          "team": "黄鑫队",
+          "champion": "祖安狂人",
+          "kills": 1,
+          "deaths": 3,
+          "assists": 5,
+          "account": "莫、 LBB#50891",
+          "rating": 7.1,
+          "mvp": false,
+          "position": "上单"
+        }
+      ],
+      "screenshot": {
+        "duration_minutes": 26,
+        "headline": "12/29",
+        "players": [
+          {
+            "account": "小蜜疯提莫爽爽粉",
+            "damage": "11.0k",
+            "display_name": "小蜜疯提莫爽爽粉#79...",
+            "gold": "8.73k",
+            "mvp": false,
+            "rating": "5.3"
+          },
+          {
+            "account": "峡谷努努王#53846",
+            "damage": "30.3k",
+            "display_name": "峡谷努努王#53846",
+            "gold": "11.94k",
+            "mvp": true,
+            "rating": "9.2"
+          },
+          {
+            "account": "武汉洛文#60325",
+            "damage": "9.9k",
+            "display_name": "武汉洛文#60325",
+            "gold": "9.21k",
+            "mvp": false,
+            "rating": "3.9"
+          },
+          {
+            "account": "Sharonu",
+            "damage": "2.3k",
+            "display_name": "Sharonu丶 #30442",
+            "gold": "6.53k",
+            "mvp": false,
+            "rating": "3.0"
+          },
+          {
+            "account": "打你了怎么着#33028",
+            "damage": "13.4k",
+            "display_name": "打你了怎么着#33028",
+            "gold": "9.09k",
+            "mvp": false,
+            "rating": "4.7"
+          },
+          {
+            "account": "Fajor#27107",
+            "damage": "6.4k",
+            "display_name": "Fajor#27107",
+            "gold": "9.50k",
+            "mvp": false,
+            "rating": "6.3"
+          },
+          {
+            "account": "Nevermore0#65760",
+            "damage": "27.4k",
+            "display_name": "Nevermore0#65760",
+            "gold": "15.97k",
+            "mvp": true,
+            "rating": "12.9"
+          },
+          {
+            "account": "莫、 LBB#50891",
+            "damage": "18.6k",
+            "display_name": "莫、 LBB#50891",
+            "gold": "11.09k",
+            "mvp": false,
+            "rating": "7.1"
+          },
+          {
+            "account": "已婚男孩RTG#38770",
+            "damage": "11.1k",
+            "display_name": "已婚男孩RTG#38770",
+            "gold": "11.15k",
+            "mvp": false,
+            "rating": "8.5"
+          },
+          {
+            "account": "留下幸福的泪水#63927",
+            "damage": "16.3k",
+            "display_name": "留下幸福的泪水#63927",
+            "gold": "9.43k",
+            "mvp": false,
+            "rating": "5.1"
+          }
+        ],
+        "teams": {
+          "月文队": {
+            "assists": 14,
+            "deaths": 29,
+            "gold": "45.50k",
+            "kills": 12,
+            "objectives": [
+              3,
+              0,
+              0,
+              0
+            ]
+          },
+          "黄鑫队": {
+            "assists": 58,
+            "deaths": 12,
+            "gold": "57.13k",
+            "kills": 29,
+            "objectives": [
+              8,
+              1,
+              1,
+              4
+            ]
+          }
+        },
+        "time": "21:19",
+        "type": "未知"
+      }
+    },
+    {
+      "series_id": "2026-11-14",
+      "game_number": 2,
+      "winner": "黄鑫队",
+      "source": "screenshots/2026-11-14/game-2-7f816513665e2bdadd4b57855b197239ef0560e4b28bb5701abafa85a87fef2a.png",
+      "players": [
+        {
+          "name": "波波",
+          "team": "月文队",
+          "champion": "潮汐海灵",
+          "kills": 9,
+          "deaths": 6,
+          "assists": 6,
+          "account": "小蜜疯提莫爽爽粉",
+          "rating": 9.2,
+          "mvp": false,
+          "position": "中单"
+        },
+        {
+          "name": "陈飞",
+          "team": "月文队",
+          "champion": "虚空之女",
+          "kills": 4,
+          "deaths": 7,
+          "assists": 10,
+          "account": "武汉洛文#60325",
+          "rating": 8.5,
+          "mvp": false,
+          "position": "下路"
+        },
+        {
+          "name": "陈翔",
+          "team": "月文队",
+          "champion": "血港鬼影",
+          "kills": 3,
+          "deaths": 11,
+          "assists": 8,
+          "account": "打你了怎么着#33028",
+          "rating": 3.5,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "余武",
+          "team": "月文队",
+          "champion": "诺克萨斯统领",
+          "kills": 5,
+          "deaths": 6,
+          "assists": 5,
+          "account": "Sharonu",
+          "rating": 6.2,
+          "mvp": false,
+          "position": "上单"
+        },
+        {
+          "name": "小白",
+          "team": "月文队",
+          "champion": "法外狂徒",
+          "kills": 9,
+          "deaths": 6,
+          "assists": 11,
+          "account": "峡谷努努王#53846",
+          "rating": 11.7,
+          "mvp": true,
+          "position": "打野"
+        },
+        {
+          "name": "名宇",
+          "team": "黄鑫队",
+          "champion": "星籁歌姬",
+          "kills": 3,
+          "deaths": 7,
+          "assists": 21,
+          "account": "Fajor#27107",
+          "rating": 7.0,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "马凯",
+          "team": "黄鑫队",
+          "champion": "虚空先知",
+          "kills": 3,
+          "deaths": 5,
+          "assists": 12,
+          "account": "留下幸福的泪水#63927",
+          "rating": 6.1,
+          "mvp": false,
+          "position": "中单"
+        },
+        {
+          "name": "王硕",
+          "team": "黄鑫队",
+          "champion": "虚空恐惧",
+          "kills": 9,
+          "deaths": 7,
+          "assists": 15,
+          "account": "已婚男孩RTG#38770",
+          "rating": 9.4,
+          "mvp": false,
+          "position": "打野"
+        },
+        {
+          "name": "魏巍",
+          "team": "黄鑫队",
+          "champion": "不破之誓",
+          "kills": 6,
+          "deaths": 9,
+          "assists": 17,
+          "account": "Nevermore0#65760",
+          "rating": 9.2,
+          "mvp": false,
+          "position": "下路"
+        },
+        {
+          "name": "小陆",
+          "team": "黄鑫队",
+          "champion": "暗裔剑魔",
+          "kills": 15,
+          "deaths": 2,
+          "assists": 8,
+          "account": "莫、 LBB#50891",
+          "rating": 15.1,
+          "mvp": true,
+          "position": "上单"
+        }
+      ],
+      "screenshot": {
+        "duration_minutes": 32,
+        "headline": "30/36",
+        "players": [
+          {
+            "account": "小蜜疯提莫爽爽粉",
+            "damage": "24.8k",
+            "display_name": "小蜜疯提莫爽爽粉#79...",
+            "gold": "13.46k",
+            "mvp": false,
+            "rating": "9.2"
+          },
+          {
+            "account": "Sharonu",
+            "damage": "14.0k",
+            "display_name": "Sharonu丶 #30442",
+            "gold": "9.70k",
+            "mvp": false,
+            "rating": "6.2"
+          },
+          {
+            "account": "峡谷努努王#53846",
+            "damage": "46.5k",
+            "display_name": "峡谷努努王#53846",
+            "gold": "16.74k",
+            "mvp": true,
+            "rating": "11.7"
+          },
+          {
+            "account": "武汉洛文#60325",
+            "damage": "17.1k",
+            "display_name": "武汉洛文#60325",
+            "gold": "12.75k",
+            "mvp": false,
+            "rating": "8.5"
+          },
+          {
+            "account": "打你了怎么着#33028",
+            "damage": "8.1k",
+            "display_name": "打你了怎么着#33028",
+            "gold": "8.46k",
+            "mvp": false,
+            "rating": "3.5"
+          },
+          {
+            "account": "已婚男孩RTG#38770",
+            "damage": "19.6k",
+            "display_name": "已婚男孩RTG#38770",
+            "gold": "13.53k",
+            "mvp": false,
+            "rating": "9.4"
+          },
+          {
+            "account": "莫、 LBB#50891",
+            "damage": "37.0k",
+            "display_name": "莫、 LBB#50891",
+            "gold": "17.36k",
+            "mvp": true,
+            "rating": "15.1"
+          },
+          {
+            "account": "Fajor#27107",
+            "damage": "18.6k",
+            "display_name": "Fajor#27107",
+            "gold": "10.09k",
+            "mvp": false,
+            "rating": "7.0"
+          },
+          {
+            "account": "留下幸福的泪水#63927",
+            "damage": "16.6k",
+            "display_name": "留下幸福的泪水#63927",
+            "gold": "10.23k",
+            "mvp": false,
+            "rating": "6.1"
+          },
+          {
+            "account": "Nevermore0#65760",
+            "damage": "27.5k",
+            "display_name": "Nevermore0#65760",
+            "gold": "15.07k",
+            "mvp": false,
+            "rating": "9.2"
+          }
+        ],
+        "teams": {
+          "月文队": {
+            "assists": 40,
+            "deaths": 36,
+            "gold": "61.11k",
+            "kills": 30,
+            "objectives": [
+              1,
+              0,
+              0,
+              2
+            ]
+          },
+          "黄鑫队": {
+            "assists": 73,
+            "deaths": 30,
+            "gold": "66.28k",
+            "kills": 36,
+            "objectives": [
+              9,
+              1,
+              1,
+              3
+            ]
+          }
+        },
+        "time": "21:56",
+        "type": "未知"
+      }
+    },
+    {
+      "series_id": "2026-11-14",
+      "game_number": 3,
+      "winner": "月文队",
+      "source": "screenshots/2026-11-14/game-3-13bf37fb3a48eff7c9ca17f96111c868986e8da014995237694340c650e0eb8c.png",
+      "players": [
+        {
+          "name": "波波",
+          "team": "月文队",
+          "champion": "疾风剑豪",
+          "kills": 7,
+          "deaths": 0,
+          "assists": 9,
+          "account": "小蜜疯提莫爽爽粉",
+          "rating": 11.3,
+          "mvp": false,
+          "position": "中单"
+        },
+        {
+          "name": "陈飞",
+          "team": "月文队",
+          "champion": "寒冰射手",
+          "kills": 7,
+          "deaths": 1,
+          "assists": 7,
+          "account": "武汉洛文#60325",
+          "rating": 10.7,
+          "mvp": false,
+          "position": "下路"
+        },
+        {
+          "name": "陈翔",
+          "team": "月文队",
+          "champion": "星籁歌姬",
+          "kills": 4,
+          "deaths": 0,
+          "assists": 14,
+          "account": "打你了怎么着#33028",
+          "rating": 10.2,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "大胜",
+          "team": "月文队",
+          "champion": "河流之王",
+          "kills": 3,
+          "deaths": 0,
+          "assists": 9,
+          "account": "小试牛刀嘿嘿#21350",
+          "rating": 12.0,
+          "mvp": true,
+          "position": "上单"
+        },
+        {
+          "name": "小白",
+          "team": "月文队",
+          "champion": "皎月女神",
+          "kills": 6,
+          "deaths": 2,
+          "assists": 10,
+          "account": "峡谷努努王#53846",
+          "rating": 11.5,
+          "mvp": false,
+          "position": "打野"
+        },
+        {
+          "name": "名宇",
+          "team": "黄鑫队",
+          "champion": "琴瑟仙女",
+          "kills": 0,
+          "deaths": 7,
+          "assists": 2,
+          "account": "Fajor#27107",
+          "rating": 4.2,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "马凯",
+          "team": "黄鑫队",
+          "champion": "异画师",
+          "kills": 1,
+          "deaths": 5,
+          "assists": 1,
+          "account": "留下幸福的泪水#63927",
+          "rating": 6.8,
+          "mvp": false,
+          "position": "中单"
+        },
+        {
+          "name": "王硕",
+          "team": "黄鑫队",
+          "champion": "孙悟空",
+          "kills": 1,
+          "deaths": 6,
+          "assists": 1,
+          "account": "已婚男孩RTG#38770",
+          "rating": 5.6,
+          "mvp": false,
+          "position": "打野"
+        },
+        {
+          "name": "魏巍",
+          "team": "黄鑫队",
+          "champion": "不破之誓",
+          "kills": 1,
+          "deaths": 6,
+          "assists": 0,
+          "account": "Nevermore0#65760",
+          "rating": 7.7,
+          "mvp": false,
+          "position": "下路"
+        },
+        {
+          "name": "小陆",
+          "team": "黄鑫队",
+          "champion": "牧魂人",
+          "kills": 0,
+          "deaths": 3,
+          "assists": 1,
+          "account": "莫、 LBB#50891",
+          "rating": 9.7,
+          "mvp": true,
+          "position": "上单"
+        }
+      ],
+      "screenshot": {
+        "duration_minutes": 27,
+        "headline": "27/3",
+        "players": [
+          {
+            "account": "小试牛刀嘿嘿#21350",
+            "damage": "13.0k",
+            "display_name": "小试牛刀嘿嘿#21350",
+            "gold": "9.69k",
+            "mvp": true,
+            "rating": "12.0"
+          },
+          {
+            "account": "小蜜疯提莫爽爽粉",
+            "damage": "19.1k",
+            "display_name": "小蜜疯提莫爽爽粉#79...",
+            "gold": "11.68k",
+            "mvp": false,
+            "rating": "11.3"
+          },
+          {
+            "account": "武汉洛文#60325",
+            "damage": "11.8k",
+            "display_name": "武汉洛文#60325",
+            "gold": "11.68k",
+            "mvp": false,
+            "rating": "10.7"
+          },
+          {
+            "account": "打你了怎么着#33028",
+            "damage": "13.0k",
+            "display_name": "打你了怎么着#33028",
+            "gold": "8.89k",
+            "mvp": false,
+            "rating": "10.2"
+          },
+          {
+            "account": "峡谷努努王#53846",
+            "damage": "19.9k",
+            "display_name": "峡谷努努王#53846",
+            "gold": "14.41k",
+            "mvp": false,
+            "rating": "11.5"
+          },
+          {
+            "account": "留下幸福的泪水#63927",
+            "damage": "12.1k",
+            "display_name": "留下幸福的泪水#63927",
+            "gold": "7.50k",
+            "mvp": false,
+            "rating": "6.8"
+          },
+          {
+            "account": "Fajor#27107",
+            "damage": "4.9k",
+            "display_name": "Fajor#27107",
+            "gold": "6.19k",
+            "mvp": false,
+            "rating": "4.2"
+          },
+          {
+            "account": "Nevermore0#65760",
+            "damage": "11.1k",
+            "display_name": "Nevermore0#65760",
+            "gold": "9.68k",
+            "mvp": false,
+            "rating": "7.7"
+          },
+          {
+            "account": "莫、 LBB#50891",
+            "damage": "16.6k",
+            "display_name": "莫、 LBB#50891",
+            "gold": "9.00k",
+            "mvp": true,
+            "rating": "9.7"
+          },
+          {
+            "account": "已婚男孩RTG#38770",
+            "damage": "5.5k",
+            "display_name": "已婚男孩RTG#38770",
+            "gold": "7.71k",
+            "mvp": false,
+            "rating": "5.6"
+          }
+        ],
+        "teams": {
+          "月文队": {
+            "assists": 49,
+            "deaths": 3,
+            "gold": "56.35k",
+            "kills": 27,
+            "objectives": [
+              10,
+              2,
+              1,
+              4
+            ]
+          },
+          "黄鑫队": {
+            "assists": 5,
+            "deaths": 27,
+            "gold": "40.08k",
+            "kills": 3,
+            "objectives": [
+              1,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "time": "22:39",
+        "type": "未知"
+      }
+    },
+    {
+      "series_id": "2026-11-14",
+      "game_number": 4,
+      "winner": "黄鑫队",
+      "source": "screenshots/2026-11-14/game-4-a2b42aae4b8d6283dcf4a38fe76ca7bb1891098626ff7ab22683a2de1ec1d053.png",
+      "players": [
+        {
+          "name": "波波",
+          "team": "月文队",
+          "champion": "封魔剑魂",
+          "kills": 1,
+          "deaths": 6,
+          "assists": 2,
+          "account": "小蜜疯提莫爽爽粉",
+          "rating": 6.2,
+          "mvp": false,
+          "position": "中单"
+        },
+        {
+          "name": "陈飞",
+          "team": "月文队",
+          "champion": "寒冰射手",
+          "kills": 4,
+          "deaths": 6,
+          "assists": 1,
+          "account": "武汉洛文#60325",
+          "rating": 6.5,
+          "mvp": false,
+          "position": "下路"
+        },
+        {
+          "name": "陈翔",
+          "team": "月文队",
+          "champion": "星籁歌姬",
+          "kills": 0,
+          "deaths": 4,
+          "assists": 6,
+          "account": "打你了怎么着#33028",
+          "rating": 5.6,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "大胜",
+          "team": "月文队",
+          "champion": "熔岩巨兽",
+          "kills": 0,
+          "deaths": 4,
+          "assists": 0,
+          "account": "小试牛刀嘿嘿#21350",
+          "rating": 6.6,
+          "mvp": true,
+          "position": "上单"
+        },
+        {
+          "name": "小白",
+          "team": "月文队",
+          "champion": "影流之镰",
+          "kills": 1,
+          "deaths": 9,
+          "assists": 1,
+          "account": "峡谷努努王#53846",
+          "rating": 5.4,
+          "mvp": false,
+          "position": "打野"
+        },
+        {
+          "name": "名宇",
+          "team": "黄鑫队",
+          "champion": "深海泰坦",
+          "kills": 2,
+          "deaths": 2,
+          "assists": 19,
+          "account": "Fajor#27107",
+          "rating": 6.1,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "马凯",
+          "team": "黄鑫队",
+          "champion": "远古巫灵",
+          "kills": 4,
+          "deaths": 0,
+          "assists": 17,
+          "account": "留下幸福的泪水#63927",
+          "rating": 8.5,
+          "mvp": false,
+          "position": "中单"
+        },
+        {
+          "name": "王硕",
+          "team": "黄鑫队",
+          "champion": "生化魔人",
+          "kills": 2,
+          "deaths": 0,
+          "assists": 19,
+          "account": "已婚男孩RTG#38770",
+          "rating": 10.8,
+          "mvp": false,
+          "position": "打野"
+        },
+        {
+          "name": "魏巍",
+          "team": "黄鑫队",
+          "champion": "麦林炮手",
+          "kills": 13,
+          "deaths": 3,
+          "assists": 6,
+          "account": "Nevermore0#65760",
+          "rating": 10.3,
+          "mvp": false,
+          "position": "下路"
+        },
+        {
+          "name": "小陆",
+          "team": "黄鑫队",
+          "champion": "荒漠屠夫",
+          "kills": 8,
+          "deaths": 1,
+          "assists": 7,
+          "account": "莫、 LBB#50891",
+          "rating": 11.1,
+          "mvp": true,
+          "position": "上单"
+        }
+      ],
+      "screenshot": {
+        "duration_minutes": 28,
+        "headline": "6/29",
+        "players": [
+          {
+            "account": "小蜜疯提莫爽爽粉",
+            "damage": "13.3k",
+            "display_name": "小蜜疯提莫爽爽粉#79...",
+            "gold": "9.07k",
+            "mvp": false,
+            "rating": "6.2"
+          },
+          {
+            "account": "小试牛刀嘿嘿#21350",
+            "damage": "13.2k",
+            "display_name": "小试牛刀嘿嘿#21350",
+            "gold": "8.30k",
+            "mvp": true,
+            "rating": "6.6"
+          },
+          {
+            "account": "武汉洛文#60325",
+            "damage": "8.8k",
+            "display_name": "武汉洛文#60325",
+            "gold": "10.36k",
+            "mvp": false,
+            "rating": "6.5"
+          },
+          {
+            "account": "打你了怎么着#33028",
+            "damage": "9.6k",
+            "display_name": "打你了怎么着#33028",
+            "gold": "7.08k",
+            "mvp": false,
+            "rating": "5.6"
+          },
+          {
+            "account": "峡谷努努王#53846",
+            "damage": "10.1k",
+            "display_name": "峡谷努努王#53846",
+            "gold": "9.97k",
+            "mvp": false,
+            "rating": "5.4"
+          },
+          {
+            "account": "留下幸福的泪水#63927",
+            "damage": "19.3k",
+            "display_name": "留下幸福的泪水#63927",
+            "gold": "10.20k",
+            "mvp": false,
+            "rating": "8.5"
+          },
+          {
+            "account": "Nevermore0#65760",
+            "damage": "17.4k",
+            "display_name": "Nevermore0#65760",
+            "gold": "16.44k",
+            "mvp": false,
+            "rating": "10.3"
+          },
+          {
+            "account": "已婚男孩RTG#38770",
+            "damage": "20.1k",
+            "display_name": "已婚男孩RTG#38770",
+            "gold": "11.17k",
+            "mvp": false,
+            "rating": "10.8"
+          },
+          {
+            "account": "莫、 LBB#50891",
+            "damage": "19.2k",
+            "display_name": "莫、 LBB#50891",
+            "gold": "14.42k",
+            "mvp": true,
+            "rating": "11.1"
+          },
+          {
+            "account": "Fajor#27107",
+            "damage": "7.4k",
+            "display_name": "Fajor#27107",
+            "gold": "9.13k",
+            "mvp": false,
+            "rating": "6.1"
+          }
+        ],
+        "teams": {
+          "月文队": {
+            "assists": 10,
+            "deaths": 29,
+            "gold": "44.78k",
+            "kills": 6,
+            "objectives": [
+              2,
+              0,
+              0,
+              1
+            ]
+          },
+          "黄鑫队": {
+            "assists": 68,
+            "deaths": 6,
+            "gold": "61.36k",
+            "kills": 29,
+            "objectives": [
+              8,
+              1,
+              1,
+              3
+            ]
+          }
+        },
+        "time": "23:16",
+        "type": "未知"
+      }
+    }
+  ],
+  "winner_reward": "200.00"
+}

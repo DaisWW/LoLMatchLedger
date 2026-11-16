@@ -16,7 +16,8 @@ def player(name, reward="200.00", series_rate=0.5, game_rate=0.5, games=4, ratin
             "kills": 6, "deaths": 3, "assists": 8, "kda": 14 / 3,
             "avg_kills": 6 / games if games else None, "avg_deaths": 3 / games if games else None,
             "avg_assists": 8 / games if games else None, "avg_rating": rating,
-            "winner_mvp": None, "loser_mvp": None, "mvp_rate": None}
+            "winner_mvp": None, "loser_mvp": None, "mvp_rate": None,
+            "common_positions": [], "position_games": 0, "unknown_position_games": games}
 
 
 def report(players):
@@ -38,8 +39,10 @@ class TableViewTests(unittest.TestCase):
         rows = tables(source)["个人统计"]
         self.assertEqual(rows[0], ["姓名", "奖金(元)", "参赛场次", "系列赛胜场", "系列赛胜率(%)",
                                    "出场局数", "小局胜场", "小局胜率(%)", "击杀", "死亡", "助攻", "累计KDA",
-                                   "场均击杀", "场均死亡", "场均助攻", "场均评分", "胜方MVP(次)", "败方MVP(次)", "场均MVP(%)"])
-        self.assertEqual(rows[1], ["甲", 200.0, 2, 1, 50.0, 4, 2, 50.0, 6, 3, 8, 4.67, 1.5, 0.75, 2.0, "", "", "", ""])
+                                   "场均击杀", "场均死亡", "场均助攻", "场均评分", "胜方MVP(次)", "败方MVP(次)", "场均MVP(%)",
+                                   "常用3个位置出场比例"])
+        self.assertEqual(rows[1], ["甲", 200.0, 2, 1, 50.0, 4, 2, 50.0, 6, 3, 8, 4.67, 1.5, 0.75, 2.0, "", "", "", "",
+                                   "待确认 4/4局（100.00%）"])
         self.assertEqual(source, original)
 
     def test_averages_and_mvp_keep_unknown_blank_and_zero_numeric(self):
@@ -49,9 +52,21 @@ class TableViewTests(unittest.TestCase):
         unknown = player("乙", games=0)
         source = report([known, unknown])
         original = copy.deepcopy(source)
-        indexed = {row[0]: row[12:] for row in tables(source)["个人统计"][1:]}
+        indexed = {row[0]: row[12:19] for row in tables(source)["个人统计"][1:]}
         self.assertEqual(indexed["甲"], [2.67, 0, 3.33, 11.23, 2, 0, 66.67])
         self.assertEqual(indexed["乙"], [""] * 7)
+        self.assertEqual(source, original)
+
+    def test_common_positions_show_all_appearance_denominator_and_unknown_count(self):
+        known = player("甲")
+        known.update(common_positions=[{"position": "上单", "games": 2, "rate": 0.5},
+                                       {"position": "中单", "games": 1, "rate": 0.25}],
+                     position_games=3, unknown_position_games=1)
+        source = report([known, player("乙", games=0)])
+        original = copy.deepcopy(source)
+        indexed = {row[0]: row[-1] for row in tables(source)["个人统计"][1:]}
+        self.assertEqual(indexed["甲"], "上单 50.00%（2/4局）\n中单 25.00%（1/4局）\n待确认 1/4局（25.00%）")
+        self.assertEqual(indexed["乙"], "")
         self.assertEqual(source, original)
 
     def test_rank_uses_reward_then_average_rating_before_display_rounding(self):

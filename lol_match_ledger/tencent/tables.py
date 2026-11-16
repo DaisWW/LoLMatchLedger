@@ -9,7 +9,7 @@ from ..reports import series_date_labels, series_reward_values
 def tables(report):
     players = [["姓名", "奖金(元)", "参赛场次", "系列赛胜场", "系列赛胜率(%)", "出场局数",
                 "小局胜场", "小局胜率(%)", "击杀", "死亡", "助攻", "累计KDA", "场均击杀", "场均死亡",
-                "场均助攻", "场均评分", "胜方MVP(次)", "败方MVP(次)", "场均MVP(%)"]]
+                "场均助攻", "场均评分", "胜方MVP(次)", "败方MVP(次)", "场均MVP(%)", "常用3个位置出场比例"]]
     for p in sorted(report["players"], key=_player_order):
         kda = round(p["kda"], 2) if p["kda"] is not None else ("无死亡" if p["games"] else "")
         players.append([p["name"], float(p["reward"]), p["series"], p["series_wins"], rate(p["series_win_rate"]),
@@ -17,7 +17,8 @@ def tables(report):
                         p["assists"], kda, rounded(p["avg_kills"]), rounded(p["avg_deaths"]),
                         rounded(p["avg_assists"]), rounded(p["avg_rating"]),
                         p["winner_mvp"] if p["winner_mvp"] is not None else "",
-                        p["loser_mvp"] if p["loser_mvp"] is not None else "", rate(p["mvp_rate"])])
+                        p["loser_mvp"] if p["loser_mvp"] is not None else "", rate(p["mvp_rate"]),
+                        _common_positions(p)])
     team_players = {}
     for g in report["games"]:
         team_players.setdefault((g["series_id"], g["team"]), set()).add(g["name"])
@@ -47,6 +48,16 @@ def tables(report):
 
 def _player_order(player):
     return (-Decimal(player["reward"]), -(player["avg_rating"] if player["avg_rating"] is not None else -1))
+
+
+def _common_positions(player):
+    total = player["games"]
+    values = [f'{row["position"]} {row["rate"]:.2%}（{row["games"]}/{total}局）'
+              for row in player["common_positions"]]
+    unknown = player["unknown_position_games"]
+    if unknown:
+        values.append(f"待确认 {unknown}/{total}局（{unknown / total:.2%}）")
+    return "\n".join(values)
 
 
 def rate(value):

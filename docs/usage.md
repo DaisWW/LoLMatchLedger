@@ -52,6 +52,7 @@ python -m lol_match_ledger --db data/season.sqlite3 ui --port 8766
 | 新建比赛 | `series input/series.json` |
 | 录入小局或整批小局 | `import input/games.json` |
 | 明确更正小局 / 来源 | `import input/corrected.json --replace` |
+| 补录 / 明确更正逐局位置 | `positions input/positions.json` / `positions input/positions.json --replace` |
 | 撤销小局 | `delete-game MATCH_ID 3` |
 | 更新完整奖金金额 | `reward MATCH_ID "姓名" 30.00` |
 | 撤销奖金 | `delete-reward MATCH_ID "姓名"` |
@@ -62,6 +63,8 @@ python -m lol_match_ledger --db data/season.sqlite3 ui --port 8766
 `import` 和 `reward` 可加 `--sync`。重复小局跳过，战绩冲突必须明确 `--replace`；整批失败全部回滚。来源或账号别名变化不算新小局；只改来源也需 `--replace`，普通重复导入保留原来源。
 
 日常 AI 截图录入优先使用 `entry`：同一份 JSON 包含 `series`、标准格式的 `games` 数组，以及可选的 `winner_reward` 每人金额。先预检，再正式录入；无需同步时省略 `--sync`。原图自动按日期、局号与 SHA-256 归档，比赛、战绩与胜方奖金在同一事务内保存，替补按全场实际出场者去重。回执从账本回读比分、参赛名单、人数和奖金。冲突不会覆盖；更正仍用已有的单项命令。格式、原图与预检规则见 [AI 录入说明](ai-entry.md)。
+
+JSON 修改须先经录入或更正命令保存到账本，`sync` 才会发布这次修改；同步命令读取 SQLite，不扫描 JSON 文件。历史核对的批量预检、更正、正式 JSON 复验，以及腾讯接口读回验收统一按 [AI 工作流程](ai-entry.md#工作流程与文件职责) 执行。识别依据、用户确认和无法核实的信息保存在 `input/audits/YYYY-MM-DD.json`。
 
 奖金只登记每人金额；不使用 `--paid`，不显示已发或待发。人员和比赛格式参考 `examples/players.json`、`examples/series.json`，小局参考 `examples/games.json`。
 
@@ -106,6 +109,8 @@ python -m lol_match_ledger sync
 
 Python 直接调用官方 MCP 接口，不需要安装腾讯 skill、Node.js 或额外 SDK。接口成功才返回 `synced: true`。新建表格命令只创建目标，首次 `sync` 再生成四张子表。同步前检查全部 PNG 原图；文件缺失、无效或超过单图 10 MB 时停止，不改远程表格。恢复归档后重新执行 `sync`。
 
+截图核对或新增统计列发布后，按 [腾讯同步与验收](ai-entry.md#腾讯同步与验收) 从接口读回受影响数据，与 `sync-preview` 比较，并分别记录发布和读回结果。回执中的本地比分、名单和奖金是账本回读结果；远端单元格核验另行完成。
+
 已有腾讯开放平台应用时，也保留原 OAuth 方式。在 [腾讯开放平台](https://docs.qq.com/open/developers/) 注册应用并通过审核，获得 Client ID / Client Secret，登记 HTTPS 回调地址，并申请创建文件与读写在线表格权限：
 
 ```powershell
@@ -135,6 +140,7 @@ OAuth 授权时按提示扫码，复制跳转后的完整地址。Client Secret 
 - 场均评分：已录评分之和 / 已录评分小局数；评分缺失不作 0。旧账本会从已存截图评分补入，未保存评分的局仍为空。
 - 胜方 MVP、败方 MVP：获得标记且所在队获胜 / 失利的次数；败方截图可能写为 SVP，两者分别统计。每队每局最多一名，最高评分不等于已确认 MVP。
 - 场均 MVP：胜败方 MVP 次数之和 / 该人已明确 MVP 或非 MVP 的小局数，以百分比显示。未确认的小局不进入分母；全部未知时 MVP 次数和比例留空。`report` 的 `rated_games`、`mvp_games` 可查看已确认的评分、标记局数。
+- 常用3个位置出场比例：按个人逐局位置计数，取次数最多的 3 个非空位置，各位置次数 / 个人全部出场局数，显示百分比和局数分数。并列按上单、打野、中单、下路、辅助排序；不足 3 个只列已有位置。未知位置不参与排名，单独显示待确认局数及比例；无出场留空。`report` 返回 `common_positions`、`position_games` 和 `unknown_position_games`，不会按英雄或其他字段推断缺失位置。
 - 金额按整数分保存，统计从原始明细重新计算。腾讯胜率数值单位为百分数，如 66.67 表示 66.67%。
 - 网页和腾讯个人统计先按累计奖金从高到低排序，同额再按场均评分从高到低排序，同额无评分的排最后，两项相同保持原顺序。系列赛指标在前，小局指标在后。
 - 比赛记录按日期从新到旧排列，与小局明细一致；同日多场按场次降序。列出双方全部实际出场者，包括替补；胜方按固定双方顺序写“A队”或“B队”。“每人奖金(元)”使用已有登记：金额一致时显示每人金额，金额不同时按姓名逐项列出，未登记留空。
@@ -143,4 +149,6 @@ OAuth 授权时按提示扫码，复制跳转后的完整地址。Client Secret 
 
 核对且正式保存的整场录入 JSON 按比赛编号放在 `input/records/MATCH_ID.json`，纳入 Git 保存录入历史；`source` 使用正式回执里的归档截图相对路径，更正后同步更新对应 JSON。截图是原始证据，JSON 是结构化录入记录，Git 中的 JSON 不能代替原图和账本备份。
 
-`input/records/*.json` 可由 Git 跟踪；其余 `input/` 内容、`data/`、`.secrets/`、`screenshots/` 和 `config.toml` 继续忽略。只暂存核对后的正式 JSON 和本次任务文件，不提交截图、SQLite、凭据、临时报告或处理脚本。
+历史核对依据保存在 `input/audits/YYYY-MM-DD.json`，包含逐局依据、用户确认、更正差异、原图 SHA-256、已知限制和本地验证、腾讯发布及读回结果。其用途是追溯；重新入账仍使用 `input/records/` 的正式输入和既有人员账号数据。
+
+`input/records/*.json` 和 `input/audits/*.json` 可由 Git 跟踪；其余 `input/` 内容、`data/`、`.secrets/`、`screenshots/` 和 `config.toml` 继续忽略。只暂存核对后的正式 JSON、审计 JSON 和本次任务文件，不提交截图、SQLite、凭据、临时报告或处理脚本。

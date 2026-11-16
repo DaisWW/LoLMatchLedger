@@ -1,0 +1,982 @@
+{
+  "series": {
+    "id": "2026-11-08",
+    "date": "2026-11-08",
+    "format": "BO5",
+    "teams": [
+      "月文队",
+      "黄鑫队"
+    ]
+  },
+  "games": [
+    {
+      "series_id": "2026-11-08",
+      "game_number": 1,
+      "winner": "月文队",
+      "source": "screenshots/2026-11-08/game-1-52a2dda7b26b89e8063af7c14c5a7e1a76e59077b5807c9392ea8cdfedf5d4c9.png",
+      "players": [
+        {
+          "name": "陈飞",
+          "team": "月文队",
+          "champion": "黛安娜",
+          "kills": 11,
+          "deaths": 7,
+          "assists": 11,
+          "account": "武汉洛文#60325",
+          "rating": 7.3,
+          "mvp": false,
+          "position": "打野"
+        },
+        {
+          "name": "金言",
+          "team": "月文队",
+          "champion": "约里克",
+          "kills": 10,
+          "deaths": 4,
+          "assists": 12,
+          "account": "ZERO小女子有礼了",
+          "rating": 12.7,
+          "mvp": true,
+          "position": "上单"
+        },
+        {
+          "name": "余武",
+          "team": "月文队",
+          "champion": "慎",
+          "kills": 4,
+          "deaths": 5,
+          "assists": 19,
+          "account": "Sharonu",
+          "rating": 6.3,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "余聪",
+          "team": "月文队",
+          "champion": "吉格斯",
+          "kills": 3,
+          "deaths": 3,
+          "assists": 10,
+          "account": "天堂下来客#21992",
+          "rating": 6.5,
+          "mvp": false,
+          "position": "下路"
+        },
+        {
+          "name": "月文",
+          "team": "月文队",
+          "champion": "永恩",
+          "kills": 6,
+          "deaths": 7,
+          "assists": 10,
+          "account": "西郊比克王#53115",
+          "rating": 6.2,
+          "mvp": false,
+          "position": "中单"
+        },
+        {
+          "name": "黄鑫",
+          "team": "黄鑫队",
+          "champion": "斯卡纳",
+          "kills": 17,
+          "deaths": 7,
+          "assists": 4,
+          "account": "菩提树",
+          "rating": 11.9,
+          "mvp": true,
+          "position": "中单"
+        },
+        {
+          "name": "名宇",
+          "team": "黄鑫队",
+          "champion": "卡莎",
+          "kills": 4,
+          "deaths": 5,
+          "assists": 2,
+          "account": "Fajor#27107",
+          "rating": 6.8,
+          "mvp": false,
+          "position": "下路"
+        },
+        {
+          "name": "余文",
+          "team": "黄鑫队",
+          "champion": "莫德凯撒",
+          "kills": 3,
+          "deaths": 8,
+          "assists": 6,
+          "account": "Daydream",
+          "rating": 4.7,
+          "mvp": false,
+          "position": "上单"
+        },
+        {
+          "name": "学艺",
+          "team": "黄鑫队",
+          "champion": "诺提勒斯",
+          "kills": 0,
+          "deaths": 6,
+          "assists": 4,
+          "account": "GADNG#77723",
+          "rating": 3.0,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "王硕",
+          "team": "黄鑫队",
+          "champion": "潘森",
+          "kills": 2,
+          "deaths": 8,
+          "assists": 8,
+          "account": "已婚男孩RTG#38770",
+          "rating": 4.9,
+          "mvp": false,
+          "position": "打野"
+        }
+      ],
+      "screenshot": {
+        "duration_minutes": 32,
+        "headline": "34/26",
+        "players": [
+          {
+            "account": "Sharonu",
+            "damage": "10.7k",
+            "display_name": "Sharonu丶 #30442",
+            "gold": "10.89k",
+            "mvp": false,
+            "rating": "6.3"
+          },
+          {
+            "account": "西郊比克王#53115",
+            "damage": "28.0k",
+            "display_name": "西郊比克王#53115",
+            "gold": "12.36k",
+            "mvp": false,
+            "rating": "6.2"
+          },
+          {
+            "account": "天堂下来客#21992",
+            "damage": "21.4k",
+            "display_name": "天堂下来客#21992",
+            "gold": "11.01k",
+            "mvp": false,
+            "rating": "6.5"
+          },
+          {
+            "account": "武汉洛文#60325",
+            "damage": "22.8k",
+            "display_name": "武汉洛文#60325",
+            "gold": "14.87k",
+            "mvp": false,
+            "rating": "7.3"
+          },
+          {
+            "account": "ZERO小女子有礼了",
+            "damage": "48.2k",
+            "display_name": "ZERO小女子有礼了#7...",
+            "gold": "14.70k",
+            "mvp": true,
+            "rating": "12.7"
+          },
+          {
+            "account": "Fajor#27107",
+            "damage": "20.5k",
+            "display_name": "Fajor#27107",
+            "gold": "13.10k",
+            "mvp": false,
+            "rating": "6.8"
+          },
+          {
+            "account": "Daydream",
+            "damage": "20.1k",
+            "display_name": "Daydream丶 er#29581",
+            "gold": "9.11k",
+            "mvp": false,
+            "rating": "4.7"
+          },
+          {
+            "account": "已婚男孩RTG#38770",
+            "damage": "12.7k",
+            "display_name": "已婚男孩RTG#38770",
+            "gold": "11.10k",
+            "mvp": false,
+            "rating": "4.9"
+          },
+          {
+            "account": "菩提树",
+            "damage": "56.3k",
+            "display_name": "菩提树下的回眸丶#53...",
+            "gold": "21.03k",
+            "mvp": true,
+            "rating": "11.9"
+          },
+          {
+            "account": "GADNG#77723",
+            "damage": "7.5k",
+            "display_name": "GADNG#77723",
+            "gold": "7.11k",
+            "mvp": false,
+            "rating": "3.0"
+          }
+        ],
+        "teams": {
+          "月文队": {
+            "assists": 62,
+            "deaths": 26,
+            "gold": "63.83k",
+            "kills": 34,
+            "objectives": [
+              8,
+              2,
+              1,
+              3
+            ]
+          },
+          "黄鑫队": {
+            "assists": 24,
+            "deaths": 34,
+            "gold": "61.45k",
+            "kills": 26,
+            "objectives": [
+              5,
+              0,
+              0,
+              2
+            ]
+          }
+        },
+        "time": "20:12",
+        "type": "未知"
+      }
+    },
+    {
+      "series_id": "2026-11-08",
+      "game_number": 2,
+      "winner": "黄鑫队",
+      "source": "screenshots/2026-11-08/game-2-3a6a117d7bb425a84aa533ce0e6d84e1f965e5bb763088299de59f234d114bae.png",
+      "players": [
+        {
+          "name": "陈飞",
+          "team": "月文队",
+          "champion": "莉莉娅",
+          "kills": 5,
+          "deaths": 5,
+          "assists": 7,
+          "account": "武汉洛文#60325",
+          "rating": 9.6,
+          "mvp": false,
+          "position": "打野"
+        },
+        {
+          "name": "金言",
+          "team": "月文队",
+          "champion": "俄洛伊",
+          "kills": 12,
+          "deaths": 6,
+          "assists": 10,
+          "account": "ZERO小女子有礼了",
+          "rating": 12.6,
+          "mvp": true,
+          "position": "上单"
+        },
+        {
+          "name": "余武",
+          "team": "月文队",
+          "champion": "慎",
+          "kills": 2,
+          "deaths": 6,
+          "assists": 10,
+          "account": "Sharonu",
+          "rating": 4.6,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "余聪",
+          "team": "月文队",
+          "champion": "吉格斯",
+          "kills": 1,
+          "deaths": 5,
+          "assists": 14,
+          "account": "天堂下来客#21992",
+          "rating": 6.1,
+          "mvp": false,
+          "position": "下路"
+        },
+        {
+          "name": "月文",
+          "team": "月文队",
+          "champion": "永恩",
+          "kills": 3,
+          "deaths": 9,
+          "assists": 10,
+          "account": "西郊比克王#53115",
+          "rating": 5.7,
+          "mvp": false,
+          "position": "中单"
+        },
+        {
+          "name": "黄鑫",
+          "team": "黄鑫队",
+          "champion": "黛安娜",
+          "kills": 14,
+          "deaths": 5,
+          "assists": 9,
+          "account": "菩提树",
+          "rating": 12.1,
+          "mvp": false,
+          "position": "中单"
+        },
+        {
+          "name": "名宇",
+          "team": "黄鑫队",
+          "champion": "卡莎",
+          "kills": 8,
+          "deaths": 3,
+          "assists": 6,
+          "account": "Fajor#27107",
+          "rating": 12.2,
+          "mvp": true,
+          "position": "下路"
+        },
+        {
+          "name": "余文",
+          "team": "黄鑫队",
+          "champion": "沃利贝尔",
+          "kills": 4,
+          "deaths": 3,
+          "assists": 9,
+          "account": "Daydream",
+          "rating": 8.6,
+          "mvp": false,
+          "position": "上单"
+        },
+        {
+          "name": "学艺",
+          "team": "黄鑫队",
+          "champion": "诺提勒斯",
+          "kills": 1,
+          "deaths": 5,
+          "assists": 14,
+          "account": "GADNG#77723",
+          "rating": 5.1,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "王硕",
+          "team": "黄鑫队",
+          "champion": "科加斯",
+          "kills": 4,
+          "deaths": 7,
+          "assists": 14,
+          "account": "已婚男孩RTG#38770",
+          "rating": 7.3,
+          "mvp": false,
+          "position": "打野"
+        }
+      ],
+      "screenshot": {
+        "duration_minutes": 34,
+        "headline": "23/31",
+        "players": [
+          {
+            "account": "西郊比克王#53115",
+            "damage": "21.6k",
+            "display_name": "西郊比克王#53115",
+            "gold": "11.52k",
+            "mvp": false,
+            "rating": "5.7"
+          },
+          {
+            "account": "Sharonu",
+            "damage": "8.5k",
+            "display_name": "Sharonu丶 #30442",
+            "gold": "9.29k",
+            "mvp": false,
+            "rating": "4.6"
+          },
+          {
+            "account": "武汉洛文#60325",
+            "damage": "26.9k",
+            "display_name": "武汉洛文#60325",
+            "gold": "13.44k",
+            "mvp": false,
+            "rating": "9.6"
+          },
+          {
+            "account": "天堂下来客#21992",
+            "damage": "24.3k",
+            "display_name": "天堂下来客#21992",
+            "gold": "10.83k",
+            "mvp": false,
+            "rating": "6.1"
+          },
+          {
+            "account": "ZERO小女子有礼了",
+            "damage": "56.2k",
+            "display_name": "ZERO小女子有礼了#7...",
+            "gold": "15.14k",
+            "mvp": true,
+            "rating": "12.6"
+          },
+          {
+            "account": "菩提树",
+            "damage": "45.1k",
+            "display_name": "菩提树下的回眸丶#53...",
+            "gold": "17.25k",
+            "mvp": false,
+            "rating": "12.1"
+          },
+          {
+            "account": "已婚男孩RTG#38770",
+            "damage": "20.9k",
+            "display_name": "已婚男孩RTG#38770",
+            "gold": "12.82k",
+            "mvp": false,
+            "rating": "7.3"
+          },
+          {
+            "account": "GADNG#77723",
+            "damage": "8.6k",
+            "display_name": "GADNG#77723",
+            "gold": "9.11k",
+            "mvp": false,
+            "rating": "5.1"
+          },
+          {
+            "account": "Daydream",
+            "damage": "16.9k",
+            "display_name": "Daydream丶 er#29581",
+            "gold": "11.98k",
+            "mvp": false,
+            "rating": "8.6"
+          },
+          {
+            "account": "Fajor#27107",
+            "damage": "32.0k",
+            "display_name": "Fajor#27107",
+            "gold": "17.08k",
+            "mvp": true,
+            "rating": "12.2"
+          }
+        ],
+        "teams": {
+          "月文队": {
+            "assists": 51,
+            "deaths": 31,
+            "gold": "60.22k",
+            "kills": 23,
+            "objectives": [
+              4,
+              0,
+              0,
+              1
+            ]
+          },
+          "黄鑫队": {
+            "assists": 52,
+            "deaths": 23,
+            "gold": "68.24k",
+            "kills": 31,
+            "objectives": [
+              7,
+              1,
+              2,
+              4
+            ]
+          }
+        },
+        "time": "20:51",
+        "type": "未知"
+      }
+    },
+    {
+      "series_id": "2026-11-08",
+      "game_number": 3,
+      "winner": "黄鑫队",
+      "source": "screenshots/2026-11-08/game-3-1b656699709c120f0c4c95f413707556024dcbeaf46526eb737bb4dc988a7aba.png",
+      "players": [
+        {
+          "name": "陈飞",
+          "team": "月文队",
+          "champion": "嘉文四世",
+          "kills": 2,
+          "deaths": 7,
+          "assists": 22,
+          "account": "武汉洛文#60325",
+          "rating": 8.8,
+          "mvp": false,
+          "position": "打野"
+        },
+        {
+          "name": "金言",
+          "team": "月文队",
+          "champion": "德莱厄斯",
+          "kills": 8,
+          "deaths": 6,
+          "assists": 7,
+          "account": "ZERO小女子有礼了",
+          "rating": 11.9,
+          "mvp": false,
+          "position": "上单"
+        },
+        {
+          "name": "余武",
+          "team": "月文队",
+          "champion": "慎",
+          "kills": 4,
+          "deaths": 8,
+          "assists": 14,
+          "account": "Sharonu",
+          "rating": 6.3,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "余聪",
+          "team": "月文队",
+          "champion": "吉格斯",
+          "kills": 6,
+          "deaths": 0,
+          "assists": 14,
+          "account": "天堂下来客#21992",
+          "rating": 12.6,
+          "mvp": true,
+          "position": "下路"
+        },
+        {
+          "name": "月文",
+          "team": "月文队",
+          "champion": "加里奥",
+          "kills": 6,
+          "deaths": 8,
+          "assists": 16,
+          "account": "西郊比克王#53115",
+          "rating": 9.5,
+          "mvp": false,
+          "position": "中单"
+        },
+        {
+          "name": "黄鑫",
+          "team": "黄鑫队",
+          "champion": "黛安娜",
+          "kills": 9,
+          "deaths": 7,
+          "assists": 18,
+          "account": "菩提树",
+          "rating": 12.3,
+          "mvp": true,
+          "position": "中单"
+        },
+        {
+          "name": "名宇",
+          "team": "黄鑫队",
+          "champion": "卡莎",
+          "kills": 2,
+          "deaths": 5,
+          "assists": 16,
+          "account": "Fajor#27107",
+          "rating": 10.1,
+          "mvp": false,
+          "position": "下路"
+        },
+        {
+          "name": "余文",
+          "team": "黄鑫队",
+          "champion": "沃利贝尔",
+          "kills": 9,
+          "deaths": 4,
+          "assists": 14,
+          "account": "Daydream",
+          "rating": 12.1,
+          "mvp": false,
+          "position": "上单"
+        },
+        {
+          "name": "学艺",
+          "team": "黄鑫队",
+          "champion": "诺提勒斯",
+          "kills": 2,
+          "deaths": 5,
+          "assists": 23,
+          "account": "GADNG#77723",
+          "rating": 7.2,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "王硕",
+          "team": "黄鑫队",
+          "champion": "特朗德尔",
+          "kills": 7,
+          "deaths": 5,
+          "assists": 17,
+          "account": "已婚男孩RTG#38770",
+          "rating": 11.8,
+          "mvp": false,
+          "position": "打野"
+        }
+      ],
+      "screenshot": {
+        "duration_minutes": 34,
+        "headline": "26/29",
+        "players": [
+          {
+            "account": "Sharonu",
+            "damage": "9.8k",
+            "display_name": "Sharonu丶 #30442",
+            "gold": "9.64k",
+            "mvp": false,
+            "rating": "6.3"
+          },
+          {
+            "account": "ZERO小女子有礼了",
+            "damage": "28.3k",
+            "display_name": "ZERO小女子有礼了#7...",
+            "gold": "14.37k",
+            "mvp": false,
+            "rating": "11.9"
+          },
+          {
+            "account": "武汉洛文#60325",
+            "damage": "24.4k",
+            "display_name": "武汉洛文#60325",
+            "gold": "12.48k",
+            "mvp": false,
+            "rating": "8.8"
+          },
+          {
+            "account": "天堂下来客#21992",
+            "damage": "35.6k",
+            "display_name": "天堂下来客#21992",
+            "gold": "13.77k",
+            "mvp": true,
+            "rating": "12.6"
+          },
+          {
+            "account": "西郊比克王#53115",
+            "damage": "30.9k",
+            "display_name": "西郊比克王#53115",
+            "gold": "11.64k",
+            "mvp": false,
+            "rating": "9.5"
+          },
+          {
+            "account": "已婚男孩RTG#38770",
+            "damage": "17.2k",
+            "display_name": "已婚男孩RTG#38770",
+            "gold": "14.38k",
+            "mvp": false,
+            "rating": "11.8"
+          },
+          {
+            "account": "Daydream",
+            "damage": "23.4k",
+            "display_name": "Daydream丶 er#29581",
+            "gold": "13.11k",
+            "mvp": false,
+            "rating": "12.1"
+          },
+          {
+            "account": "Fajor#27107",
+            "damage": "21.3k",
+            "display_name": "Fajor#27107",
+            "gold": "13.87k",
+            "mvp": false,
+            "rating": "10.1"
+          },
+          {
+            "account": "菩提树",
+            "damage": "38.6k",
+            "display_name": "菩提树下的回眸丶#53...",
+            "gold": "15.66k",
+            "mvp": true,
+            "rating": "12.3"
+          },
+          {
+            "account": "GADNG#77723",
+            "damage": "7.2k",
+            "display_name": "GADNG#77723",
+            "gold": "10.19k",
+            "mvp": false,
+            "rating": "7.2"
+          }
+        ],
+        "teams": {
+          "月文队": {
+            "assists": 73,
+            "deaths": 29,
+            "gold": "61.90k",
+            "kills": 26,
+            "objectives": [
+              5,
+              0,
+              0,
+              3
+            ]
+          },
+          "黄鑫队": {
+            "assists": 88,
+            "deaths": 26,
+            "gold": "67.22k",
+            "kills": 29,
+            "objectives": [
+              8,
+              1,
+              2,
+              2
+            ]
+          }
+        },
+        "time": "21:34",
+        "type": "未知"
+      }
+    },
+    {
+      "series_id": "2026-11-08",
+      "game_number": 4,
+      "winner": "黄鑫队",
+      "source": "screenshots/2026-11-08/game-4-0674a58db5b267c0f795cf9a8143ee32008d3e4bdedc446b7a5a456d6b4e66d2.png",
+      "players": [
+        {
+          "name": "陈飞",
+          "team": "月文队",
+          "champion": "拉莫斯",
+          "kills": 4,
+          "deaths": 8,
+          "assists": 10,
+          "account": "武汉洛文#60325",
+          "rating": 7.3,
+          "mvp": false,
+          "position": "打野"
+        },
+        {
+          "name": "金言",
+          "team": "月文队",
+          "champion": "维克托",
+          "kills": 8,
+          "deaths": 5,
+          "assists": 8,
+          "account": "ZERO小女子有礼了",
+          "rating": 10.3,
+          "mvp": true,
+          "position": "中单"
+        },
+        {
+          "name": "余武",
+          "team": "月文队",
+          "champion": "慎",
+          "kills": 3,
+          "deaths": 4,
+          "assists": 7,
+          "account": "Sharonu",
+          "rating": 7.9,
+          "mvp": false,
+          "position": "上单"
+        },
+        {
+          "name": "余聪",
+          "team": "月文队",
+          "champion": "蕾欧娜",
+          "kills": 2,
+          "deaths": 5,
+          "assists": 12,
+          "account": "天堂下来客#21992",
+          "rating": 7.0,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "月文",
+          "team": "月文队",
+          "champion": "永恩",
+          "kills": 3,
+          "deaths": 7,
+          "assists": 4,
+          "account": "西郊比克王#53115",
+          "rating": 7.1,
+          "mvp": false,
+          "position": "下路"
+        },
+        {
+          "name": "黄鑫",
+          "team": "黄鑫队",
+          "champion": "黛安娜",
+          "kills": 7,
+          "deaths": 6,
+          "assists": 9,
+          "account": "菩提树",
+          "rating": 9.2,
+          "mvp": false,
+          "position": "中单"
+        },
+        {
+          "name": "名宇",
+          "team": "黄鑫队",
+          "champion": "希维尔",
+          "kills": 2,
+          "deaths": 4,
+          "assists": 12,
+          "account": "Fajor#27107",
+          "rating": 7.3,
+          "mvp": false,
+          "position": "下路"
+        },
+        {
+          "name": "余文",
+          "team": "黄鑫队",
+          "champion": "沃利贝尔",
+          "kills": 8,
+          "deaths": 3,
+          "assists": 9,
+          "account": "Daydream",
+          "rating": 12.2,
+          "mvp": false,
+          "position": "上单"
+        },
+        {
+          "name": "学艺",
+          "team": "黄鑫队",
+          "champion": "诺提勒斯",
+          "kills": 2,
+          "deaths": 4,
+          "assists": 11,
+          "account": "GADNG#77723",
+          "rating": 5.7,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "王硕",
+          "team": "黄鑫队",
+          "champion": "特朗德尔",
+          "kills": 10,
+          "deaths": 3,
+          "assists": 11,
+          "account": "已婚男孩RTG#38770",
+          "rating": 14.2,
+          "mvp": true,
+          "position": "打野"
+        }
+      ],
+      "screenshot": {
+        "duration_minutes": 30,
+        "headline": "20/29",
+        "players": [
+          {
+            "account": "ZERO小女子有礼了",
+            "damage": "32.7k",
+            "display_name": "ZERO小女子有礼了#7...",
+            "gold": "12.61k",
+            "mvp": true,
+            "rating": "10.3"
+          },
+          {
+            "account": "武汉洛文#60325",
+            "damage": "16.3k",
+            "display_name": "武汉洛文#60325",
+            "gold": "11.30k",
+            "mvp": false,
+            "rating": "7.3"
+          },
+          {
+            "account": "西郊比克王#53115",
+            "damage": "19.0k",
+            "display_name": "西郊比克王#53115",
+            "gold": "10.98k",
+            "mvp": false,
+            "rating": "7.1"
+          },
+          {
+            "account": "Sharonu",
+            "damage": "14.0k",
+            "display_name": "Sharonu丶 #30442",
+            "gold": "9.55k",
+            "mvp": false,
+            "rating": "7.9"
+          },
+          {
+            "account": "天堂下来客#21992",
+            "damage": "8.4k",
+            "display_name": "天堂下来客#21992",
+            "gold": "7.72k",
+            "mvp": false,
+            "rating": "7.0"
+          },
+          {
+            "account": "Fajor#27107",
+            "damage": "16.0k",
+            "display_name": "Fajor#27107",
+            "gold": "11.61k",
+            "mvp": false,
+            "rating": "7.3"
+          },
+          {
+            "account": "Daydream",
+            "damage": "23.3k",
+            "display_name": "Daydream丶 er#29581",
+            "gold": "13.83k",
+            "mvp": false,
+            "rating": "12.2"
+          },
+          {
+            "account": "菩提树",
+            "damage": "23.0k",
+            "display_name": "菩提树下的回眸丶#53...",
+            "gold": "13.81k",
+            "mvp": false,
+            "rating": "9.2"
+          },
+          {
+            "account": "已婚男孩RTG#38770",
+            "damage": "19.9k",
+            "display_name": "已婚男孩RTG#38770",
+            "gold": "15.72k",
+            "mvp": true,
+            "rating": "14.2"
+          },
+          {
+            "account": "GADNG#77723",
+            "damage": "6.2k",
+            "display_name": "GADNG#77723",
+            "gold": "9.04k",
+            "mvp": false,
+            "rating": "5.7"
+          }
+        ],
+        "teams": {
+          "月文队": {
+            "assists": 41,
+            "deaths": 29,
+            "gold": "52.17k",
+            "kills": 20,
+            "objectives": [
+              2,
+              0,
+              0,
+              2
+            ]
+          },
+          "黄鑫队": {
+            "assists": 52,
+            "deaths": 20,
+            "gold": "64.01k",
+            "kills": 29,
+            "objectives": [
+              11,
+              3,
+              2,
+              2
+            ]
+          }
+        },
+        "time": "22:20",
+        "type": "未知"
+      }
+    }
+  ],
+  "winner_reward": "200.00"
+}
