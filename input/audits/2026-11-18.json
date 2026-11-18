@@ -1,0 +1,208 @@
+{
+  "audited_on": "2026-11-18",
+  "scope": {
+    "series_id": "2026-11-17",
+    "games": 3,
+    "players": 11,
+    "performances": 30,
+    "originals": 3
+  },
+  "user_request": "11.17 -200",
+  "interpretation": {
+    "date": "2026-11-17",
+    "date_basis": "三张原图均显示11-17，按当前年份及既有账本延续使用2026年。",
+    "format": "BO5",
+    "format_basis": "三局同一胜方，结合现有比赛均使用BO5的登记惯例，按3:0结束的系列赛登记。",
+    "teams": {
+      "月文队": [
+        "月文",
+        "波波",
+        "新展",
+        "陈飞",
+        "世聪",
+        "小白"
+      ],
+      "黄鑫队": [
+        "黄鑫",
+        "表弟",
+        "唐伟",
+        "金言",
+        "名宇"
+      ]
+    },
+    "team_name_basis": "按context已有账号归属及固定队名惯例，使用双方参赛者月文、黄鑫的队名；三局上方胜方均为黄鑫队。",
+    "substitution": "月文队第1局辅助世聪，第2、3局辅助小白；其余人员不变。",
+    "winner_reward": "200.00",
+    "reward_basis": "按项目约定及既有同类输入，将日期后的-作为分隔符，200表示整场胜方每位实际参赛者奖金200元，按真人去重。",
+    "recipients": [
+      "黄鑫",
+      "表弟",
+      "唐伟",
+      "金言",
+      "名宇"
+    ],
+    "total_reward": "1000.00"
+  },
+  "method": "逐张核对原图的完整双方名单、英雄、K/D/A、评分、MVP/SVP、经济、伤害及目标计数；放大头像、召唤师技能与装备，和已缓存英雄参考头像对照。账号使用context已登记的完整账号或已确认昵称；位置根据双方阵容、惩戒及辅助装备综合判断，不使用符文和表现徽章作为分路标记。",
+  "user_confirmations": [],
+  "games": [
+    {
+      "game_number": 1,
+      "source": "screenshots/2026-11-17/game-1-4da091932612bc72876975d3d9116db4a8b8a9aaf6cd75c55ff387ed79ec55f8.png",
+      "sha256": "4da091932612bc72876975d3d9116db4a8b8a9aaf6cd75c55ff387ed79ec55f8",
+      "time": "22:29",
+      "duration_minutes": 34,
+      "winner": "黄鑫队",
+      "mvp": "唐伟",
+      "svp": "波波",
+      "position_basis": {
+        "黄鑫": "弗拉基米尔带闪现、疾跑，法术输出装，无惩戒或辅助工资装；本方安蓓萨上路，与对方劫构成中路对位，登记中单。",
+        "表弟": "安蓓萨带点燃、闪现，战士输出装；双方中路为弗拉基米尔与劫，安蓓萨对位俄洛伊，登记上单。",
+        "唐伟": "婕拉带闪现、惩戒，法术输出装且无辅助工资装，与对方莉莉娅分别承担打野，登记打野。",
+        "金言": "卡莎带闪现，持射手输出装备，与斯维因搭档、对位霞，登记下路。",
+        "名宇": "斯维因带闪现，持辅助工资装备，与卡莎搭档，登记辅助。",
+        "月文": "俄洛伊带闪现，战士输出装；本方劫为中路，对位安蓓萨，登记上单。",
+        "波波": "劫带闪现、传送，物理爆发输出装；本方俄洛伊上路，与弗拉基米尔构成中路对位，登记中单。",
+        "新展": "霞带闪现，射手暴击输出装备，与洛搭档，登记下路。",
+        "世聪": "洛带闪现，持辅助工资装备，与霞搭档，登记辅助。",
+        "陈飞": "莉莉娅带闪现、惩戒，法术输出装且无辅助工资装，登记打野。"
+      }
+    },
+    {
+      "game_number": 2,
+      "source": "screenshots/2026-11-17/game-2-399aa2bc6e86d3936cfd256f67565585d28177cad24d298d1f450c6c7ea06b02.png",
+      "sha256": "399aa2bc6e86d3936cfd256f67565585d28177cad24d298d1f450c6c7ea06b02",
+      "time": "23:13",
+      "duration_minutes": 30,
+      "winner": "黄鑫队",
+      "mvp": "唐伟",
+      "svp": "波波",
+      "position_basis": {
+        "黄鑫": "黛安娜带闪现、点燃，法术输出装备，无惩戒；艾克持惩戒打野，与对方菲兹构成中路对位，登记中单。",
+        "金言": "伊泽瑞尔带闪现，射手输出装备，与诺提勒斯搭档，登记下路。",
+        "名宇": "诺提勒斯带闪现，持辅助工资装备，登记辅助。",
+        "唐伟": "艾克带闪现、惩戒，法术输出装备，与对方嘉文四世分别打野，登记打野。",
+        "表弟": "卡蜜尔带点燃、闪现，物理战士装备，与对方雷克顿构成上路对位，登记上单。",
+        "波波": "菲兹带闪现、点燃，法术输出装备，与黛安娜构成中路对位，登记中单。",
+        "月文": "雷克顿带闪现、点燃，战士与坦克装备，与卡蜜尔构成上路对位，登记上单。",
+        "小白": "阿利斯塔带闪现、点燃，持辅助工资装备，与烬搭档，登记辅助。",
+        "陈飞": "嘉文四世带闪现、惩戒，无辅助工资装，登记打野。",
+        "新展": "烬持射手暴击输出装备，与阿利斯塔搭档，登记下路。"
+      }
+    },
+    {
+      "game_number": 3,
+      "source": "screenshots/2026-11-17/game-3-1315cbf555dfa875dcf69eacac4fb7d40787e8ed28ca2773a735ea8b582faf13.png",
+      "sha256": "1315cbf555dfa875dcf69eacac4fb7d40787e8ed28ca2773a735ea8b582faf13",
+      "time": "23:55",
+      "duration_minutes": 37,
+      "winner": "黄鑫队",
+      "mvp": "唐伟",
+      "svp": "新展",
+      "position_basis": {
+        "唐伟": "凯隐带闪现、惩戒，战士输出装，无辅助工资装，登记打野。",
+        "金言": "韦鲁斯带闪现，射手输出装备，与蕾欧娜搭档，登记下路。",
+        "名宇": "蕾欧娜带闪现，持辅助工资装备，与韦鲁斯搭档，登记辅助。",
+        "黄鑫": "奥莉安娜带闪现、传送，法术输出装备，对位永恩；双方上路为亚托克斯与莫德凯撒，登记中单。",
+        "表弟": "亚托克斯带点燃、闪现，战士输出装，对位莫德凯撒；双方中路为奥莉安娜与永恩，登记上单。",
+        "小白": "锤石带闪现、点燃，持辅助工资装备，与吉格斯搭档，登记辅助。",
+        "陈飞": "孙悟空带闪现、惩戒，战士输出装，无辅助工资装，登记打野。",
+        "波波": "永恩带闪现、传送，物理输出装备，对位奥莉安娜；本方莫德凯撒上路，登记中单。",
+        "月文": "莫德凯撒带闪现、点燃，法术与坦克装备，对位亚托克斯，登记上单。",
+        "新展": "吉格斯带闪现、传送，法术输出装备且无辅助工资装；锤石为本方辅助、永恩中单、莫德凯撒上单，因此登记下路。"
+      }
+    }
+  ],
+  "formal_json": "input/records/2026-11-17.json",
+  "limitations": [
+    "赛制和队名采用既有账本惯例与本批胜负结果，属于登记判断，并非截图中直接显示的字段。",
+    "截图类型原值为未知，原样保留。",
+    "黄鑫、金言、波波的账号编号被截断，战绩采用context中已有的已确认昵称，不补猜编号；display_name保留画面截断形式。",
+    "目标图标仅记录从左到右四个计数，不推测图标名称。",
+    "经济和伤害保留k单位及原始小数精度；第2、3局胜方团队经济与个人显示经济求和相差0.01k，各自按画面保留。",
+    "原图上传状态以同步接口回执为依据，文字单元格读回不等同于逐图核验远端图片。"
+  ],
+  "validation": {
+    "dry_run_passed": true,
+    "preview_receipt": "output/entry-2026-11-17/entry-preview.json",
+    "consistent_database_backup": "output/entry-2026-11-17/ledger-before.sqlite3",
+    "report_before": "output/entry-2026-11-17/report-before.json",
+    "entry_receipt": "output/entry-2026-11-17/entry-saved.json",
+    "repeat_preview_receipt": "output/entry-2026-11-17/repeat-preview.json",
+    "repeat_preview_unchanged": true,
+    "context_readback": "output/entry-2026-11-17/context-saved.json",
+    "report_after": "output/entry-2026-11-17/report-after.json",
+    "sync_preview": "output/entry-2026-11-17/sync-preview.json",
+    "status": "verified",
+    "games": 3,
+    "performances": 30,
+    "unique_players": 11,
+    "positions_verified": 30,
+    "rewards": 5,
+    "total_reward": "1000.00",
+    "archive_hashes_match": true,
+    "formal_json_matches_context": true,
+    "historical_detail_unchanged": true,
+    "derived_statistics_checked": true,
+    "local_validation_report": "output/entry-2026-11-17/local-validation.json"
+  },
+  "local_saved": true,
+  "publication": {
+    "status": "success",
+    "checked_at": "2026-11-18T12:00:03+08:00",
+    "exit_code": 0,
+    "receipt_file": "output/entry-2026-11-17/sync-receipt.json",
+    "receipt": {
+      "ok": true,
+      "synced": true,
+      "file_id": "DBvLlfXzQoOz",
+      "rows": {
+        "个人统计": 24,
+        "比赛记录": 33,
+        "小局明细": 33,
+        "人员名单": 24
+      }
+    },
+    "sync_state_complete": true,
+    "original_uploads": {
+      "verified_by": "sync 接口回执",
+      "this_series": 3
+    }
+  },
+  "remote_readback": {
+    "checked_at": "2026-11-18T12:01:50+08:00",
+    "sheets": {
+      "个人统计": {
+        "rows_with_header": 25,
+        "columns": 20,
+        "cells_checked": 500,
+        "cells_matched": 500
+      },
+      "比赛记录": {
+        "rows_with_header": 34,
+        "columns": 8,
+        "cells_checked": 272,
+        "cells_matched": 272
+      },
+      "小局明细": {
+        "rows_with_header": 34,
+        "columns": 6,
+        "cells_checked": 75,
+        "cells_matched": 75,
+        "image_cells_checked_by_publication": 129
+      },
+      "人员名单": {
+        "rows_with_header": 25,
+        "columns": 2,
+        "cells_checked": 50,
+        "cells_matched": 50
+      }
+    },
+    "image_basis": "逐格比对文字及数值；图片单元格依据发布接口回执。",
+    "mismatches": [],
+    "mismatch_count": 0,
+    "status": "verified",
+    "report": "output/entry-2026-11-17/readback-result.json"
+  },
+  "status": "verified"
+}
