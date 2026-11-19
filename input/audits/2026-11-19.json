@@ -1,0 +1,269 @@
+{
+  "audited_on": "2026-11-19",
+  "scope": {
+    "series_id": "2026-11-18",
+    "games": 5,
+    "players": 10,
+    "performances": 50,
+    "originals": 5
+  },
+  "user_request": "11、18 -200",
+  "interpretation": {
+    "date": "2026-11-18",
+    "date_basis": "截图第1至4局为11月18日，第5局为11月19日00:15；按用户指定11月18日归入同一场连续BO5系列赛。",
+    "format": "BO5",
+    "format_basis": "共5局，比分3:2。",
+    "teams": {
+      "月文队": [
+        "波波",
+        "新展",
+        "月文",
+        "小白",
+        "陈飞"
+      ],
+      "黄鑫队": [
+        "唐伟",
+        "表弟",
+        "金言",
+        "黄鑫",
+        "名宇"
+      ]
+    },
+    "team_name_basis": "按已登记人员账号映射与已有队名惯例，以月文、黄鑫标记双方固定队名。",
+    "winner": "黄鑫队",
+    "winner_reward": "200.00",
+    "reward_basis": "按项目约定和以往同类输入，日期后的连字符是分隔符，200表示整场胜方每位实际参赛者奖金200元。",
+    "recipients": [
+      "唐伟",
+      "表弟",
+      "金言",
+      "黄鑫",
+      "名宇"
+    ],
+    "total_reward": "1000.00"
+  },
+  "user_confirmations": [
+    {
+      "series_id": "2026-11-18",
+      "question": "核对第1局劫和阿狸、第4局崔斯特和吉格斯、第5局泽拉斯和维克兹的中下路分配。",
+      "user_answer": "第1局  劫是下路。 其他都是月文走下",
+      "positions": {
+        "1": {
+          "波波": "下路",
+          "新展": "中单"
+        },
+        "2": {
+          "月文": "下路"
+        },
+        "3": {
+          "月文": "下路"
+        },
+        "4": {
+          "月文": "下路"
+        },
+        "5": {
+          "月文": "下路"
+        }
+      }
+    }
+  ],
+  "method": "逐张核对名单、账号、英雄头像、K/D/A、评分、MVP/SVP、经济、伤害和目标计数。第1局贾克斯与旧版英雄头像对照，第2、3局亚恒与官方头像对照。分路依据用户回复及惩戒、辅助工资装、其他装备和阵容对位，不将符文或表现徽章当作分路证据。",
+  "games": [
+    {
+      "game_number": 1,
+      "source": "screenshots/2026-11-18/game-1-2d4403cb3a03a9ab7647153d5db2cd8b04e704ed947e023ca61b4ba679c33ee4.png",
+      "sha256": "2d4403cb3a03a9ab7647153d5db2cd8b04e704ed947e023ca61b4ba679c33ee4",
+      "duration_minutes": 28,
+      "winner": "黄鑫队",
+      "mvp": "表弟",
+      "svp": "波波",
+      "time": "21:14",
+      "screenshot_date": "2026-11-18",
+      "position_basis": {
+        "唐伟": "艾克带惩戒，法术输出装，打野。",
+        "表弟": "贾克斯带点燃、闪现，三相之力等战士装，对位奎桑提，上单。",
+        "金言": "霞持射手装备，与阿利斯塔搭档，下路。",
+        "黄鑫": "维迦持法师输出装，对位阿狸，中单。",
+        "名宇": "阿利斯塔持辅助工资装，辅助。",
+        "波波": "用户确认劫走下路，与诺提勒斯搭档。",
+        "新展": "用户确认劫走下路后，阿狸为该队中单，对位维迦。",
+        "月文": "奎桑提持坦装，对位贾克斯，上单。",
+        "小白": "努努和威朗普带惩戒，打野。",
+        "陈飞": "诺提勒斯持辅助工资装，辅助。"
+      }
+    },
+    {
+      "game_number": 2,
+      "source": "screenshots/2026-11-18/game-2-8d0ae2a29fec7bce80bd2362c7c08fab18293e3dce8706f01c21cc02a8df955f.png",
+      "sha256": "8d0ae2a29fec7bce80bd2362c7c08fab18293e3dce8706f01c21cc02a8df955f",
+      "duration_minutes": 33,
+      "winner": "黄鑫队",
+      "mvp": "唐伟",
+      "svp": "波波",
+      "time": "21:58",
+      "screenshot_date": "2026-11-18",
+      "position_basis": {
+        "波波": "永恩持物理输出装，月文走下后与弗拉基米尔构成中路对位。",
+        "月文": "用户确认月文下路，吉格斯与阿利斯塔搭档。",
+        "新展": "安蓓萨持战士装，对位亚恒，上单。",
+        "小白": "孙悟空带惩戒，打野。",
+        "陈飞": "阿利斯塔持辅助工资装，辅助。",
+        "名宇": "诺提勒斯持辅助工资装，辅助。",
+        "金言": "伊泽瑞尔持射手输出装，与诺提勒斯搭档，下路。",
+        "唐伟": "莉莉娅带惩戒，打野。",
+        "表弟": "亚恒持三相之力等战士装，对位安蓓萨，上单。",
+        "黄鑫": "弗拉基米尔持法师输出装，对位永恩，中单。"
+      }
+    },
+    {
+      "game_number": 3,
+      "source": "screenshots/2026-11-18/game-3-15da790325a9364a94fc267aa7382933e2550a1691f635a2905c006ba5a9b7c9.png",
+      "sha256": "15da790325a9364a94fc267aa7382933e2550a1691f635a2905c006ba5a9b7c9",
+      "duration_minutes": 31,
+      "winner": "月文队",
+      "mvp": "小白",
+      "svp": "黄鑫",
+      "time": "22:38",
+      "screenshot_date": "2026-11-18",
+      "position_basis": {
+        "波波": "亚索持物理输出装，月文走下后与弗拉基米尔构成中路对位。",
+        "小白": "黛安娜带惩戒，打野。",
+        "月文": "用户确认月文下路，吉格斯与萨勒芬妮搭档。",
+        "陈飞": "萨勒芬妮持辅助工资装，辅助。",
+        "新展": "奎桑提持坦装，对位亚恒，上单。",
+        "金言": "霞持射手输出装，与诺提勒斯搭档，下路。",
+        "名宇": "诺提勒斯持辅助工资装，辅助。",
+        "唐伟": "魔腾带惩戒，打野。",
+        "黄鑫": "弗拉基米尔持法师输出装，对位亚索，中单。",
+        "表弟": "亚恒持三相之力、黑色切割者等战士装，对位奎桑提，上单。"
+      }
+    },
+    {
+      "game_number": 4,
+      "source": "screenshots/2026-11-18/game-4-386b87675cc73432394a449a088fb4760e592ba51cd76604b01ec3e29d6a719c.png",
+      "sha256": "386b87675cc73432394a449a088fb4760e592ba51cd76604b01ec3e29d6a719c",
+      "duration_minutes": 41,
+      "winner": "月文队",
+      "mvp": "波波",
+      "svp": "金言",
+      "time": "23:19",
+      "screenshot_date": "2026-11-18",
+      "position_basis": {
+        "黄鑫": "玛尔扎哈持法师输出装，无辅助工资装，对位崔斯特，中单。",
+        "金言": "斯莫德持射手输出装，与阿利斯塔搭档，下路。",
+        "名宇": "阿利斯塔持辅助工资装，辅助。",
+        "唐伟": "艾克带惩戒，打野。",
+        "表弟": "亚托克斯带点燃、闪现，持战士装，对位雷克顿，上单。",
+        "陈飞": "萨勒芬妮持辅助工资装，辅助。",
+        "月文": "用户确认月文下路，吉格斯与萨勒芬妮搭档。",
+        "小白": "格雷福斯带惩戒，打野。",
+        "波波": "用户确认月文走下；崔斯特持法术输出装，对位玛尔扎哈，中单。",
+        "新展": "雷克顿持战士装，对位亚托克斯，上单。"
+      }
+    },
+    {
+      "game_number": 5,
+      "source": "screenshots/2026-11-18/game-5-a8a2b87227735d2848a13a223f0c179ea90d685bd1e4c3c1bc0aae90db4cea9a.png",
+      "sha256": "a8a2b87227735d2848a13a223f0c179ea90d685bd1e4c3c1bc0aae90db4cea9a",
+      "duration_minutes": 41,
+      "winner": "黄鑫队",
+      "mvp": "黄鑫",
+      "svp": "新展",
+      "time": "00:15",
+      "screenshot_date": "2026-11-19",
+      "position_basis": {
+        "小白": "孙悟空带惩戒，打野。",
+        "新展": "奎桑提持坦装，对位亚托克斯，上单。",
+        "波波": "用户确认月文走下；泽拉斯持法师输出装，对位维迦，中单。",
+        "陈飞": "萨勒芬妮持辅助工资装，辅助。",
+        "月文": "用户确认月文下路，维克兹与萨勒芬妮搭档。",
+        "金言": "韦鲁斯持射手输出装，与诺提勒斯搭档，下路。",
+        "名宇": "诺提勒斯持辅助工资装，辅助。",
+        "黄鑫": "维迦持法师输出装，对位泽拉斯，中单。",
+        "表弟": "亚托克斯持战士装，对位奎桑提，上单。",
+        "唐伟": "扎克带惩戒，打野。"
+      }
+    }
+  ],
+  "limitations": [
+    "队名采用账本惯例；截图原始类型为未知。",
+    "波波、金言、黄鑫的账号编号被截断，战绩使用已确认昵称，原始显示名保留截断形式。",
+    "目标计数保留从左到右的顺序。经济和伤害保留原单位和小数位；第1局黄鑫队、第3局月文队和第4局黄鑫队的个人经济显示值之和均比队伍显示值多0.01k，各自保留原值。",
+    "第5局截图时间为11月19日00:15，系列赛登记日期为11月18日。",
+    "图片以上传接口回执为依据；单元格读回核验覆盖文字和数值。"
+  ],
+  "validation": {
+    "dry_run_passed": true,
+    "preview_receipt": "output/entry-2026-11-18/entry-preview.json",
+    "consistent_database_backup": "output/entry-2026-11-18/ledger-before.sqlite3",
+    "repeat_preview_unchanged": true,
+    "repeat_preview_receipt": "output/entry-2026-11-18/repeat-preview.json",
+    "local_readback": {
+      "games": 5,
+      "performances": 50,
+      "positions_recorded": 50,
+      "rewards": 5,
+      "total_reward": "1000.00",
+      "archive_sha256_match": 5,
+      "formal_json_matches_context": true,
+      "team_kda_matches_player_rows": true
+    },
+    "historical_detail_unchanged": true,
+    "derived_statistics_checked": true,
+    "sync_preview": "output/entry-2026-11-18/sync-preview.json",
+    "local_validation_report": "output/entry-2026-11-18/local-validation.json"
+  },
+  "formal_json": "input/records/2026-11-18.json",
+  "local_saved": true,
+  "publication": {
+    "status": "success",
+    "exit_code": 0,
+    "synced": true,
+    "sync_state_complete": true,
+    "receipt_file": "output/entry-2026-11-18/sync-receipt.json",
+    "rows": {
+      "个人统计": 24,
+      "比赛记录": 34,
+      "小局明细": 34,
+      "人员名单": 24
+    },
+    "original_uploads": {
+      "verified_by": "同步接口回执",
+      "this_series": 5
+    }
+  },
+  "remote_readback": {
+    "status": "verified",
+    "checked_at": "2026-11-19T11:10:57+08:00",
+    "sheets": {
+      "个人统计": {
+        "rows_with_header": 25,
+        "columns": 20,
+        "cells_checked": 500,
+        "cells_matched": 500
+      },
+      "比赛记录": {
+        "rows_with_header": 35,
+        "columns": 8,
+        "cells_checked": 280,
+        "cells_matched": 280
+      },
+      "小局明细": {
+        "rows_with_header": 35,
+        "columns": 6,
+        "cells_checked": 76,
+        "cells_matched": 76,
+        "image_cells_checked_by_publication": 134
+      },
+      "人员名单": {
+        "rows_with_header": 25,
+        "columns": 2,
+        "cells_checked": 50,
+        "cells_matched": 50
+      }
+    },
+    "mismatch_count": 0,
+    "report": "output/entry-2026-11-18/readback-result.json"
+  },
+  "status": "verified"
+}
