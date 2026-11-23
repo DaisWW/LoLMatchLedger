@@ -1,0 +1,201 @@
+{
+  "audited_on": "2026-11-22",
+  "scope": {
+    "series_id": "2026-11-21",
+    "games": 5,
+    "players": 10,
+    "performances": 50,
+    "originals": 5
+  },
+  "user_request": "11.21-200",
+  "interpretation": {
+    "date": "2026-11-21",
+    "date_basis": "用户指定 11 月 21 日；按五张截图的连续时间顺序归为同一场，最后两局在 11 月 22 日凌晨，截图时间原样保留。",
+    "format": "BO5",
+    "format_basis": "五局完整录入，胜负顺序为魏巍队、魏巍队、月文队、月文队、魏巍队，比分 3:2。",
+    "teams": {
+      "月文队": [
+        "月文",
+        "陈飞",
+        "豪哥",
+        "蔡刚",
+        "陈翔"
+      ],
+      "魏巍队": [
+        "魏巍",
+        "马凯",
+        "余武",
+        "余文",
+        "王硕"
+      ]
+    },
+    "team_name_basis": "按已登记账号映射及固定队名惯例登记。",
+    "winner": "魏巍队",
+    "score": "3:2",
+    "winner_reward": "200.00",
+    "reward_basis": "按项目约定，200 表示整场系列赛胜方每位实际参赛者的金额。",
+    "recipients": [
+      "魏巍",
+      "马凯",
+      "余武",
+      "余文",
+      "王硕"
+    ],
+    "total_reward": "1000.00"
+  },
+  "user_confirmations": [],
+  "method": "按截图顺序逐局核对胜负标签、时间、时长、完整双方名单、K/D/A、截图经济与伤害、评分及 MVP/SVP 标记。玩家身份沿用已登记账号映射。英雄头像和分路结合图标、装备、召唤师技能及近期已确认的玩家位置交叉判断。",
+  "games": [
+    {
+      "game_number": 1,
+      "screenshot_date": "2026-11-21",
+      "time": "21:38",
+      "duration_minutes": 38,
+      "winner": "魏巍队",
+      "mvp": "王硕",
+      "svp": "陈飞",
+      "source": "screenshots/2026-11-21/game-1-3342f7abcce94ddb278af11fc06eff46107fb7bb8b87ef25d55594acbc0f242c.png",
+      "sha256": "3342f7abcce94ddb278af11fc06eff46107fb7bb8b87ef25d55594acbc0f242c",
+      "position_basis": "阵容、英雄、召唤师技能与装备；灵活英雄结合对应玩家近期已确认位置判断。"
+    },
+    {
+      "game_number": 2,
+      "screenshot_date": "2026-11-21",
+      "time": "22:32",
+      "duration_minutes": 30,
+      "winner": "魏巍队",
+      "mvp": "王硕",
+      "svp": "陈飞",
+      "source": "screenshots/2026-11-21/game-2-e9d38f9ba3100d8a21d94637ff76d0f2b4aba76b57895033f859414023626b26.png",
+      "sha256": "e9d38f9ba3100d8a21d94637ff76d0f2b4aba76b57895033f859414023626b26",
+      "position_basis": "阵容、英雄、召唤师技能与装备；灵活英雄结合对应玩家近期已确认位置判断。"
+    },
+    {
+      "game_number": 3,
+      "screenshot_date": "2026-11-21",
+      "time": "23:18",
+      "duration_minutes": 30,
+      "winner": "月文队",
+      "mvp": "月文",
+      "svp": "马凯",
+      "source": "screenshots/2026-11-21/game-3-ecc511a164606cd8a4d2e9a66f4ce0ac8072b18d747ec91c150ff1a0d1afb134.png",
+      "sha256": "ecc511a164606cd8a4d2e9a66f4ce0ac8072b18d747ec91c150ff1a0d1afb134",
+      "position_basis": "阵容、英雄、召唤师技能与装备；灵活英雄结合对应玩家近期已确认位置判断。"
+    },
+    {
+      "game_number": 4,
+      "screenshot_date": "2026-11-22",
+      "time": "00:04",
+      "duration_minutes": 47,
+      "winner": "月文队",
+      "mvp": "蔡刚",
+      "svp": "魏巍",
+      "source": "screenshots/2026-11-21/game-4-aaec6ca7f6e097297153d3e2d8aebd075f3914e5f96226e0e6321eb03aee026c.png",
+      "sha256": "aaec6ca7f6e097297153d3e2d8aebd075f3914e5f96226e0e6321eb03aee026c",
+      "position_basis": "阵容、英雄、召唤师技能与装备；灵活英雄结合对应玩家近期已确认位置判断。"
+    },
+    {
+      "game_number": 5,
+      "screenshot_date": "2026-11-22",
+      "time": "01:03",
+      "duration_minutes": 31,
+      "winner": "魏巍队",
+      "mvp": "魏巍",
+      "svp": "豪哥",
+      "source": "screenshots/2026-11-21/game-5-eb5169ef58d944076e0829fd5d3fd42a68787b5fd87ad0b5727e8539c0b37826.png",
+      "sha256": "eb5169ef58d944076e0829fd5d3fd42a68787b5fd87ad0b5727e8539c0b37826",
+      "position_basis": "阵容、英雄、召唤师技能与装备；灵活英雄结合对应玩家近期已确认位置判断。"
+    }
+  ],
+  "formal_json": "input/records/2026-11-21.json",
+  "pending_positions": [],
+  "limitations": [
+    "第 4、5 局时间已跨至 11 月 22 日，依用户指定日期保存在 11 月 21 日系列赛中。",
+    "个别英雄存在分路弹性，位置根据当局可见图标与已确认的玩家位置综合登记。"
+  ],
+  "local_saved": true,
+  "validation": {
+    "status": "verified",
+    "games": 5,
+    "performances": 50,
+    "unique_players": 10,
+    "positions_with_value": 50,
+    "positions_pending": [],
+    "rewards": 5,
+    "total_reward": "1000.00",
+    "archive_hashes_match": true,
+    "formal_json_matches_context": true,
+    "derived_kda_checked": true,
+    "repeat_preview_unchanged": true,
+    "series": {
+      "format": "BO5",
+      "score": "2:3",
+      "winner": "魏巍队",
+      "status": "completed"
+    },
+    "entry_receipt": "本地 entry 回执",
+    "repeat_preview": "output/publish-2026-11-21/2026-11-21-repeat-preview.json"
+  },
+  "publication": {
+    "status": "success",
+    "checked_at": "2026-11-23T11:01:17+08:00",
+    "exit_code": 0,
+    "receipt_file": "output/publish-2026-11-21/sync-receipt.json",
+    "receipt": {
+      "ok": true,
+      "synced": true,
+      "file_id": "DBvLlfXzQoOz",
+      "rows": {
+        "个人统计": 27,
+        "比赛记录": 39,
+        "小局明细": 39,
+        "人员名单": 27
+      }
+    },
+    "sync_state_complete": true,
+    "original_uploads": {
+      "verified_by": "sync 接口回执",
+      "this_series": 5
+    }
+  },
+  "remote_readback": {
+    "status": "verified",
+    "checked_at": "2026-11-23T11:03:55+08:00",
+    "sheets": {
+      "个人统计": {
+        "rows_with_header": 28,
+        "columns": 20,
+        "cells_checked": 560,
+        "cells_matched": 560
+      },
+      "比赛记录": {
+        "rows_with_header": 40,
+        "columns": 8,
+        "cells_checked": 320,
+        "cells_matched": 320
+      },
+      "小局明细": {
+        "rows_with_header": 40,
+        "columns": 6,
+        "cells_checked": 88,
+        "cells_matched": 88,
+        "image_cells_checked_by_publication": 152
+      },
+      "人员名单": {
+        "rows_with_header": 28,
+        "columns": 2,
+        "cells_checked": 56,
+        "cells_matched": 56
+      }
+    },
+    "match_rows_verified": [
+      "2026-11-21\n第2场",
+      "2026-11-21\n第1场"
+    ],
+    "mismatches": [],
+    "image_basis": "图片上传由发布回执确认。读回逐格比较文字、数值和空白单元格。",
+    "mismatch_count": 0,
+    "report": "output/publish-2026-11-21/readback-result.json"
+  },
+  "status": "verified"
+}

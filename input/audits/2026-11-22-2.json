@@ -1,0 +1,283 @@
+{
+  "audited_on": "2026-11-22",
+  "scope": {
+    "series_id": "2026-11-21-2",
+    "games": 3,
+    "players": 11,
+    "performances": 30,
+    "originals": 3
+  },
+  "user_request": "11.21-200 第二场",
+  "interpretation": {
+    "date": "2026-11-21",
+    "date_basis": "用户指定为 11 月 21 日第二场。三张原图显示为 11 月 22 日凌晨，保留原图时间并归入用户指定日期。",
+    "format": "BO5",
+    "format_basis": "三局均由黄鑫队获胜，比分 3:0，系列赛已结束。",
+    "teams": {
+      "黄鑫队": [
+        "黄鑫",
+        "小白",
+        "叶集",
+        "新展",
+        "陈飞",
+        "王硕"
+      ],
+      "魏巍队": [
+        "魏巍",
+        "月文",
+        "唐伟",
+        "金言",
+        "波波"
+      ]
+    },
+    "team_name_basis": "沿用账本已有队名，按本场账号归属固定双方队伍。",
+    "winner": "黄鑫队",
+    "score": "3:0",
+    "winner_reward": "200.00",
+    "recipients": [
+      "陈飞",
+      "黄鑫",
+      "王硕",
+      "小白",
+      "新展",
+      "叶集"
+    ],
+    "total_reward": "1200.00"
+  },
+  "user_confirmations": [],
+  "method": "逐图核对队伍胜负、账号、英雄、K/D/A、评分、MVP/SVP、经济、伤害及队伍目标。分路结合召唤师技能、辅助任务装备、中路任务三级鞋和双方对位核验。",
+  "games": [
+    {
+      "game_number": 1,
+      "screenshot_date": "2026-11-22",
+      "time": "01:56",
+      "duration_minutes": 30,
+      "winner": "黄鑫队",
+      "mvp": "新展",
+      "svp": "魏巍",
+      "position_basis": {
+        "黄鑫队": "叶集的永恒梦魇带惩戒，陈飞的镕铁少女持辅助任务装备。小白的虚空先知穿灵能使之靴走中，黄鑫的皮城女警持多兰之弓走下，新展的亚恒走上。",
+        "魏巍队": "唐伟的时间刺客带惩戒，金言的深海泰坦持辅助任务装备。波波的卡牌大师穿中路任务三级鞋灵能使之靴，魏巍的麦林炮手持多兰之弓并带屏障走下，月文的海兽祭司走上。"
+      },
+      "source": "screenshots/2026-11-21/game-1-00fcb7a1ed7ac6cd491afd9be62469d4da89611474d011d416d9fe09e437a00a.png",
+      "sha256": "00fcb7a1ed7ac6cd491afd9be62469d4da89611474d011d416d9fe09e437a00a"
+    },
+    {
+      "game_number": 2,
+      "screenshot_date": "2026-11-22",
+      "time": "02:35",
+      "duration_minutes": 31,
+      "winner": "黄鑫队",
+      "mvp": "新展",
+      "svp": "魏巍",
+      "position_basis": {
+        "黄鑫队": "王硕的生化魔人为打野，陈飞的镕铁少女持辅助任务装备；新展的灵罗娃娃在上路，叶集的邪恶小法师在中路，黄鑫的皮城女警在下路。",
+        "魏巍队": "唐伟的影流之镰为打野，金言的河流之王持辅助任务装备；月文的不灭狂雷在上路，波波的离群之刺在中路，魏巍的麦林炮手在下路。"
+      },
+      "source": "screenshots/2026-11-21/game-2-3449d9991ab99ae20d8a12269c2865052d603f596dfdc5d514fe79eedd4c853d.png",
+      "sha256": "3449d9991ab99ae20d8a12269c2865052d603f596dfdc5d514fe79eedd4c853d"
+    },
+    {
+      "game_number": 3,
+      "screenshot_date": "2026-11-22",
+      "time": "03:24",
+      "duration_minutes": 33,
+      "winner": "黄鑫队",
+      "mvp": "新展",
+      "svp": "魏巍",
+      "position_basis": {
+        "黄鑫队": "王硕的圣锤之毅为打野，陈飞的深海泰坦持辅助任务装备；新展的铁铠冥魂在上路，叶集的潮汐海灵在中路，黄鑫的逆羽在下路。",
+        "魏巍队": "唐伟的皎月女神带惩戒，金言的布里茨持扎兹沙克的溃口。波波的疾风剑豪穿炮铜胫甲走中，魏巍的麦林炮手带屏障走下，月文的海兽祭司走上。"
+      },
+      "source": "screenshots/2026-11-21/game-3-be236b08c6f3d4f75bafe378e5850903c5812b11b21a31f3d8d20c2050a8f31d.png",
+      "sha256": "be236b08c6f3d4f75bafe378e5850903c5812b11b21a31f3d8d20c2050a8f31d"
+    }
+  ],
+  "corrections": [
+    {
+      "checked_on": "2026-11-23",
+      "game_number": 1,
+      "basis": "魏巍的头像与本场第 2、3 局的麦林炮手一致。波波装备栏的三级鞋与 Riot Data Dragon 16.23.1 的灵能使之靴一致。",
+      "before": [
+        {
+          "name": "魏巍",
+          "champion": "纳亚菲利",
+          "position": null
+        },
+        {
+          "name": "波波",
+          "champion": "卡牌大师",
+          "position": null
+        }
+      ],
+      "after": [
+        {
+          "name": "魏巍",
+          "champion": "麦林炮手",
+          "position": "下路"
+        },
+        {
+          "name": "波波",
+          "champion": "卡牌大师",
+          "position": "中单"
+        }
+      ]
+    },
+    {
+      "checked_on": "2026-11-23",
+      "game_number": 3,
+      "basis": "逐行对照原图左侧账号和头像与右侧战绩、经济、伤害和评分，纠正败方三行的归属。",
+      "before": [
+        {
+          "name": "唐伟",
+          "champion": "疾风剑豪",
+          "position": "打野",
+          "kda": "3/7/12",
+          "rating": "4.6",
+          "gold": "11.21k",
+          "damage": "17.7k"
+        },
+        {
+          "name": "金言",
+          "champion": "皎月女神",
+          "position": "辅助",
+          "kda": "2/7/22",
+          "rating": "7.1",
+          "gold": "13.36k",
+          "damage": "26.3k"
+        },
+        {
+          "name": "波波",
+          "champion": "发条魔灵",
+          "position": "中单",
+          "kda": "2/6/21",
+          "rating": "5.4",
+          "gold": "9.21k",
+          "damage": "12.8k"
+        }
+      ],
+      "after": [
+        {
+          "name": "唐伟",
+          "champion": "皎月女神",
+          "position": "打野",
+          "kda": "2/7/22",
+          "rating": "7.1",
+          "gold": "13.36k",
+          "damage": "26.3k"
+        },
+        {
+          "name": "金言",
+          "champion": "布里茨",
+          "position": "辅助",
+          "kda": "2/6/21",
+          "rating": "5.4",
+          "gold": "9.21k",
+          "damage": "12.8k"
+        },
+        {
+          "name": "波波",
+          "champion": "疾风剑豪",
+          "position": "中单",
+          "kda": "3/7/12",
+          "rating": "4.6",
+          "gold": "11.21k",
+          "damage": "17.7k"
+        }
+      ]
+    }
+  ],
+  "formal_json": "input/records/2026-11-21-2.json",
+  "pending_positions": [],
+  "limitations": [
+    "波波使用已登记的账号别名，黄鑫和金言沿用已登记的完整账号。小局显示名保留原图省略号。",
+    "截图顶部类型为“未知”，按原值保存。"
+  ],
+  "local_saved": true,
+  "validation": {
+    "status": "verified",
+    "games": 3,
+    "performances": 30,
+    "unique_players": 11,
+    "positions_with_value": 30,
+    "positions_pending": [],
+    "team_kda_matches_screenshot": true,
+    "rewards": 6,
+    "total_reward": "1200.00",
+    "archive_hashes_match": true,
+    "formal_json_matches_context": true,
+    "derived_statistics_checked": true,
+    "derived_report_series": {
+      "format": "BO5",
+      "score": "3:0",
+      "winner": "黄鑫队",
+      "status": "completed"
+    },
+    "repeat_preview_unchanged": true,
+    "entry_receipt": "本地 entry 回执确认 series completed、三局各 10 人、六人各 200 元。",
+    "correction_receipt": "output/publish-2026-11-21/correction-receipt.json",
+    "repeat_preview": "output/publish-2026-11-21/2026-11-21-2-repeat-preview.json"
+  },
+  "publication": {
+    "status": "success",
+    "checked_at": "2026-11-23T11:01:17+08:00",
+    "exit_code": 0,
+    "receipt_file": "output/publish-2026-11-21/sync-receipt.json",
+    "receipt": {
+      "ok": true,
+      "synced": true,
+      "file_id": "DBvLlfXzQoOz",
+      "rows": {
+        "个人统计": 27,
+        "比赛记录": 39,
+        "小局明细": 39,
+        "人员名单": 27
+      }
+    },
+    "sync_state_complete": true,
+    "original_uploads": {
+      "verified_by": "sync 接口回执",
+      "this_series": 3
+    }
+  },
+  "remote_readback": {
+    "status": "verified",
+    "checked_at": "2026-11-23T11:03:55+08:00",
+    "sheets": {
+      "个人统计": {
+        "rows_with_header": 28,
+        "columns": 20,
+        "cells_checked": 560,
+        "cells_matched": 560
+      },
+      "比赛记录": {
+        "rows_with_header": 40,
+        "columns": 8,
+        "cells_checked": 320,
+        "cells_matched": 320
+      },
+      "小局明细": {
+        "rows_with_header": 40,
+        "columns": 6,
+        "cells_checked": 88,
+        "cells_matched": 88,
+        "image_cells_checked_by_publication": 152
+      },
+      "人员名单": {
+        "rows_with_header": 28,
+        "columns": 2,
+        "cells_checked": 56,
+        "cells_matched": 56
+      }
+    },
+    "match_rows_verified": [
+      "2026-11-21\n第2场",
+      "2026-11-21\n第1场"
+    ],
+    "mismatches": [],
+    "image_basis": "图片上传由发布回执确认。读回逐格比较文字、数值和空白单元格。",
+    "mismatch_count": 0,
+    "report": "output/publish-2026-11-21/readback-result.json"
+  },
+  "status": "verified"
+}

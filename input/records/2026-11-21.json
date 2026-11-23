@@ -1,0 +1,1224 @@
+{
+  "series": {
+    "id": "2026-11-21",
+    "date": "2026-11-21",
+    "format": "BO5",
+    "teams": [
+      "月文队",
+      "魏巍队"
+    ]
+  },
+  "winner_reward": "200.00",
+  "games": [
+    {
+      "series_id": "2026-11-21",
+      "game_number": 1,
+      "winner": "魏巍队",
+      "source": "screenshots/2026-11-21/game-1-3342f7abcce94ddb278af11fc06eff46107fb7bb8b87ef25d55594acbc0f242c.png",
+      "players": [
+        {
+          "name": "马凯",
+          "account": "留下幸福的泪水#63927",
+          "team": "魏巍队",
+          "champion": "影流之主",
+          "position": "中单",
+          "kills": 7,
+          "deaths": 1,
+          "assists": 8,
+          "rating": 14.8,
+          "mvp": false
+        },
+        {
+          "name": "余武",
+          "account": "Sharonu",
+          "team": "魏巍队",
+          "champion": "暮光之眼",
+          "position": "上单",
+          "kills": 3,
+          "deaths": 2,
+          "assists": 17,
+          "rating": 12,
+          "mvp": false
+        },
+        {
+          "name": "余文",
+          "account": "Daydream",
+          "team": "魏巍队",
+          "champion": "深海泰坦",
+          "position": "辅助",
+          "kills": 1,
+          "deaths": 8,
+          "assists": 12,
+          "rating": 4.9,
+          "mvp": false
+        },
+        {
+          "name": "魏巍",
+          "account": "Nevermore0#65760",
+          "team": "魏巍队",
+          "champion": "暗夜猎手",
+          "position": "下路",
+          "kills": 7,
+          "deaths": 4,
+          "assists": 10,
+          "rating": 13.2,
+          "mvp": false
+        },
+        {
+          "name": "王硕",
+          "account": "已婚男孩RTG#38770",
+          "team": "魏巍队",
+          "champion": "皎月女神",
+          "position": "打野",
+          "kills": 9,
+          "deaths": 2,
+          "assists": 15,
+          "rating": 15.8,
+          "mvp": true
+        },
+        {
+          "name": "陈飞",
+          "account": "武汉洛文#60325",
+          "team": "月文队",
+          "champion": "时间刺客",
+          "position": "打野",
+          "kills": 10,
+          "deaths": 3,
+          "assists": 4,
+          "rating": 14.1,
+          "mvp": true
+        },
+        {
+          "name": "蔡刚",
+          "account": "FakeR小智55开#16091",
+          "team": "月文队",
+          "champion": "爆破鬼才",
+          "position": "下路",
+          "kills": 2,
+          "deaths": 4,
+          "assists": 8,
+          "rating": 9.4,
+          "mvp": false
+        },
+        {
+          "name": "陈翔",
+          "account": "打你了怎么着#33028",
+          "team": "月文队",
+          "champion": "镕铁少女",
+          "position": "辅助",
+          "kills": 0,
+          "deaths": 6,
+          "assists": 13,
+          "rating": 5.6,
+          "mvp": false
+        },
+        {
+          "name": "月文",
+          "account": "西郊比克王#53115",
+          "team": "月文队",
+          "champion": "海兽祭司",
+          "position": "中单",
+          "kills": 5,
+          "deaths": 6,
+          "assists": 7,
+          "rating": 10,
+          "mvp": false
+        },
+        {
+          "name": "豪哥",
+          "account": "胡球抢#50705",
+          "team": "月文队",
+          "champion": "不灭狂雷",
+          "position": "上单",
+          "kills": 0,
+          "deaths": 8,
+          "assists": 9,
+          "rating": 6.2,
+          "mvp": false
+        }
+      ],
+      "screenshot": {
+        "time": "21:38",
+        "duration_minutes": 38,
+        "type": "未知",
+        "headline": "27/17",
+        "teams": {
+          "魏巍队": {
+            "kills": 27,
+            "deaths": 17,
+            "assists": 62,
+            "gold": "73.58k",
+            "objectives": [
+              11,
+              2,
+              1,
+              3
+            ]
+          },
+          "月文队": {
+            "kills": 17,
+            "deaths": 27,
+            "assists": 41,
+            "gold": "63.59k",
+            "objectives": [
+              3,
+              0,
+              1,
+              3
+            ]
+          }
+        },
+        "players": [
+          {
+            "account": "留下幸福的泪水#63927",
+            "display_name": "留下幸福的泪水#63927",
+            "gold": "17.67k",
+            "damage": "39.2k",
+            "rating": "14.8",
+            "mvp": false
+          },
+          {
+            "account": "Sharonu",
+            "display_name": "Sharonu丶 #30442",
+            "gold": "12.02k",
+            "damage": "17.5k",
+            "rating": "12.0",
+            "mvp": false
+          },
+          {
+            "account": "Daydream",
+            "display_name": "Daydream丶 er#29581",
+            "gold": "9.38k",
+            "damage": "8.3k",
+            "rating": "4.9",
+            "mvp": false
+          },
+          {
+            "account": "Nevermore0#65760",
+            "display_name": "Nevermore0#65760",
+            "gold": "16.77k",
+            "damage": "31.7k",
+            "rating": "13.2",
+            "mvp": false
+          },
+          {
+            "account": "已婚男孩RTG#38770",
+            "display_name": "已婚男孩RTG#38770",
+            "gold": "17.74k",
+            "damage": "36.0k",
+            "rating": "15.8",
+            "mvp": true
+          },
+          {
+            "account": "武汉洛文#60325",
+            "display_name": "武汉洛文#60325",
+            "gold": "17.66k",
+            "damage": "23.8k",
+            "rating": "14.1",
+            "mvp": true
+          },
+          {
+            "account": "FakeR小智55开#16091",
+            "display_name": "FakeR小智55开#16091",
+            "gold": "13.60k",
+            "damage": "33.7k",
+            "rating": "9.4",
+            "mvp": false
+          },
+          {
+            "account": "打你了怎么着#33028",
+            "display_name": "打你了怎么着#33028",
+            "gold": "8.73k",
+            "damage": "6.4k",
+            "rating": "5.6",
+            "mvp": false
+          },
+          {
+            "account": "西郊比克王#53115",
+            "display_name": "西郊比克王#53115",
+            "gold": "12.90k",
+            "damage": "32.0k",
+            "rating": "10.0",
+            "mvp": false
+          },
+          {
+            "account": "胡球抢#50705",
+            "display_name": "胡球抢#50705",
+            "gold": "10.70k",
+            "damage": "17.1k",
+            "rating": "6.2",
+            "mvp": false
+          }
+        ]
+      }
+    },
+    {
+      "series_id": "2026-11-21",
+      "game_number": 2,
+      "winner": "魏巍队",
+      "source": "screenshots/2026-11-21/game-2-e9d38f9ba3100d8a21d94637ff76d0f2b4aba76b57895033f859414023626b26.png",
+      "players": [
+        {
+          "name": "豪哥",
+          "account": "胡球抢#50705",
+          "team": "月文队",
+          "champion": "铁铠冥魂",
+          "position": "上单",
+          "kills": 1,
+          "deaths": 5,
+          "assists": 1,
+          "rating": 5.7,
+          "mvp": false
+        },
+        {
+          "name": "月文",
+          "account": "西郊比克王#53115",
+          "team": "月文队",
+          "champion": "封魔剑魂",
+          "position": "中单",
+          "kills": 2,
+          "deaths": 12,
+          "assists": 4,
+          "rating": 4.2,
+          "mvp": false
+        },
+        {
+          "name": "蔡刚",
+          "account": "FakeR小智55开#16091",
+          "team": "月文队",
+          "champion": "远古恐惧",
+          "position": "下路",
+          "kills": 4,
+          "deaths": 5,
+          "assists": 2,
+          "rating": 6.9,
+          "mvp": false
+        },
+        {
+          "name": "陈翔",
+          "account": "打你了怎么着#33028",
+          "team": "月文队",
+          "champion": "腕豪",
+          "position": "辅助",
+          "kills": 3,
+          "deaths": 11,
+          "assists": 4,
+          "rating": 3.9,
+          "mvp": false
+        },
+        {
+          "name": "陈飞",
+          "account": "武汉洛文#60325",
+          "team": "月文队",
+          "champion": "皎月女神",
+          "position": "打野",
+          "kills": 6,
+          "deaths": 8,
+          "assists": 5,
+          "rating": 7.9,
+          "mvp": true
+        },
+        {
+          "name": "余文",
+          "account": "Daydream",
+          "team": "魏巍队",
+          "champion": "深海泰坦",
+          "position": "辅助",
+          "kills": 2,
+          "deaths": 3,
+          "assists": 19,
+          "rating": 6.3,
+          "mvp": false
+        },
+        {
+          "name": "余武",
+          "account": "Sharonu",
+          "team": "魏巍队",
+          "champion": "不灭狂雷",
+          "position": "上单",
+          "kills": 7,
+          "deaths": 1,
+          "assists": 12,
+          "rating": 10.6,
+          "mvp": false
+        },
+        {
+          "name": "王硕",
+          "account": "已婚男孩RTG#38770",
+          "team": "魏巍队",
+          "champion": "岩雀",
+          "position": "打野",
+          "kills": 12,
+          "deaths": 4,
+          "assists": 16,
+          "rating": 12.5,
+          "mvp": true
+        },
+        {
+          "name": "魏巍",
+          "account": "Nevermore0#65760",
+          "team": "魏巍队",
+          "champion": "暗夜猎手",
+          "position": "下路",
+          "kills": 9,
+          "deaths": 3,
+          "assists": 10,
+          "rating": 10.7,
+          "mvp": false
+        },
+        {
+          "name": "马凯",
+          "account": "留下幸福的泪水#63927",
+          "team": "魏巍队",
+          "champion": "魔蛇之拥",
+          "position": "中单",
+          "kills": 11,
+          "deaths": 5,
+          "assists": 15,
+          "rating": 11.4,
+          "mvp": false
+        }
+      ],
+      "screenshot": {
+        "time": "22:32",
+        "duration_minutes": 30,
+        "type": "未知",
+        "headline": "16/41",
+        "teams": {
+          "月文队": {
+            "kills": 16,
+            "deaths": 41,
+            "assists": 16,
+            "gold": "50.27k",
+            "objectives": [
+              2,
+              0,
+              0,
+              0
+            ]
+          },
+          "魏巍队": {
+            "kills": 41,
+            "deaths": 16,
+            "assists": 72,
+            "gold": "68.74k",
+            "objectives": [
+              11,
+              3,
+              1,
+              4
+            ]
+          }
+        },
+        "players": [
+          {
+            "account": "胡球抢#50705",
+            "display_name": "胡球抢#50705",
+            "gold": "8.83k",
+            "damage": "12.6k",
+            "rating": "5.7",
+            "mvp": false
+          },
+          {
+            "account": "西郊比克王#53115",
+            "display_name": "西郊比克王#53115",
+            "gold": "9.12k",
+            "damage": "22.2k",
+            "rating": "4.2",
+            "mvp": false
+          },
+          {
+            "account": "FakeR小智55开#16091",
+            "display_name": "FakeR小智55开#16091",
+            "gold": "10.44k",
+            "damage": "18.1k",
+            "rating": "6.9",
+            "mvp": false
+          },
+          {
+            "account": "打你了怎么着#33028",
+            "display_name": "打你了怎么着#33028",
+            "gold": "8.48k",
+            "damage": "8.6k",
+            "rating": "3.9",
+            "mvp": false
+          },
+          {
+            "account": "武汉洛文#60325",
+            "display_name": "武汉洛文#60325",
+            "gold": "13.40k",
+            "damage": "18.1k",
+            "rating": "7.9",
+            "mvp": true
+          },
+          {
+            "account": "Daydream",
+            "display_name": "Daydream丶 er#29581",
+            "gold": "9.35k",
+            "damage": "11.3k",
+            "rating": "6.3",
+            "mvp": false
+          },
+          {
+            "account": "Sharonu",
+            "display_name": "Sharonu丶 #30442",
+            "gold": "12.47k",
+            "damage": "17.0k",
+            "rating": "10.6",
+            "mvp": false
+          },
+          {
+            "account": "已婚男孩RTG#38770",
+            "display_name": "已婚男孩RTG#38770",
+            "gold": "16.87k",
+            "damage": "36.1k",
+            "rating": "12.5",
+            "mvp": true
+          },
+          {
+            "account": "Nevermore0#65760",
+            "display_name": "Nevermore0#65760",
+            "gold": "15.44k",
+            "damage": "27.4k",
+            "rating": "10.7",
+            "mvp": false
+          },
+          {
+            "account": "留下幸福的泪水#63927",
+            "display_name": "留下幸福的泪水#63927",
+            "gold": "14.61k",
+            "damage": "35.8k",
+            "rating": "11.4",
+            "mvp": false
+          }
+        ]
+      }
+    },
+    {
+      "series_id": "2026-11-21",
+      "game_number": 3,
+      "winner": "月文队",
+      "source": "screenshots/2026-11-21/game-3-ecc511a164606cd8a4d2e9a66f4ce0ac8072b18d747ec91c150ff1a0d1afb134.png",
+      "players": [
+        {
+          "name": "豪哥",
+          "account": "胡球抢#50705",
+          "team": "月文队",
+          "champion": "腕豪",
+          "position": "上单",
+          "kills": 8,
+          "deaths": 0,
+          "assists": 8,
+          "rating": 10.6,
+          "mvp": false
+        },
+        {
+          "name": "陈飞",
+          "account": "武汉洛文#60325",
+          "team": "月文队",
+          "champion": "时间刺客",
+          "position": "打野",
+          "kills": 10,
+          "deaths": 5,
+          "assists": 10,
+          "rating": 10.1,
+          "mvp": false
+        },
+        {
+          "name": "陈翔",
+          "account": "打你了怎么着#33028",
+          "team": "月文队",
+          "champion": "暮光之眼",
+          "position": "辅助",
+          "kills": 0,
+          "deaths": 2,
+          "assists": 21,
+          "rating": 7.3,
+          "mvp": false
+        },
+        {
+          "name": "蔡刚",
+          "account": "FakeR小智55开#16091",
+          "team": "月文队",
+          "champion": "爆破鬼才",
+          "position": "下路",
+          "kills": 3,
+          "deaths": 5,
+          "assists": 12,
+          "rating": 7.3,
+          "mvp": false
+        },
+        {
+          "name": "月文",
+          "account": "西郊比克王#53115",
+          "team": "月文队",
+          "champion": "青钢影",
+          "position": "中单",
+          "kills": 15,
+          "deaths": 4,
+          "assists": 15,
+          "rating": 14.1,
+          "mvp": true
+        },
+        {
+          "name": "马凯",
+          "account": "留下幸福的泪水#63927",
+          "team": "魏巍队",
+          "champion": "远古恐惧",
+          "position": "辅助",
+          "kills": 11,
+          "deaths": 7,
+          "assists": 4,
+          "rating": 10.8,
+          "mvp": true
+        },
+        {
+          "name": "魏巍",
+          "account": "Nevermore0#65760",
+          "team": "魏巍队",
+          "champion": "探险家",
+          "position": "下路",
+          "kills": 1,
+          "deaths": 5,
+          "assists": 2,
+          "rating": 7.2,
+          "mvp": false
+        },
+        {
+          "name": "余文",
+          "account": "Daydream",
+          "team": "魏巍队",
+          "champion": "远古巫灵",
+          "position": "中单",
+          "kills": 1,
+          "deaths": 7,
+          "assists": 3,
+          "rating": 4.3,
+          "mvp": false
+        },
+        {
+          "name": "余武",
+          "account": "Sharonu",
+          "team": "魏巍队",
+          "champion": "卡牌大师",
+          "position": "上单",
+          "kills": 1,
+          "deaths": 8,
+          "assists": 0,
+          "rating": 3.4,
+          "mvp": false
+        },
+        {
+          "name": "王硕",
+          "account": "已婚男孩RTG#38770",
+          "team": "魏巍队",
+          "champion": "纳亚菲利",
+          "position": "打野",
+          "kills": 2,
+          "deaths": 10,
+          "assists": 5,
+          "rating": 6.3,
+          "mvp": false
+        }
+      ],
+      "screenshot": {
+        "time": "23:18",
+        "duration_minutes": 30,
+        "type": "未知",
+        "headline": "36/16",
+        "teams": {
+          "月文队": {
+            "kills": 36,
+            "deaths": 16,
+            "assists": 66,
+            "gold": "59.56k",
+            "objectives": [
+              8,
+              1,
+              1,
+              4
+            ]
+          },
+          "魏巍队": {
+            "kills": 16,
+            "deaths": 37,
+            "assists": 14,
+            "gold": "48.60k",
+            "objectives": [
+              2,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "players": [
+          {
+            "account": "胡球抢#50705",
+            "display_name": "胡球抢#50705",
+            "gold": "11.01k",
+            "damage": "22.3k",
+            "rating": "10.6",
+            "mvp": false
+          },
+          {
+            "account": "武汉洛文#60325",
+            "display_name": "武汉洛文#60325",
+            "gold": "13.51k",
+            "damage": "19.0k",
+            "rating": "10.1",
+            "mvp": false
+          },
+          {
+            "account": "打你了怎么着#33028",
+            "display_name": "打你了怎么着#33028",
+            "gold": "8.56k",
+            "damage": "7.6k",
+            "rating": "7.3",
+            "mvp": false
+          },
+          {
+            "account": "FakeR小智55开#16091",
+            "display_name": "FakeR小智55开#16091",
+            "gold": "11.83k",
+            "damage": "18.7k",
+            "rating": "7.3",
+            "mvp": false
+          },
+          {
+            "account": "西郊比克王#53115",
+            "display_name": "西郊比克王#53115",
+            "gold": "14.66k",
+            "damage": "38.5k",
+            "rating": "14.1",
+            "mvp": true
+          },
+          {
+            "account": "留下幸福的泪水#63927",
+            "display_name": "留下幸福的泪水#63927",
+            "gold": "12.80k",
+            "damage": "26.3k",
+            "rating": "10.8",
+            "mvp": true
+          },
+          {
+            "account": "Nevermore0#65760",
+            "display_name": "Nevermore0#65760",
+            "gold": "11.10k",
+            "damage": "22.7k",
+            "rating": "7.2",
+            "mvp": false
+          },
+          {
+            "account": "Daydream",
+            "display_name": "Daydream丶 er#29581",
+            "gold": "7.70k",
+            "damage": "20.7k",
+            "rating": "4.3",
+            "mvp": false
+          },
+          {
+            "account": "Sharonu",
+            "display_name": "Sharonu丶 #30442",
+            "gold": "7.05k",
+            "damage": "12.3k",
+            "rating": "3.4",
+            "mvp": false
+          },
+          {
+            "account": "已婚男孩RTG#38770",
+            "display_name": "已婚男孩RTG#38770",
+            "gold": "9.94k",
+            "damage": "17.9k",
+            "rating": "6.3",
+            "mvp": false
+          }
+        ]
+      }
+    },
+    {
+      "series_id": "2026-11-21",
+      "game_number": 4,
+      "winner": "月文队",
+      "source": "screenshots/2026-11-21/game-4-aaec6ca7f6e097297153d3e2d8aebd075f3914e5f96226e0e6321eb03aee026c.png",
+      "players": [
+        {
+          "name": "魏巍",
+          "account": "Nevermore0#65760",
+          "team": "魏巍队",
+          "champion": "暗夜猎手",
+          "position": "下路",
+          "kills": 7,
+          "deaths": 4,
+          "assists": 9,
+          "rating": 12.5,
+          "mvp": true
+        },
+        {
+          "name": "马凯",
+          "account": "留下幸福的泪水#63927",
+          "team": "魏巍队",
+          "champion": "时间刺客",
+          "position": "打野",
+          "kills": 12,
+          "deaths": 5,
+          "assists": 9,
+          "rating": 11.5,
+          "mvp": false
+        },
+        {
+          "name": "余武",
+          "account": "Sharonu",
+          "team": "魏巍队",
+          "champion": "不灭狂雷",
+          "position": "上单",
+          "kills": 3,
+          "deaths": 9,
+          "assists": 7,
+          "rating": 3.8,
+          "mvp": false
+        },
+        {
+          "name": "余文",
+          "account": "Daydream",
+          "team": "魏巍队",
+          "champion": "深海泰坦",
+          "position": "辅助",
+          "kills": 2,
+          "deaths": 8,
+          "assists": 17,
+          "rating": 3.9,
+          "mvp": false
+        },
+        {
+          "name": "王硕",
+          "account": "已婚男孩RTG#38770",
+          "team": "魏巍队",
+          "champion": "异画师",
+          "position": "中单",
+          "kills": 4,
+          "deaths": 7,
+          "assists": 8,
+          "rating": 8.1,
+          "mvp": false
+        },
+        {
+          "name": "豪哥",
+          "account": "胡球抢#50705",
+          "team": "月文队",
+          "champion": "沙漠死神",
+          "position": "上单",
+          "kills": 6,
+          "deaths": 7,
+          "assists": 16,
+          "rating": 7.9,
+          "mvp": false
+        },
+        {
+          "name": "月文",
+          "account": "西郊比克王#53115",
+          "team": "月文队",
+          "champion": "破败之王",
+          "position": "中单",
+          "kills": 13,
+          "deaths": 6,
+          "assists": 17,
+          "rating": 11.6,
+          "mvp": false
+        },
+        {
+          "name": "陈飞",
+          "account": "武汉洛文#60325",
+          "team": "月文队",
+          "champion": "殇之木乃伊",
+          "position": "打野",
+          "kills": 3,
+          "deaths": 7,
+          "assists": 25,
+          "rating": 7,
+          "mvp": false
+        },
+        {
+          "name": "蔡刚",
+          "account": "FakeR小智55开#16091",
+          "team": "月文队",
+          "champion": "爆破鬼才",
+          "position": "下路",
+          "kills": 10,
+          "deaths": 2,
+          "assists": 13,
+          "rating": 13,
+          "mvp": true
+        },
+        {
+          "name": "陈翔",
+          "account": "打你了怎么着#33028",
+          "team": "月文队",
+          "champion": "星籁歌姬",
+          "position": "辅助",
+          "kills": 1,
+          "deaths": 7,
+          "assists": 27,
+          "rating": 5.2,
+          "mvp": false
+        }
+      ],
+      "screenshot": {
+        "time": "00:04",
+        "duration_minutes": 47,
+        "type": "未知",
+        "headline": "28/33",
+        "teams": {
+          "魏巍队": {
+            "kills": 28,
+            "deaths": 33,
+            "assists": 50,
+            "gold": "86.52k",
+            "objectives": [
+              9,
+              2,
+              1,
+              4
+            ]
+          },
+          "月文队": {
+            "kills": 33,
+            "deaths": 29,
+            "assists": 98,
+            "gold": "86.44k",
+            "objectives": [
+              9,
+              2,
+              2,
+              3
+            ]
+          }
+        },
+        "players": [
+          {
+            "account": "Nevermore0#65760",
+            "display_name": "Nevermore0#65760",
+            "gold": "23.39k",
+            "damage": "48.6k",
+            "rating": "12.5",
+            "mvp": true
+          },
+          {
+            "account": "留下幸福的泪水#63927",
+            "display_name": "留下幸福的泪水#63927",
+            "gold": "19.71k",
+            "damage": "47.4k",
+            "rating": "11.5",
+            "mvp": false
+          },
+          {
+            "account": "Sharonu",
+            "display_name": "Sharonu丶 #30442",
+            "gold": "14.01k",
+            "damage": "12.1k",
+            "rating": "3.8",
+            "mvp": false
+          },
+          {
+            "account": "Daydream",
+            "display_name": "Daydream丶 er#29581",
+            "gold": "12.21k",
+            "damage": "10.0k",
+            "rating": "3.9",
+            "mvp": false
+          },
+          {
+            "account": "已婚男孩RTG#38770",
+            "display_name": "已婚男孩RTG#38770",
+            "gold": "17.20k",
+            "damage": "22.4k",
+            "rating": "8.1",
+            "mvp": false
+          },
+          {
+            "account": "胡球抢#50705",
+            "display_name": "胡球抢#50705",
+            "gold": "16.98k",
+            "damage": "25.8k",
+            "rating": "7.9",
+            "mvp": false
+          },
+          {
+            "account": "西郊比克王#53115",
+            "display_name": "西郊比克王#53115",
+            "gold": "19.06k",
+            "damage": "39.3k",
+            "rating": "11.6",
+            "mvp": false
+          },
+          {
+            "account": "武汉洛文#60325",
+            "display_name": "武汉洛文#60325",
+            "gold": "17.30k",
+            "damage": "20.4k",
+            "rating": "7.0",
+            "mvp": false
+          },
+          {
+            "account": "FakeR小智55开#16091",
+            "display_name": "FakeR小智55开#16091",
+            "gold": "20.76k",
+            "damage": "60.5k",
+            "rating": "13.0",
+            "mvp": true
+          },
+          {
+            "account": "打你了怎么着#33028",
+            "display_name": "打你了怎么着#33028",
+            "gold": "12.34k",
+            "damage": "24.4k",
+            "rating": "5.2",
+            "mvp": false
+          }
+        ]
+      }
+    },
+    {
+      "series_id": "2026-11-21",
+      "game_number": 5,
+      "winner": "魏巍队",
+      "source": "screenshots/2026-11-21/game-5-eb5169ef58d944076e0829fd5d3fd42a68787b5fd87ad0b5727e8539c0b37826.png",
+      "players": [
+        {
+          "name": "王硕",
+          "account": "已婚男孩RTG#38770",
+          "team": "魏巍队",
+          "champion": "狂厄蔷薇",
+          "position": "打野",
+          "kills": 4,
+          "deaths": 3,
+          "assists": 12,
+          "rating": 10.5,
+          "mvp": false
+        },
+        {
+          "name": "余文",
+          "account": "Daydream",
+          "team": "魏巍队",
+          "champion": "深海泰坦",
+          "position": "辅助",
+          "kills": 1,
+          "deaths": 4,
+          "assists": 16,
+          "rating": 4.7,
+          "mvp": false
+        },
+        {
+          "name": "余武",
+          "account": "Sharonu",
+          "team": "魏巍队",
+          "champion": "德玛西亚之力",
+          "position": "上单",
+          "kills": 5,
+          "deaths": 2,
+          "assists": 6,
+          "rating": 7.5,
+          "mvp": false
+        },
+        {
+          "name": "魏巍",
+          "account": "Nevermore0#65760",
+          "team": "魏巍队",
+          "champion": "暗夜猎手",
+          "position": "下路",
+          "kills": 10,
+          "deaths": 0,
+          "assists": 8,
+          "rating": 13.7,
+          "mvp": true
+        },
+        {
+          "name": "马凯",
+          "account": "留下幸福的泪水#63927",
+          "team": "魏巍队",
+          "champion": "虚空掠夺者",
+          "position": "中单",
+          "kills": 3,
+          "deaths": 0,
+          "assists": 6,
+          "rating": 9.4,
+          "mvp": false
+        },
+        {
+          "name": "月文",
+          "account": "西郊比克王#53115",
+          "team": "月文队",
+          "champion": "牧魂人",
+          "position": "中单",
+          "kills": 1,
+          "deaths": 4,
+          "assists": 5,
+          "rating": 7.4,
+          "mvp": false
+        },
+        {
+          "name": "陈飞",
+          "account": "武汉洛文#60325",
+          "team": "月文队",
+          "champion": "德玛西亚皇子",
+          "position": "打野",
+          "kills": 2,
+          "deaths": 6,
+          "assists": 6,
+          "rating": 4.3,
+          "mvp": false
+        },
+        {
+          "name": "陈翔",
+          "account": "打你了怎么着#33028",
+          "team": "月文队",
+          "champion": "星籁歌姬",
+          "position": "辅助",
+          "kills": 0,
+          "deaths": 5,
+          "assists": 7,
+          "rating": 3.6,
+          "mvp": false
+        },
+        {
+          "name": "蔡刚",
+          "account": "FakeR小智55开#16091",
+          "team": "月文队",
+          "champion": "机械先驱",
+          "position": "下路",
+          "kills": 2,
+          "deaths": 5,
+          "assists": 2,
+          "rating": 4.3,
+          "mvp": false
+        },
+        {
+          "name": "豪哥",
+          "account": "胡球抢#50705",
+          "team": "月文队",
+          "champion": "虚空掠夺者",
+          "position": "上单",
+          "kills": 4,
+          "deaths": 3,
+          "assists": 1,
+          "rating": 7.4,
+          "mvp": true
+        }
+      ],
+      "screenshot": {
+        "time": "01:03",
+        "duration_minutes": 31,
+        "type": "未知",
+        "headline": "23/9",
+        "teams": {
+          "魏巍队": {
+            "kills": 23,
+            "deaths": 9,
+            "assists": 48,
+            "gold": "62.09k",
+            "objectives": [
+              9,
+              1,
+              1,
+              4
+            ]
+          },
+          "月文队": {
+            "kills": 9,
+            "deaths": 23,
+            "assists": 21,
+            "gold": "47.31k",
+            "objectives": [
+              2,
+              0,
+              0,
+              1
+            ]
+          }
+        },
+        "players": [
+          {
+            "account": "已婚男孩RTG#38770",
+            "display_name": "已婚男孩RTG#38770",
+            "gold": "13.39k",
+            "damage": "19.4k",
+            "rating": "10.5",
+            "mvp": false
+          },
+          {
+            "account": "Daydream",
+            "display_name": "Daydream丶 er#29581",
+            "gold": "8.47k",
+            "damage": "5.1k",
+            "rating": "4.7",
+            "mvp": false
+          },
+          {
+            "account": "Sharonu",
+            "display_name": "Sharonu丶 #30442",
+            "gold": "10.88k",
+            "damage": "11.9k",
+            "rating": "7.5",
+            "mvp": false
+          },
+          {
+            "account": "Nevermore0#65760",
+            "display_name": "Nevermore0#65760",
+            "gold": "17.67k",
+            "damage": "25.0k",
+            "rating": "13.7",
+            "mvp": true
+          },
+          {
+            "account": "留下幸福的泪水#63927",
+            "display_name": "留下幸福的泪水#63927",
+            "gold": "11.68k",
+            "damage": "19.3k",
+            "rating": "9.4",
+            "mvp": false
+          },
+          {
+            "account": "西郊比克王#53115",
+            "display_name": "西郊比克王#53115",
+            "gold": "10.30k",
+            "damage": "12.8k",
+            "rating": "7.4",
+            "mvp": false
+          },
+          {
+            "account": "武汉洛文#60325",
+            "display_name": "武汉洛文#60325",
+            "gold": "9.93k",
+            "damage": "7.5k",
+            "rating": "4.3",
+            "mvp": false
+          },
+          {
+            "account": "打你了怎么着#33028",
+            "display_name": "打你了怎么着#33028",
+            "gold": "6.96k",
+            "damage": "8.6k",
+            "rating": "3.6",
+            "mvp": false
+          },
+          {
+            "account": "FakeR小智55开#16091",
+            "display_name": "FakeR小智55开#16091",
+            "gold": "9.65k",
+            "damage": "13.5k",
+            "rating": "4.3",
+            "mvp": false
+          },
+          {
+            "account": "胡球抢#50705",
+            "display_name": "胡球抢#50705",
+            "gold": "10.46k",
+            "damage": "14.7k",
+            "rating": "7.4",
+            "mvp": true
+          }
+        ]
+      }
+    }
+  ]
+}
