@@ -1,0 +1,195 @@
+{
+  "audited_on": "2026-11-24",
+  "scope": {
+    "series_id": "2026-11-23",
+    "games": 3,
+    "players": 12,
+    "performances": 30,
+    "originals": 3
+  },
+  "user_request": "11.23 -200",
+  "interpretation": {
+    "date": "2026-11-23",
+    "date_basis": "请求日期与三张截图的 11-23 时间栏一致。",
+    "format": "BO5",
+    "format_basis": "截图未显示 BO3 或 BO5。近期账本系列赛均登记 BO5，因此按 BO5 录入。",
+    "teams": {
+      "月文队": [
+        "蔡刚",
+        "陈翔",
+        "陈飞",
+        "世聪",
+        "月文",
+        "豪哥"
+      ],
+      "魏巍队": [
+        "余文",
+        "余武",
+        "小白",
+        "金言",
+        "魏巍",
+        "学艺"
+      ]
+    },
+    "team_name_basis": "账号组合与历史记录中的月文队、魏巍队成员对应，第三局出现替补豪哥和学艺。",
+    "winner": "魏巍队",
+    "score": "0:3",
+    "winner_reward": "200.00",
+    "recipients": [
+      "余文",
+      "余武",
+      "小白",
+      "金言",
+      "魏巍",
+      "学艺"
+    ],
+    "total_reward": "1200.00"
+  },
+  "user_confirmations": [],
+  "method": "按时间顺序核对三张原图中的胜负、10 人名单、账号、英雄头像、K/D/A、评分、MVP/SVP、经济、伤害和目标计数。英雄名称对照本地英雄图谱及 Data Dragon 中文数据。位置结合召唤师技能、装备、双方阵容对位和账号历史位置判断。",
+  "games": [
+    {
+      "game_number": 1,
+      "screenshot_date": "2026-11-23",
+      "time": "21:24",
+      "duration_minutes": 40,
+      "winner": "魏巍队",
+      "mvp": "小白",
+      "svp": "蔡刚",
+      "position_basis": {
+        "魏巍队": "余文的深海泰坦承担辅助位，余武的荒漠屠夫走上路，小白的皎月女神打野，金言的解脱者走中路，魏巍的芸阿娜走下路。",
+        "月文队": "陈飞的时间刺客打野，陈翔的暮光之眼承担辅助位，蔡刚的牧魂人走下路，世聪的魔蛇之拥走中路，月文的青钢影走上路。"
+      },
+      "source": "screenshots/2026-11-23/game-1-ee0f66b2bd4f559dd231788d6b75b3fe32fdc5388883b950e52239a29be900b1.png",
+      "sha256": "ee0f66b2bd4f559dd231788d6b75b3fe32fdc5388883b950e52239a29be900b1"
+    },
+    {
+      "game_number": 2,
+      "screenshot_date": "2026-11-23",
+      "time": "22:21",
+      "duration_minutes": 34,
+      "winner": "魏巍队",
+      "mvp": "金言",
+      "svp": "蔡刚",
+      "position_basis": {
+        "魏巍队": "小白的皎月女神打野，金言的邪恶小法师走中路，学艺的深海泰坦承担辅助位，余武的正义巨像走上路，魏巍的麦林炮手走下路。",
+        "月文队": "陈飞的时间刺客打野，陈翔的镕铁少女承担辅助位，世聪的逆羽走下路，蔡刚的牧魂人走上路，月文的不落魔锋走中路。"
+      },
+      "source": "screenshots/2026-11-23/game-2-271b5d150cf54e4160a8d7761ec31ec9d57c67e88c57860eba3ca67e70653f31.png",
+      "sha256": "271b5d150cf54e4160a8d7761ec31ec9d57c67e88c57860eba3ca67e70653f31"
+    },
+    {
+      "game_number": 3,
+      "screenshot_date": "2026-11-23",
+      "time": "23:10",
+      "duration_minutes": 30,
+      "winner": "魏巍队",
+      "mvp": "金言",
+      "svp": "陈飞",
+      "position_basis": {
+        "魏巍队": "余文的沃利贝尔打野，金言的疾风剑豪走中路，魏巍的暗夜猎手走下路，余武的正义巨像走上路，学艺的深海泰坦承担辅助位。",
+        "月文队": "豪哥的河流之王走上路，陈飞的时间刺客打野，蔡刚的爆破鬼才走下路，陈翔的德玛西亚之力承担辅助位，月文的青钢影走中路。"
+      },
+      "source": "screenshots/2026-11-23/game-3-f28a2f64e4e5908418aa5c0ff995e4b8ec28dd3bb244437af538b363a13131b8.png",
+      "sha256": "f28a2f64e4e5908418aa5c0ff995e4b8ec28dd3bb244437af538b363a13131b8"
+    }
+  ],
+  "formal_json": "input/records/2026-11-23.json",
+  "pending_positions": [],
+  "limitations": [
+    "赛制不在截图中显示，按近期系列赛 BO5 惯例录入。",
+    "金言的截图显示名在三局均截断为 ZERO小女子有礼了#7...，账本使用已登记别名 ZERO小女子有礼了，未补全未显示的编号。",
+    "第 1 局月文队显示 39 次死亡、魏巍队显示 38 次击杀，均按截图原值保存。",
+    "截图未直接标注分路，位置依据召唤师技能、装备、阵容对位及账号历史位置推断。"
+  ],
+  "corrections": [
+    {
+      "field": "game 2 screenshot player display_name for 金言",
+      "before": "ZERO小女子有礼了",
+      "after": "ZERO小女子有礼了#7...",
+      "reason": "复核原图可见截断后缀 #7...，按原图补全显示文本。",
+      "preview_result": ["unchanged", "replaced", "unchanged"],
+      "transaction_result": ["unchanged", "replaced", "unchanged"],
+      "repeat_preview_result": ["unchanged", "unchanged", "unchanged"]
+    }
+  ],
+  "local_saved": true,
+  "validation": {
+    "status": "verified",
+    "games": 3,
+    "performances": 30,
+    "positions_with_value": 30,
+    "rewards": 6,
+    "total_reward": "1200.00",
+    "archive_hashes_match": true,
+    "formal_json_matches_context": true,
+    "team_kda_matches_screenshot": true,
+    "derived_statistics_checked": true,
+    "repeat_preview_unchanged": true,
+    "post_correction_repeat_import_unchanged": true,
+    "series_label": "2026-11-23",
+    "preview_result": "created",
+    "repeat_preview_result": "unchanged"
+  },
+  "publication": {
+    "status": "success",
+    "checked_at": "2026-11-24T10:17:14+08:00",
+    "exit_code": 0,
+    "receipt_file": "output/2026-11-23/sync-receipt.json",
+    "receipt": {
+      "ok": true,
+      "synced": true,
+      "file_id": "DBvLlfXzQoOz",
+      "rows": {
+        "个人统计": 27,
+        "比赛记录": 41,
+        "小局明细": 41,
+        "人员名单": 27
+      }
+    },
+    "sync_state_complete": true,
+    "original_uploads": {
+      "verified_by": "sync 接口回执",
+      "this_series": 3
+    }
+  },
+  "remote_readback": {
+    "status": "verified",
+    "checked_at": "2026-11-24T10:17:14+08:00",
+    "sheets": {
+      "个人统计": {
+        "rows_with_header": 28,
+        "columns": 20,
+        "cells_checked": 5200,
+        "cells_matched": 5200
+      },
+      "比赛记录": {
+        "rows_with_header": 42,
+        "columns": 8,
+        "cells_checked": 5200,
+        "cells_matched": 5200
+      },
+      "小局明细": {
+        "rows_with_header": 42,
+        "columns": 6,
+        "cells_checked": 5200,
+        "cells_matched": 5200
+      },
+      "人员名单": {
+        "rows_with_header": 28,
+        "columns": 2,
+        "cells_checked": 5200,
+        "cells_matched": 5200
+      }
+    },
+    "match_rows_verified": [
+      "2026-11-23"
+    ],
+    "image_cells_checked": 159,
+    "image_basis": "单元格读回核对预览的图片占位。图片上传以发布接口成功回执为准。",
+    "mismatch_count": 0,
+    "mismatches": [],
+    "report": "output/2026-11-23/tencent-readback-result.json"
+  },
+  "status": "verified"
+}
