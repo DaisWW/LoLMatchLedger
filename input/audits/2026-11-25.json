@@ -1,0 +1,237 @@
+{
+  "audited_on": "2026-11-26",
+  "scope": {
+    "series_id": "2026-11-25",
+    "games": 4,
+    "players": 11,
+    "performances": 40,
+    "originals": 4
+  },
+  "user_request": "11.25-100奖金",
+  "interpretation": {
+    "date": "2026-11-25",
+    "date_basis": "按用户给出的 11.25 登记系列赛。按原图时间顺序录入，第四局原图日期为 11-26。",
+    "format": "BO5",
+    "format_basis": "四局结束时魏巍队三胜、月文队一胜。",
+    "team_name_basis": "根据固定阵容中的月文、魏巍沿用账本队名。龚恒在第 2 至 4 局接替余聪的位置。",
+    "teams": {
+      "月文队": [
+        "月文",
+        "蔡刚",
+        "豪哥",
+        "陈翔",
+        "陈飞"
+      ],
+      "魏巍队": [
+        "余武",
+        "余聪",
+        "名宇",
+        "学艺",
+        "魏巍",
+        "龚恒"
+      ]
+    },
+    "winner": "魏巍队",
+    "score": "3:1",
+    "winner_reward": "100.00",
+    "recipients": [
+      "名宇",
+      "余武",
+      "余聪",
+      "学艺",
+      "龚恒",
+      "魏巍"
+    ],
+    "total_reward": "600.00"
+  },
+  "user_confirmations": [
+    {
+      "question": "第 2 至第 4 局的账号「孟椿湫#23269」对应账本里的哪位选手？如果是新人，请告诉我登记用的姓名或群内称呼。",
+      "user_answer": "**孟椿湫#23269**   龚恒",
+      "applied_to_games": [
+        2,
+        3,
+        4
+      ],
+      "updated_game_ids": [
+        "丶姿丿态#39324",
+        "孟椿湫#23269"
+      ]
+    }
+  ],
+  "method": "逐图核对账号、头像、胜负、K/D/A、评分、MVP/SVP、经济、伤害与目标计数。参考本地英雄和装备图标，根据召唤师技能、辅助装、中路任务鞋和阵容判断分路。",
+  "games": [
+    {
+      "game_number": 1,
+      "screenshot_date": "2026-11-25",
+      "time": "21:53",
+      "duration_minutes": 39,
+      "winner": "魏巍队",
+      "mvp": "魏巍",
+      "svp": "陈飞",
+      "position_basis": {
+        "月文队": "陈飞的艾克带惩戒，陈翔的布里茨持星界据守，月文的卡蜜尔穿中路任务鞋带链碾碎者。豪哥的德莱厄斯走上，蔡刚的吉格斯与布里茨搭档走下。",
+        "魏巍队": "名宇的赵信带惩戒，学艺的斯维因持星界据守，余聪的拉克丝穿中路任务鞋灵能使之靴。魏巍的崔丝塔娜带屏障并出射手装走下，余武的沃利贝尔走上。"
+      },
+      "sha256": "7ec271dd51b49d9dc15a4d05900b9bc007c2583129dc005d8a33df2d318cd8e0",
+      "source": "screenshots/2026-11-25/game-1-7ec271dd51b49d9dc15a4d05900b9bc007c2583129dc005d8a33df2d318cd8e0.png"
+    },
+    {
+      "game_number": 2,
+      "screenshot_date": "2026-11-25",
+      "time": "22:46",
+      "duration_minutes": 33,
+      "winner": "月文队",
+      "mvp": "月文",
+      "svp": "龚恒",
+      "position_basis": {
+        "月文队": "陈飞的阿木木带惩戒，陈翔的诺提勒斯持星界据守，月文的约里克穿中路任务鞋带链碾碎者。豪哥的德莱厄斯走上，蔡刚的吉格斯与诺提勒斯搭档走下。",
+        "魏巍队": "名宇的科加斯带惩戒，学艺的斯维因持星界据守，孟椿湫#23269 的维迦穿中路任务鞋灵能使之靴。魏巍的薇恩带屏障并出射手装走下，余武的沃利贝尔走上。"
+      },
+      "sha256": "92d34366c7c9fd892d6eed4bb755d8a02a8555fb404c92c5fc44c7798798a5bd",
+      "source": "screenshots/2026-11-25/game-2-92d34366c7c9fd892d6eed4bb755d8a02a8555fb404c92c5fc44c7798798a5bd.png"
+    },
+    {
+      "game_number": 3,
+      "screenshot_date": "2026-11-25",
+      "time": "23:31",
+      "duration_minutes": 32,
+      "winner": "魏巍队",
+      "mvp": "魏巍",
+      "svp": "陈飞",
+      "position_basis": {
+        "魏巍队": "名宇的蔚带惩戒，学艺的诺提勒斯持星界据守，孟椿湫#23269 的吉格斯穿中路任务鞋灵能使之靴。魏巍的卡莎带屏障并出射手装走下，余武的沃利贝尔走上。",
+        "月文队": "陈飞的贝蕾亚带惩戒，陈翔的妮蔻持扎兹沙克的溃口，月文的永恩穿中路任务鞋炮铜胫甲。豪哥的德莱厄斯走上，蔡刚的维迦与妮蔻搭档走下。"
+      },
+      "sha256": "1d53bd881ec547a1ef09e7cac5920eb5b02b965c0adc63dddc662ad026f5799b",
+      "source": "screenshots/2026-11-25/game-3-1d53bd881ec547a1ef09e7cac5920eb5b02b965c0adc63dddc662ad026f5799b.png"
+    },
+    {
+      "game_number": 4,
+      "screenshot_date": "2026-11-26",
+      "time": "00:14",
+      "duration_minutes": 28,
+      "winner": "魏巍队",
+      "mvp": "魏巍",
+      "svp": "蔡刚",
+      "position_basis": {
+        "月文队": "陈飞的莉莉娅带惩戒，陈翔的瑟提持血鸣，月文的永恩穿中路任务鞋炮铜胫甲。豪哥的德莱厄斯走上，蔡刚的泽拉斯与瑟提搭档走下。",
+        "魏巍队": "名宇的嘉文四世带惩戒，学艺的诺提勒斯持星界据守，孟椿湫#23269 的薇古丝穿中路任务鞋灵能使之靴。魏巍的卡莎带屏障并出射手装走下，余武的沃利贝尔走上。"
+      },
+      "sha256": "fefd472f0342b1edd4a9eb62c712a347d8727e5f7bf74c57e94870293bbca7fb",
+      "source": "screenshots/2026-11-25/game-4-fefd472f0342b1edd4a9eb62c712a347d8727e5f7bf74c57e94870293bbca7fb.png"
+    }
+  ],
+  "formal_json": "input/records/2026-11-25.json",
+  "pending_positions": [],
+  "limitations": [
+    "截图类型显示为未知，赛制按四局三胜登记为 BO5，第四局 11 月 26 日 00:14 的原图日期保留在该局审计记录中。",
+    "余武沿用历史已确认的账本账号 Sharonu，原始显示名保留 Sharonu丶 #30442。",
+    "第 1 局魏巍队和第 2 局月文队的队伍经济比个人显示值加总多 0.01k，保留原图各行显示值。",
+    "截图未直接标注分路，依据记录在各局 position_basis。"
+  ],
+  "local_saved": true,
+  "validation": {
+    "status": "verified",
+    "games": 4,
+    "performances": 40,
+    "positions_with_value": 40,
+    "rewards": 6,
+    "total_reward": "600.00",
+    "archive_hashes_match": true,
+    "formal_json_matches_context": true,
+    "team_kda_matches_screenshot": true,
+    "derived_statistics_checked": true,
+    "series_label": "2026-11-25",
+    "preview_result": "created",
+    "entry_preview": "output/2026-11-25/entry-preview.json",
+    "entry_receipt": "output/2026-11-25/entry-receipt.json",
+    "repeat_preview_unchanged": true,
+    "repeat_preview_result": "unchanged",
+    "repeat_preview": "output/2026-11-25/repeat-preview.json"
+  },
+  "publication": {
+    "status": "success",
+    "published_at": "2026-11-26T13:42:43+08:00",
+    "exit_code": 0,
+    "receipt_file": "output/2026-11-25/sync-retry-1-receipt.json",
+    "receipt": {
+      "synced": true,
+      "file_id": "DBvLlfXzQoOz",
+      "rows": {
+        "个人统计": 27,
+        "比赛记录": 44,
+        "小局明细": 44,
+        "人员名单": 27
+      }
+    },
+    "sync_state_complete": true,
+    "attempts": [
+      {
+        "command": "entry --sync",
+        "exit_code": 1,
+        "finished_at": "2026-11-26T13:37:08+08:00",
+        "error": "腾讯 MCP 网络连接失败；本地记录已保留，可重新同步",
+        "receipt_file": "output/2026-11-25/entry-receipt.json"
+      },
+      {
+        "command": "sync",
+        "exit_code": 0,
+        "finished_at": "2026-11-26T13:42:43+08:00",
+        "receipt_file": "output/2026-11-25/sync-retry-1-receipt.json",
+        "synced": true
+      }
+    ],
+    "original_uploads": {
+      "verified_by": "腾讯同步接口回执",
+      "this_series": 4
+    }
+  },
+  "remote_readback": {
+    "status": "verified",
+    "file_id": "DBvLlfXzQoOz",
+    "sheets": {
+      "个人统计": {
+        "rows_with_header": 200,
+        "columns": 26,
+        "cells_checked": 5200,
+        "cells_matched": 5200
+      },
+      "比赛记录": {
+        "rows_with_header": 200,
+        "columns": 26,
+        "cells_checked": 5200,
+        "cells_matched": 5200
+      },
+      "小局明细": {
+        "rows_with_header": 200,
+        "columns": 26,
+        "cells_checked": 5200,
+        "cells_matched": 5200
+      },
+      "人员名单": {
+        "rows_with_header": 200,
+        "columns": 26,
+        "cells_checked": 5200,
+        "cells_matched": 5200
+      }
+    },
+    "match_label": "2026-11-25",
+    "match_rows": {
+      "比赛记录": [
+        1
+      ],
+      "小局明细": [
+        1
+      ]
+    },
+    "image_placeholders": 170,
+    "match_image_placeholders": 4,
+    "mismatches": [],
+    "image_basis": "腾讯发布回执确认上传成功，读回时核对各局图片占位。",
+    "mismatch_count": 0,
+    "checked_at": "2026-11-26T13:43:57+08:00",
+    "report": "output/2026-11-25/tencent-readback-result.json"
+  },
+  "status": "verified"
+}
