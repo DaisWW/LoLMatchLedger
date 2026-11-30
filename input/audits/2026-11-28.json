@@ -1,0 +1,193 @@
+{
+  "audited_on": "2026-11-30",
+  "scope": {
+    "series_id": "2026-11-28",
+    "games": 5,
+    "players": 10,
+    "performances": 50,
+    "originals": 5
+  },
+  "user_request": "11.28-200",
+  "interpretation": {
+    "date": "2026-11-28",
+    "format": "BO5",
+    "format_basis": "按截图顺序录入 5 局，月文队先取三胜。",
+    "team_name_basis": "两边五人固定出场，沿用月文队的命名，按另一侧阵容中的余武记为余武队。第 1、2、4 局月文队在上半区，第 3、5 局余武队在上半区。",
+    "teams": {
+      "月文队": [
+        "名宇",
+        "月文",
+        "蔡刚",
+        "豪哥",
+        "陈翔"
+      ],
+      "余武队": [
+        "余文",
+        "余武",
+        "学艺",
+        "王硕",
+        "马凯"
+      ]
+    },
+    "winner": "月文队",
+    "opponent": "余武队",
+    "score": "3:2",
+    "winner_reward": "200.00",
+    "recipients": [
+      "陈翔",
+      "名宇",
+      "豪哥",
+      "蔡刚",
+      "月文"
+    ],
+    "total_reward": "1000.00"
+  },
+  "user_confirmations": [],
+  "method": "按原图逐行核对账号、英雄头像、胜负、K/D/A、经济、伤害、评分和 MVP/SVP 标记。结合本地英雄图谱、Riot Data Dragon 16.23.1 中文资料、惩戒、辅助任务装备、中路任务鞋和同队阵容判断分路。按画面顺序保留四项队伍目标计数。",
+  "games": [
+    {
+      "game_number": 1,
+      "screenshot_date": "2026-11-28",
+      "time": "21:06",
+      "duration_minutes": 37,
+      "winner": "余武队",
+      "mvp": "马凯",
+      "svp": "蔡刚",
+      "position_basis": {
+        "月文队": "月文的沃利贝尔带惩戒，陈翔的塞拉斯有星界据守，名宇的玛尔扎哈穿灵能使之靴。蔡刚的维克托搭配塞拉斯走下路，豪哥的德莱厄斯走上。",
+        "余武队": "王硕的贝蕾亚带惩戒，学艺的牛头有星界据守，马凯的斯莫德穿中路任务鞋。余文的泽拉斯搭配牛头走下，余武的雷克顿走上。"
+      },
+      "team_gold_minus_player_display_sum_k": {
+        "余武队": "-0.01"
+      },
+      "source": "screenshots/2026-11-28/game-1-9a8a0009d64c93052fae583a9abdc715ac14e9fa9c4088f3fa395e3e0a877b61.png",
+      "sha256": "9a8a0009d64c93052fae583a9abdc715ac14e9fa9c4088f3fa395e3e0a877b61"
+    },
+    {
+      "game_number": 2,
+      "screenshot_date": "2026-11-28",
+      "time": "21:55",
+      "duration_minutes": 36,
+      "winner": "月文队",
+      "mvp": "蔡刚",
+      "svp": "马凯",
+      "position_basis": {
+        "月文队": "月文的约里克带惩戒，陈翔的斯维因有辅助任务装备，名宇的丽桑卓穿灵能使之靴。蔡刚的泽拉斯走下，豪哥的莫德凯撒走上。",
+        "余武队": "王硕的雷克塞带惩戒，学艺的牛头有星界据守，马凯的维克托穿中路任务鞋。余文的萨勒芬妮走下，余武的沃利贝尔带传送走上。"
+      },
+      "team_gold_minus_player_display_sum_k": {
+        "余武队": "0.01"
+      },
+      "source": "screenshots/2026-11-28/game-2-d997efb34b4534948f9a8238cc4e6ee9bda0d9ebc507e06a19a8eabf45501655.png",
+      "sha256": "d997efb34b4534948f9a8238cc4e6ee9bda0d9ebc507e06a19a8eabf45501655"
+    },
+    {
+      "game_number": 3,
+      "screenshot_date": "2026-11-28",
+      "time": "22:44",
+      "duration_minutes": 27,
+      "winner": "余武队",
+      "mvp": "王硕",
+      "svp": "月文",
+      "position_basis": {
+        "月文队": "月文的卡蜜尔带惩戒，陈翔的塔姆有星界据守，名宇的玛尔扎哈穿装甲战靴。蔡刚的维克托走下，豪哥的莫德凯撒带传送走上。",
+        "余武队": "王硕的雷克塞带惩戒，学艺的诺提勒斯有星界据守，马凯的劫穿中路任务鞋。余文的泽拉斯走下，余武的沃利贝尔走上。"
+      },
+      "team_gold_minus_player_display_sum_k": {
+        "余武队": "0.01"
+      },
+      "source": "screenshots/2026-11-28/game-3-9a8b6d520645b35855f6bb2dff8436c95bb973416977ed61b97146b5aa8c57ce.png",
+      "sha256": "9a8b6d520645b35855f6bb2dff8436c95bb973416977ed61b97146b5aa8c57ce"
+    },
+    {
+      "game_number": 4,
+      "screenshot_date": "2026-11-28",
+      "time": "23:23",
+      "duration_minutes": 55,
+      "winner": "月文队",
+      "mvp": "蔡刚",
+      "svp": "王硕",
+      "position_basis": {
+        "月文队": "月文的约里克带惩戒，陈翔的瑟提有辅助任务装备，名宇的菲兹穿灵能使之靴。蔡刚的吉格斯走下，豪哥的德莱厄斯走上。",
+        "余武队": "王硕的塔莉垭带惩戒，学艺的诺提勒斯有星界据守，马凯的泰隆穿中路任务鞋。余文的泽拉斯走下，余武的沃利贝尔走上。"
+      },
+      "team_gold_minus_player_display_sum_k": {
+        "月文队": "-0.01"
+      },
+      "source": "screenshots/2026-11-28/game-4-006d05eac8435590bf34741c8141733bdb5c004e6e6a7b7deff1aa0f853fa2aa.png",
+      "sha256": "006d05eac8435590bf34741c8141733bdb5c004e6e6a7b7deff1aa0f853fa2aa"
+    },
+    {
+      "game_number": 5,
+      "screenshot_date": "2026-11-29",
+      "time": "00:34",
+      "duration_minutes": 42,
+      "winner": "月文队",
+      "mvp": "月文",
+      "svp": "余文",
+      "position_basis": {
+        "月文队": "月文的约里克带惩戒，陈翔的斯维因有辅助任务装备，名宇的加里奥穿灵能使之靴。蔡刚的拉克丝走下，豪哥的德莱厄斯走上。",
+        "余武队": "王硕的科加斯带惩戒，学艺的诺提勒斯有星界据守，马凯的库奇穿带链碾碎者。余文的泽拉斯走下，余武的沃利贝尔走上。"
+      },
+      "team_gold_minus_player_display_sum_k": {
+        "月文队": "-0.01"
+      },
+      "source": "screenshots/2026-11-28/game-5-fa3cc293819530635437ecc706efd9d7e86bbdc65424aac987d7ddbe0d9f0fba.png",
+      "sha256": "fa3cc293819530635437ecc706efd9d7e86bbdc65424aac987d7ddbe0d9f0fba"
+    }
+  ],
+  "pending_positions": [],
+  "limitations": [
+    "末局截图日期为 11-29 00:34，按开赛日归入 11 月 28 日。",
+    "余文和余武沿用已核对的账本账号 Daydream 和 Sharonu，截图保留两人的完整显示名。",
+    "分路为截图推断。位置依据按局记录。队伍经济与个人显示值加总相差 0.01k 时保留原图显示值。"
+  ],
+  "formal_json": "input/records/2026-11-28.json",
+  "local_saved": true,
+  "validation": {
+    "status": "verified",
+    "archive_hashes_match": true,
+    "formal_json_matches_context": true,
+    "team_kda_matches_screenshot": true,
+    "positions_with_value": 50,
+    "rewards": 5,
+    "total_reward": "1000.00",
+    "repeat_preview_unchanged": true,
+    "entry_preview": "output/2026-11-28/entry-preview.json",
+    "entry_receipt": "output/2026-11-28/entry-receipt.json",
+    "repeat_preview": "output/2026-11-28/repeat-preview.json"
+  },
+  "publication": {
+    "status": "success",
+    "published_at": "2026-11-30T10:47:30+08:00",
+    "command": "sync",
+    "exit_code": 0,
+    "receipt_file": "output/2026-11-29/sync-receipt.json",
+    "receipt": {
+      "ok": true,
+      "synced": true,
+      "file_id": "DBvLlfXzQoOz",
+      "rows": {
+        "个人统计": 27,
+        "比赛记录": 48,
+        "小局明细": 48,
+        "人员名单": 27
+      }
+    },
+    "sync_state_complete": true
+  },
+  "remote_readback": {
+    "status": "verified",
+    "checked_at": "2026-11-30T10:51:52+08:00",
+    "match_rows": {
+      "比赛记录": 2,
+      "小局明细": 2
+    },
+    "match_image_cells": 5,
+    "cells_matched": 1302,
+    "mismatch_count": 0,
+    "report": "output/2026-11-29/tencent-readback-result.json",
+    "image_basis": "腾讯接口读回对应单元格的 image_url，确认图片存在。"
+  },
+  "status": "verified"
+}

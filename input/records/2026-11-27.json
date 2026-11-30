@@ -1,0 +1,1224 @@
+{
+  "series": {
+    "id": "2026-11-27",
+    "date": "2026-11-27",
+    "format": "BO5",
+    "teams": [
+      "月文队",
+      "魏巍队"
+    ]
+  },
+  "winner_reward": "200.00",
+  "games": [
+    {
+      "series_id": "2026-11-27",
+      "game_number": 1,
+      "winner": "月文队",
+      "source": "screenshots/2026-11-27/game-1-e6b98b491ee9a4090d1587d9c19063840b71579586ee4ac33866b88d7b0d5399.png",
+      "players": [
+        {
+          "name": "月文",
+          "account": "西郊比克王#53115",
+          "team": "月文队",
+          "champion": "暗黑元首",
+          "kills": 6,
+          "deaths": 4,
+          "assists": 14,
+          "rating": 9.6,
+          "mvp": false,
+          "position": "中单"
+        },
+        {
+          "name": "陈飞",
+          "account": "武汉洛文#60325",
+          "team": "月文队",
+          "champion": "牛头酋长",
+          "kills": 2,
+          "deaths": 7,
+          "assists": 24,
+          "rating": 6.3,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "唐伟",
+          "account": "貌似有杀气#21730",
+          "team": "月文队",
+          "champion": "时间刺客",
+          "kills": 12,
+          "deaths": 7,
+          "assists": 12,
+          "rating": 11.6,
+          "mvp": false,
+          "position": "打野"
+        },
+        {
+          "name": "波波",
+          "account": "婉莹酱的可爱真伤",
+          "team": "月文队",
+          "champion": "探险家",
+          "kills": 6,
+          "deaths": 4,
+          "assists": 19,
+          "rating": 10.8,
+          "mvp": false,
+          "position": "下路"
+        },
+        {
+          "name": "新展",
+          "account": "小科比肘妈妈#26637",
+          "team": "月文队",
+          "champion": "不落魔锋",
+          "kills": 10,
+          "deaths": 3,
+          "assists": 12,
+          "rating": 15.1,
+          "mvp": true,
+          "position": "上单"
+        },
+        {
+          "name": "黄鑫",
+          "account": "菩提树下的回眸、",
+          "team": "魏巍队",
+          "champion": "远古巫灵",
+          "kills": 5,
+          "deaths": 6,
+          "assists": 8,
+          "rating": 6.8,
+          "mvp": false,
+          "position": "中单"
+        },
+        {
+          "name": "表弟",
+          "account": "、 念一支花开#44866",
+          "team": "魏巍队",
+          "champion": "德玛西亚之力",
+          "kills": 7,
+          "deaths": 7,
+          "assists": 3,
+          "rating": 9.5,
+          "mvp": false,
+          "position": "上单"
+        },
+        {
+          "name": "叶集",
+          "account": "阳光开朗大男孩#32617",
+          "team": "魏巍队",
+          "champion": "影流之镰",
+          "kills": 6,
+          "deaths": 8,
+          "assists": 10,
+          "rating": 8.9,
+          "mvp": false,
+          "position": "打野"
+        },
+        {
+          "name": "魏巍",
+          "account": "Nevermore0#65760",
+          "team": "魏巍队",
+          "champion": "不破之誓",
+          "kills": 6,
+          "deaths": 6,
+          "assists": 11,
+          "rating": 10.7,
+          "mvp": true,
+          "position": "下路"
+        },
+        {
+          "name": "名宇",
+          "account": "VerRelic#92222",
+          "team": "魏巍队",
+          "champion": "深海泰坦",
+          "kills": 1,
+          "deaths": 9,
+          "assists": 15,
+          "rating": 3.7,
+          "mvp": false,
+          "position": "辅助"
+        }
+      ],
+      "screenshot": {
+        "time": "21:19",
+        "duration_minutes": 40,
+        "type": "未知",
+        "headline": "36/25",
+        "teams": {
+          "月文队": {
+            "kills": 36,
+            "deaths": 25,
+            "assists": 81,
+            "gold": "83.19k",
+            "objectives": [
+              11,
+              3,
+              2,
+              4
+            ]
+          },
+          "魏巍队": {
+            "kills": 25,
+            "deaths": 36,
+            "assists": 47,
+            "gold": "71.77k",
+            "objectives": [
+              4,
+              0,
+              0,
+              2
+            ]
+          }
+        },
+        "players": [
+          {
+            "account": "西郊比克王#53115",
+            "display_name": "西郊比克王#53115",
+            "gold": "14.86k",
+            "damage": "24.4k",
+            "rating": "9.6",
+            "mvp": false
+          },
+          {
+            "account": "武汉洛文#60325",
+            "display_name": "武汉洛文#60325",
+            "gold": "11.51k",
+            "damage": "9.1k",
+            "rating": "6.3",
+            "mvp": false
+          },
+          {
+            "account": "貌似有杀气#21730",
+            "display_name": "貌似有杀气#21730",
+            "gold": "19.34k",
+            "damage": "28.6k",
+            "rating": "11.6",
+            "mvp": false
+          },
+          {
+            "account": "婉莹酱的可爱真伤",
+            "display_name": "婉莹酱的可爱真伤#46...",
+            "gold": "17.79k",
+            "damage": "37.0k",
+            "rating": "10.8",
+            "mvp": false
+          },
+          {
+            "account": "小科比肘妈妈#26637",
+            "display_name": "小科比肘妈妈#26637",
+            "gold": "19.69k",
+            "damage": "35.4k",
+            "rating": "15.1",
+            "mvp": true
+          },
+          {
+            "account": "菩提树下的回眸、",
+            "display_name": "菩提树下的回眸、 #53...",
+            "gold": "12.91k",
+            "damage": "32.2k",
+            "rating": "6.8",
+            "mvp": false
+          },
+          {
+            "account": "、 念一支花开#44866",
+            "display_name": "、 念一支花开#44866",
+            "gold": "16.03k",
+            "damage": "33.6k",
+            "rating": "9.5",
+            "mvp": false
+          },
+          {
+            "account": "阳光开朗大男孩#32617",
+            "display_name": "阳光开朗大男孩#32617",
+            "gold": "15.85k",
+            "damage": "21.4k",
+            "rating": "8.9",
+            "mvp": false
+          },
+          {
+            "account": "Nevermore0#65760",
+            "display_name": "Nevermore0#65760",
+            "gold": "16.86k",
+            "damage": "36.1k",
+            "rating": "10.7",
+            "mvp": true
+          },
+          {
+            "account": "VerRelic#92222",
+            "display_name": "VerRelic#92222",
+            "gold": "10.11k",
+            "damage": "8.2k",
+            "rating": "3.7",
+            "mvp": false
+          }
+        ]
+      }
+    },
+    {
+      "series_id": "2026-11-27",
+      "game_number": 2,
+      "winner": "魏巍队",
+      "source": "screenshots/2026-11-27/game-2-6c70ee0921f493519f21d6073ab24ac42b12f9570546d2cce039e92292e5c26d.png",
+      "players": [
+        {
+          "name": "月文",
+          "account": "西郊比克王#53115",
+          "team": "月文队",
+          "champion": "邪恶小法师",
+          "kills": 2,
+          "deaths": 3,
+          "assists": 0,
+          "rating": 7.7,
+          "mvp": false,
+          "position": "中单"
+        },
+        {
+          "name": "波波",
+          "account": "婉莹酱的可爱真伤",
+          "team": "月文队",
+          "champion": "皮城女警",
+          "kills": 3,
+          "deaths": 5,
+          "assists": 5,
+          "rating": 9.0,
+          "mvp": true,
+          "position": "下路"
+        },
+        {
+          "name": "新展",
+          "account": "小科比肘妈妈#26637",
+          "team": "月文队",
+          "champion": "铁铠冥魂",
+          "kills": 0,
+          "deaths": 9,
+          "assists": 3,
+          "rating": 4.6,
+          "mvp": false,
+          "position": "上单"
+        },
+        {
+          "name": "唐伟",
+          "account": "貌似有杀气#21730",
+          "team": "月文队",
+          "champion": "齐天大圣",
+          "kills": 4,
+          "deaths": 6,
+          "assists": 1,
+          "rating": 7.1,
+          "mvp": false,
+          "position": "打野"
+        },
+        {
+          "name": "陈飞",
+          "account": "武汉洛文#60325",
+          "team": "月文队",
+          "champion": "魂锁典狱长",
+          "kills": 1,
+          "deaths": 3,
+          "assists": 6,
+          "rating": 7.5,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "黄鑫",
+          "account": "菩提树下的回眸、",
+          "team": "魏巍队",
+          "champion": "虚空先知",
+          "kills": 4,
+          "deaths": 0,
+          "assists": 10,
+          "rating": 10.9,
+          "mvp": false,
+          "position": "中单"
+        },
+        {
+          "name": "叶集",
+          "account": "阳光开朗大男孩#32617",
+          "team": "魏巍队",
+          "champion": "德玛西亚皇子",
+          "kills": 3,
+          "deaths": 2,
+          "assists": 10,
+          "rating": 8.5,
+          "mvp": false,
+          "position": "打野"
+        },
+        {
+          "name": "表弟",
+          "account": "、 念一支花开#44866",
+          "team": "魏巍队",
+          "champion": "暗裔剑魔",
+          "kills": 11,
+          "deaths": 2,
+          "assists": 7,
+          "rating": 12.7,
+          "mvp": true,
+          "position": "上单"
+        },
+        {
+          "name": "魏巍",
+          "account": "Nevermore0#65760",
+          "team": "魏巍队",
+          "champion": "麦林炮手",
+          "kills": 8,
+          "deaths": 2,
+          "assists": 6,
+          "rating": 11.2,
+          "mvp": false,
+          "position": "下路"
+        },
+        {
+          "name": "名宇",
+          "account": "VerRelic#92222",
+          "team": "魏巍队",
+          "champion": "弗雷尔卓德之心",
+          "kills": 0,
+          "deaths": 4,
+          "assists": 11,
+          "rating": 5.0,
+          "mvp": false,
+          "position": "辅助"
+        }
+      ],
+      "screenshot": {
+        "time": "22:11",
+        "duration_minutes": 27,
+        "type": "未知",
+        "headline": "10/26",
+        "teams": {
+          "月文队": {
+            "kills": 10,
+            "deaths": 26,
+            "assists": 15,
+            "gold": "42.45k",
+            "objectives": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "魏巍队": {
+            "kills": 26,
+            "deaths": 10,
+            "assists": 44,
+            "gold": "57.87k",
+            "objectives": [
+              7,
+              1,
+              1,
+              4
+            ]
+          }
+        },
+        "players": [
+          {
+            "account": "西郊比克王#53115",
+            "display_name": "西郊比克王#53115",
+            "gold": "8.64k",
+            "damage": "6.2k",
+            "rating": "7.7",
+            "mvp": false
+          },
+          {
+            "account": "婉莹酱的可爱真伤",
+            "display_name": "婉莹酱的可爱真伤#46...",
+            "gold": "11.34k",
+            "damage": "18.0k",
+            "rating": "9.0",
+            "mvp": true
+          },
+          {
+            "account": "小科比肘妈妈#26637",
+            "display_name": "小科比肘妈妈#26637",
+            "gold": "6.99k",
+            "damage": "13.2k",
+            "rating": "4.6",
+            "mvp": false
+          },
+          {
+            "account": "貌似有杀气#21730",
+            "display_name": "貌似有杀气#21730",
+            "gold": "9.14k",
+            "damage": "10.2k",
+            "rating": "7.1",
+            "mvp": false
+          },
+          {
+            "account": "武汉洛文#60325",
+            "display_name": "武汉洛文#60325",
+            "gold": "6.34k",
+            "damage": "4.8k",
+            "rating": "7.5",
+            "mvp": false
+          },
+          {
+            "account": "菩提树下的回眸、",
+            "display_name": "菩提树下的回眸、 #53...",
+            "gold": "12.60k",
+            "damage": "16.9k",
+            "rating": "10.9",
+            "mvp": false
+          },
+          {
+            "account": "阳光开朗大男孩#32617",
+            "display_name": "阳光开朗大男孩#32617",
+            "gold": "11.10k",
+            "damage": "9.1k",
+            "rating": "8.5",
+            "mvp": false
+          },
+          {
+            "account": "、 念一支花开#44866",
+            "display_name": "、 念一支花开#44866",
+            "gold": "13.04k",
+            "damage": "34.3k",
+            "rating": "12.7",
+            "mvp": true
+          },
+          {
+            "account": "Nevermore0#65760",
+            "display_name": "Nevermore0#65760",
+            "gold": "14.04k",
+            "damage": "16.3k",
+            "rating": "11.2",
+            "mvp": false
+          },
+          {
+            "account": "VerRelic#92222",
+            "display_name": "VerRelic#92222",
+            "gold": "7.09k",
+            "damage": "4.6k",
+            "rating": "5.0",
+            "mvp": false
+          }
+        ]
+      }
+    },
+    {
+      "series_id": "2026-11-27",
+      "game_number": 3,
+      "winner": "魏巍队",
+      "source": "screenshots/2026-11-27/game-3-4a6fb8ac9a86b5c1c471784d3718bd9ef203505b437f0b11f3ae41e691b39806.png",
+      "players": [
+        {
+          "name": "表弟",
+          "account": "、 念一支花开#44866",
+          "team": "魏巍队",
+          "champion": "不灭狂雷",
+          "kills": 3,
+          "deaths": 5,
+          "assists": 8,
+          "rating": 5.7,
+          "mvp": false,
+          "position": "上单"
+        },
+        {
+          "name": "名宇",
+          "account": "VerRelic#92222",
+          "team": "魏巍队",
+          "champion": "曙光女神",
+          "kills": 1,
+          "deaths": 7,
+          "assists": 19,
+          "rating": 4.0,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "黄鑫",
+          "account": "菩提树下的回眸、",
+          "team": "魏巍队",
+          "champion": "皎月女神",
+          "kills": 9,
+          "deaths": 4,
+          "assists": 9,
+          "rating": 8.2,
+          "mvp": false,
+          "position": "中单"
+        },
+        {
+          "name": "魏巍",
+          "account": "Nevermore0#65760",
+          "team": "魏巍队",
+          "champion": "虚空之女",
+          "kills": 13,
+          "deaths": 4,
+          "assists": 10,
+          "rating": 12.3,
+          "mvp": false,
+          "position": "下路"
+        },
+        {
+          "name": "叶集",
+          "account": "阳光开朗大男孩#32617",
+          "team": "魏巍队",
+          "champion": "永恒梦魇",
+          "kills": 10,
+          "deaths": 2,
+          "assists": 22,
+          "rating": 13.8,
+          "mvp": true,
+          "position": "打野"
+        },
+        {
+          "name": "波波",
+          "account": "婉莹酱的可爱真伤",
+          "team": "月文队",
+          "champion": "戏命师",
+          "kills": 5,
+          "deaths": 7,
+          "assists": 11,
+          "rating": 7.5,
+          "mvp": false,
+          "position": "下路"
+        },
+        {
+          "name": "陈飞",
+          "account": "武汉洛文#60325",
+          "team": "月文队",
+          "champion": "蒸汽机器人",
+          "kills": 1,
+          "deaths": 10,
+          "assists": 15,
+          "rating": 3.5,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "新展",
+          "account": "小科比肘妈妈#26637",
+          "team": "月文队",
+          "champion": "纳祖芒荣耀",
+          "kills": 2,
+          "deaths": 4,
+          "assists": 8,
+          "rating": 8.1,
+          "mvp": false,
+          "position": "上单"
+        },
+        {
+          "name": "月文",
+          "account": "西郊比克王#53115",
+          "team": "月文队",
+          "champion": "正义巨像",
+          "kills": 3,
+          "deaths": 6,
+          "assists": 7,
+          "rating": 5.9,
+          "mvp": false,
+          "position": "中单"
+        },
+        {
+          "name": "唐伟",
+          "account": "貌似有杀气#21730",
+          "team": "月文队",
+          "champion": "解脱者",
+          "kills": 11,
+          "deaths": 9,
+          "assists": 5,
+          "rating": 9.5,
+          "mvp": true,
+          "position": "打野"
+        }
+      ],
+      "screenshot": {
+        "time": "22:48",
+        "duration_minutes": 29,
+        "type": "未知",
+        "headline": "36/22",
+        "teams": {
+          "魏巍队": {
+            "kills": 36,
+            "deaths": 22,
+            "assists": 68,
+            "gold": "61.71k",
+            "objectives": [
+              8,
+              1,
+              0,
+              3
+            ]
+          },
+          "月文队": {
+            "kills": 22,
+            "deaths": 36,
+            "assists": 46,
+            "gold": "55.01k",
+            "objectives": [
+              3,
+              0,
+              1,
+              1
+            ]
+          }
+        },
+        "players": [
+          {
+            "account": "、 念一支花开#44866",
+            "display_name": "、 念一支花开#44866",
+            "gold": "10.07k",
+            "damage": "12.6k",
+            "rating": "5.7",
+            "mvp": false
+          },
+          {
+            "account": "VerRelic#92222",
+            "display_name": "VerRelic#92222",
+            "gold": "8.38k",
+            "damage": "6.3k",
+            "rating": "4.0",
+            "mvp": false
+          },
+          {
+            "account": "菩提树下的回眸、",
+            "display_name": "菩提树下的回眸、 #53...",
+            "gold": "11.68k",
+            "damage": "18.5k",
+            "rating": "8.2",
+            "mvp": false
+          },
+          {
+            "account": "Nevermore0#65760",
+            "display_name": "Nevermore0#65760",
+            "gold": "16.45k",
+            "damage": "24.4k",
+            "rating": "12.3",
+            "mvp": false
+          },
+          {
+            "account": "阳光开朗大男孩#32617",
+            "display_name": "阳光开朗大男孩#32617",
+            "gold": "15.12k",
+            "damage": "28.6k",
+            "rating": "13.8",
+            "mvp": true
+          },
+          {
+            "account": "婉莹酱的可爱真伤",
+            "display_name": "婉莹酱的可爱真伤#46...",
+            "gold": "13.29k",
+            "damage": "17.3k",
+            "rating": "7.5",
+            "mvp": false
+          },
+          {
+            "account": "武汉洛文#60325",
+            "display_name": "武汉洛文#60325",
+            "gold": "7.64k",
+            "damage": "8.1k",
+            "rating": "3.5",
+            "mvp": false
+          },
+          {
+            "account": "小科比肘妈妈#26637",
+            "display_name": "小科比肘妈妈#26637",
+            "gold": "10.64k",
+            "damage": "17.1k",
+            "rating": "8.1",
+            "mvp": false
+          },
+          {
+            "account": "西郊比克王#53115",
+            "display_name": "西郊比克王#53115",
+            "gold": "9.62k",
+            "damage": "12.1k",
+            "rating": "5.9",
+            "mvp": false
+          },
+          {
+            "account": "貌似有杀气#21730",
+            "display_name": "貌似有杀气#21730",
+            "gold": "13.82k",
+            "damage": "20.3k",
+            "rating": "9.5",
+            "mvp": true
+          }
+        ]
+      }
+    },
+    {
+      "series_id": "2026-11-27",
+      "game_number": 4,
+      "winner": "月文队",
+      "source": "screenshots/2026-11-27/game-4-542a2e0c36ca277ce2c3c63f4492d9059b81d8a3eaf4f16db0f64f414aa96e42.png",
+      "players": [
+        {
+          "name": "名宇",
+          "account": "VerRelic#92222",
+          "team": "魏巍队",
+          "champion": "镕铁少女",
+          "kills": 0,
+          "deaths": 3,
+          "assists": 2,
+          "rating": 5.5,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "魏巍",
+          "account": "Nevermore0#65760",
+          "team": "魏巍队",
+          "champion": "英勇投弹手",
+          "kills": 1,
+          "deaths": 4,
+          "assists": 2,
+          "rating": 7.9,
+          "mvp": true,
+          "position": "下路"
+        },
+        {
+          "name": "叶集",
+          "account": "阳光开朗大男孩#32617",
+          "team": "魏巍队",
+          "champion": "狂厄蔷薇",
+          "kills": 2,
+          "deaths": 10,
+          "assists": 1,
+          "rating": 5.9,
+          "mvp": false,
+          "position": "打野"
+        },
+        {
+          "name": "黄鑫",
+          "account": "菩提树下的回眸、",
+          "team": "魏巍队",
+          "champion": "奥术先驱",
+          "kills": 0,
+          "deaths": 2,
+          "assists": 1,
+          "rating": 7.3,
+          "mvp": false,
+          "position": "中单"
+        },
+        {
+          "name": "表弟",
+          "account": "、 念一支花开#44866",
+          "team": "魏巍队",
+          "champion": "熔岩巨兽",
+          "kills": 0,
+          "deaths": 5,
+          "assists": 1,
+          "rating": 6.7,
+          "mvp": false,
+          "position": "上单"
+        },
+        {
+          "name": "新展",
+          "account": "小科比肘妈妈#26637",
+          "team": "月文队",
+          "champion": "沙漠死神",
+          "kills": 8,
+          "deaths": 1,
+          "assists": 5,
+          "rating": 12.2,
+          "mvp": false,
+          "position": "上单"
+        },
+        {
+          "name": "陈飞",
+          "account": "武汉洛文#60325",
+          "team": "月文队",
+          "champion": "星籁歌姬",
+          "kills": 3,
+          "deaths": 2,
+          "assists": 9,
+          "rating": 6.5,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "波波",
+          "account": "婉莹酱的可爱真伤",
+          "team": "月文队",
+          "champion": "影流之主",
+          "kills": 8,
+          "deaths": 0,
+          "assists": 5,
+          "rating": 13.1,
+          "mvp": false,
+          "position": "下路"
+        },
+        {
+          "name": "月文",
+          "account": "西郊比克王#53115",
+          "team": "月文队",
+          "champion": "牧魂人",
+          "kills": 1,
+          "deaths": 0,
+          "assists": 4,
+          "rating": 8.7,
+          "mvp": false,
+          "position": "中单"
+        },
+        {
+          "name": "唐伟",
+          "account": "貌似有杀气#21730",
+          "team": "月文队",
+          "champion": "含羞蓓蕾",
+          "kills": 4,
+          "deaths": 0,
+          "assists": 9,
+          "rating": 13.4,
+          "mvp": true,
+          "position": "打野"
+        }
+      ],
+      "screenshot": {
+        "time": "23:29",
+        "duration_minutes": 21,
+        "type": "未知",
+        "headline": "3/24",
+        "teams": {
+          "魏巍队": {
+            "kills": 3,
+            "deaths": 24,
+            "assists": 7,
+            "gold": "31.97k",
+            "objectives": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "月文队": {
+            "kills": 24,
+            "deaths": 3,
+            "assists": 32,
+            "gold": "47.77k",
+            "objectives": [
+              8,
+              1,
+              0,
+              3
+            ]
+          }
+        },
+        "players": [
+          {
+            "account": "VerRelic#92222",
+            "display_name": "VerRelic#92222",
+            "gold": "4.85k",
+            "damage": "3.7k",
+            "rating": "5.5",
+            "mvp": false
+          },
+          {
+            "account": "Nevermore0#65760",
+            "display_name": "Nevermore0#65760",
+            "gold": "8.23k",
+            "damage": "8.4k",
+            "rating": "7.9",
+            "mvp": true
+          },
+          {
+            "account": "阳光开朗大男孩#32617",
+            "display_name": "阳光开朗大男孩#32617",
+            "gold": "7.25k",
+            "damage": "9.1k",
+            "rating": "5.9",
+            "mvp": false
+          },
+          {
+            "account": "菩提树下的回眸、",
+            "display_name": "菩提树下的回眸、 #53...",
+            "gold": "5.77k",
+            "damage": "12.6k",
+            "rating": "7.3",
+            "mvp": false
+          },
+          {
+            "account": "、 念一支花开#44866",
+            "display_name": "、 念一支花开#44866",
+            "gold": "5.88k",
+            "damage": "11.8k",
+            "rating": "6.7",
+            "mvp": false
+          },
+          {
+            "account": "小科比肘妈妈#26637",
+            "display_name": "小科比肘妈妈#26637",
+            "gold": "10.62k",
+            "damage": "15.3k",
+            "rating": "12.2",
+            "mvp": false
+          },
+          {
+            "account": "武汉洛文#60325",
+            "display_name": "武汉洛文#60325",
+            "gold": "7.45k",
+            "damage": "7.7k",
+            "rating": "6.5",
+            "mvp": false
+          },
+          {
+            "account": "婉莹酱的可爱真伤",
+            "display_name": "婉莹酱的可爱真伤#46...",
+            "gold": "12.11k",
+            "damage": "17.1k",
+            "rating": "13.1",
+            "mvp": false
+          },
+          {
+            "account": "西郊比克王#53115",
+            "display_name": "西郊比克王#53115",
+            "gold": "7.49k",
+            "damage": "9.7k",
+            "rating": "8.7",
+            "mvp": false
+          },
+          {
+            "account": "貌似有杀气#21730",
+            "display_name": "貌似有杀气#21730",
+            "gold": "10.10k",
+            "damage": "12.6k",
+            "rating": "13.4",
+            "mvp": true
+          }
+        ]
+      }
+    },
+    {
+      "series_id": "2026-11-27",
+      "game_number": 5,
+      "winner": "月文队",
+      "source": "screenshots/2026-11-27/game-5-2f2b19ecc6d5a0aa3fc25e369502421e071cd16bda65268c5759980e8c0cbef0.png",
+      "players": [
+        {
+          "name": "新展",
+          "account": "小科比肘妈妈#26637",
+          "team": "月文队",
+          "champion": "机械公敌",
+          "kills": 6,
+          "deaths": 3,
+          "assists": 11,
+          "rating": 10.4,
+          "mvp": false,
+          "position": "上单"
+        },
+        {
+          "name": "波波",
+          "account": "婉莹酱的可爱真伤",
+          "team": "月文队",
+          "champion": "疾风剑豪",
+          "kills": 5,
+          "deaths": 6,
+          "assists": 8,
+          "rating": 6.6,
+          "mvp": false,
+          "position": "下路"
+        },
+        {
+          "name": "唐伟",
+          "account": "貌似有杀气#21730",
+          "team": "月文队",
+          "champion": "虚空恐惧",
+          "kills": 12,
+          "deaths": 3,
+          "assists": 10,
+          "rating": 13.7,
+          "mvp": true,
+          "position": "打野"
+        },
+        {
+          "name": "月文",
+          "account": "西郊比克王#53115",
+          "team": "月文队",
+          "champion": "海兽祭司",
+          "kills": 4,
+          "deaths": 4,
+          "assists": 9,
+          "rating": 8.1,
+          "mvp": false,
+          "position": "中单"
+        },
+        {
+          "name": "陈飞",
+          "account": "武汉洛文#60325",
+          "team": "月文队",
+          "champion": "仙灵女巫",
+          "kills": 1,
+          "deaths": 2,
+          "assists": 19,
+          "rating": 7.7,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "叶集",
+          "account": "阳光开朗大男孩#32617",
+          "team": "魏巍队",
+          "champion": "披甲龙龟",
+          "kills": 1,
+          "deaths": 8,
+          "assists": 13,
+          "rating": 5.9,
+          "mvp": false,
+          "position": "打野"
+        },
+        {
+          "name": "表弟",
+          "account": "、 念一支花开#44866",
+          "team": "魏巍队",
+          "champion": "腕豪",
+          "kills": 3,
+          "deaths": 5,
+          "assists": 3,
+          "rating": 7.4,
+          "mvp": false,
+          "position": "上单"
+        },
+        {
+          "name": "魏巍",
+          "account": "Nevermore0#65760",
+          "team": "魏巍队",
+          "champion": "暴走萝莉",
+          "kills": 9,
+          "deaths": 5,
+          "assists": 6,
+          "rating": 11.5,
+          "mvp": true,
+          "position": "下路"
+        },
+        {
+          "name": "名宇",
+          "account": "VerRelic#92222",
+          "team": "魏巍队",
+          "champion": "扭曲树精",
+          "kills": 2,
+          "deaths": 7,
+          "assists": 8,
+          "rating": 4.1,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "黄鑫",
+          "account": "菩提树下的回眸、",
+          "team": "魏巍队",
+          "champion": "发条魔灵",
+          "kills": 3,
+          "deaths": 3,
+          "assists": 10,
+          "rating": 9.5,
+          "mvp": false,
+          "position": "中单"
+        }
+      ],
+      "screenshot": {
+        "time": "00:03",
+        "duration_minutes": 35,
+        "type": "未知",
+        "headline": "28/18",
+        "teams": {
+          "月文队": {
+            "kills": 28,
+            "deaths": 18,
+            "assists": 57,
+            "gold": "69.27k",
+            "objectives": [
+              8,
+              1,
+              2,
+              4
+            ]
+          },
+          "魏巍队": {
+            "kills": 18,
+            "deaths": 28,
+            "assists": 40,
+            "gold": "61.97k",
+            "objectives": [
+              2,
+              0,
+              0,
+              1
+            ]
+          }
+        },
+        "players": [
+          {
+            "account": "小科比肘妈妈#26637",
+            "display_name": "小科比肘妈妈#26637",
+            "gold": "14.87k",
+            "damage": "35.6k",
+            "rating": "10.4",
+            "mvp": false
+          },
+          {
+            "account": "婉莹酱的可爱真伤",
+            "display_name": "婉莹酱的可爱真伤#46...",
+            "gold": "14.43k",
+            "damage": "21.6k",
+            "rating": "6.6",
+            "mvp": false
+          },
+          {
+            "account": "貌似有杀气#21730",
+            "display_name": "貌似有杀气#21730",
+            "gold": "17.98k",
+            "damage": "25.1k",
+            "rating": "13.7",
+            "mvp": true
+          },
+          {
+            "account": "西郊比克王#53115",
+            "display_name": "西郊比克王#53115",
+            "gold": "12.34k",
+            "damage": "20.6k",
+            "rating": "8.1",
+            "mvp": false
+          },
+          {
+            "account": "武汉洛文#60325",
+            "display_name": "武汉洛文#60325",
+            "gold": "9.65k",
+            "damage": "6.4k",
+            "rating": "7.7",
+            "mvp": false
+          },
+          {
+            "account": "阳光开朗大男孩#32617",
+            "display_name": "阳光开朗大男孩#32617",
+            "gold": "11.48k",
+            "damage": "17.2k",
+            "rating": "5.9",
+            "mvp": false
+          },
+          {
+            "account": "、 念一支花开#44866",
+            "display_name": "、 念一支花开#44866",
+            "gold": "11.59k",
+            "damage": "21.8k",
+            "rating": "7.4",
+            "mvp": false
+          },
+          {
+            "account": "Nevermore0#65760",
+            "display_name": "Nevermore0#65760",
+            "gold": "17.31k",
+            "damage": "40.6k",
+            "rating": "11.5",
+            "mvp": true
+          },
+          {
+            "account": "VerRelic#92222",
+            "display_name": "VerRelic#92222",
+            "gold": "9.01k",
+            "damage": "10.1k",
+            "rating": "4.1",
+            "mvp": false
+          },
+          {
+            "account": "菩提树下的回眸、",
+            "display_name": "菩提树下的回眸、 #53...",
+            "gold": "12.58k",
+            "damage": "31.5k",
+            "rating": "9.5",
+            "mvp": false
+          }
+        ]
+      }
+    }
+  ]
+}

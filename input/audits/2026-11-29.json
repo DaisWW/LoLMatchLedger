@@ -1,0 +1,173 @@
+{
+  "audited_on": "2026-11-30",
+  "scope": {
+    "series_id": "2026-11-29",
+    "games": 4,
+    "players": 11,
+    "performances": 40,
+    "originals": 4
+  },
+  "user_request": "11.29 - 200",
+  "interpretation": {
+    "date": "2026-11-29",
+    "format": "BO5",
+    "format_basis": "按截图顺序录入 4 局，魏巍队先取三胜。",
+    "team_name_basis": "按固定账号沿用月文队和魏巍队的命名。第 1、2 局月文队在上半区，第 3、4 局魏巍队在上半区。",
+    "teams": {
+      "月文队": [
+        "唐伟",
+        "月文",
+        "表弟",
+        "陈飞",
+        "黄鑫"
+      ],
+      "魏巍队": [
+        "世聪",
+        "叶集",
+        "小白",
+        "新展",
+        "波波",
+        "魏巍"
+      ]
+    },
+    "winner": "魏巍队",
+    "opponent": "月文队",
+    "score": "3:1",
+    "winner_reward": "200.00",
+    "recipients": [
+      "波波",
+      "世聪",
+      "魏巍",
+      "小白",
+      "新展",
+      "叶集"
+    ],
+    "total_reward": "1200.00",
+    "substitution": "魏巍队小白打第 1、3 局，叶集打第 2、4 局，其余四人打满四局，六人各登记 200 元。"
+  },
+  "user_confirmations": [],
+  "method": "按原图逐行核对账号、英雄头像、胜负、K/D/A、经济、伤害、评分和 MVP/SVP 标记。结合本地英雄图谱、Riot Data Dragon 16.23.1 中文资料、惩戒、辅助任务装备、中路任务鞋和同队阵容判断分路。按画面顺序保留四项队伍目标计数。",
+  "games": [
+    {
+      "game_number": 1,
+      "screenshot_date": "2026-11-29",
+      "time": "21:33",
+      "duration_minutes": 37,
+      "winner": "月文队",
+      "mvp": "表弟",
+      "svp": "新展",
+      "position_basis": {
+        "月文队": "唐伟的艾克带惩戒，陈飞的布里茨有星界据守，黄鑫的玛尔扎哈穿灵能使之靴。表弟的亚托克斯走上，月文的卡蜜尔走下。",
+        "魏巍队": "小白的努努和威朗普带惩戒，世聪的拉克丝有星界据守，波波的永恩穿带链碾碎者。魏巍的卡莎出射手装走下，新展的奥拉夫走上。"
+      },
+      "team_gold_minus_player_display_sum_k": {
+        "魏巍队": "0.01"
+      },
+      "source": "screenshots/2026-11-29/game-1-9f76d15e77c2f9d994f789178498f6a0e9f416b65c884ed72ccf04709c5f7eeb.png",
+      "sha256": "9f76d15e77c2f9d994f789178498f6a0e9f416b65c884ed72ccf04709c5f7eeb"
+    },
+    {
+      "game_number": 2,
+      "screenshot_date": "2026-11-29",
+      "time": "22:19",
+      "duration_minutes": 36,
+      "winner": "魏巍队",
+      "mvp": "新展",
+      "svp": "唐伟",
+      "position_basis": {
+        "月文队": "唐伟的纳亚菲利带惩戒，陈飞的蕾欧娜有星界据守，黄鑫的辛德拉穿灵能使之靴。表弟的亚恒走上，月文的约里克走下。",
+        "魏巍队": "叶集的莉莉娅带惩戒，世聪的斯维因有辅助任务装备，波波的彗穿中路任务鞋。魏巍的芸阿娜出射手装走下，新展的菲奥娜走上。"
+      },
+      "team_gold_minus_player_display_sum_k": {
+        "月文队": "-0.01"
+      },
+      "source": "screenshots/2026-11-29/game-2-10bb83a3d5c866603944ad80cd8378672f6ea52399286ff6f3682e2ae0e73c41.png",
+      "sha256": "10bb83a3d5c866603944ad80cd8378672f6ea52399286ff6f3682e2ae0e73c41"
+    },
+    {
+      "game_number": 3,
+      "screenshot_date": "2026-11-29",
+      "time": "23:09",
+      "duration_minutes": 29,
+      "winner": "魏巍队",
+      "mvp": "波波",
+      "svp": "唐伟",
+      "position_basis": {
+        "月文队": "唐伟的扎克带惩戒，陈飞的牛头有星界据守，黄鑫的维迦穿带链碾碎者。表弟的孙悟空走上，月文的吉格斯走下。",
+        "魏巍队": "小白的黛安娜带惩戒，世聪的锤石有星界据守，波波的泽拉斯穿中路任务鞋。魏巍的凯特琳出暴击装走下，新展的杰斯走上。"
+      },
+      "team_gold_minus_player_display_sum_k": {},
+      "source": "screenshots/2026-11-29/game-3-b7617d3bd7be4bf52190f1f758f3695f2417b0941fbc960580fef3fd53e42db6.png",
+      "sha256": "b7617d3bd7be4bf52190f1f758f3695f2417b0941fbc960580fef3fd53e42db6"
+    },
+    {
+      "game_number": 4,
+      "screenshot_date": "2026-11-29",
+      "time": "23:46",
+      "duration_minutes": 29,
+      "winner": "魏巍队",
+      "mvp": "新展",
+      "svp": "黄鑫",
+      "position_basis": {
+        "月文队": "唐伟的奇亚娜带惩戒，陈飞的萨勒芬妮有辅助任务装备，黄鑫的弗拉基米尔穿灵能使之靴。表弟的内瑟斯走上，月文的维克兹走下。",
+        "魏巍队": "叶集的魔腾带惩戒，世聪的璐璐有星界据守，波波的阿卡丽穿灵能使之靴。魏巍的希维尔出射手装走下，新展的科加斯走上。"
+      },
+      "team_gold_minus_player_display_sum_k": {},
+      "source": "screenshots/2026-11-29/game-4-3484aeb1c04d2a0cddb9c61ca5113dc3a5b2cd0df1a4aa11d8bbca3cce8069e4.png",
+      "sha256": "3484aeb1c04d2a0cddb9c61ca5113dc3a5b2cd0df1a4aa11d8bbca3cce8069e4"
+    }
+  ],
+  "pending_positions": [],
+  "limitations": [
+    "黄鑫、波波使用已经登记的截断账号别名，显示名保留原图省略号。",
+    "分路为截图推断。位置依据按局记录。队伍经济与个人显示值加总相差 0.01k 时保留原图显示值。"
+  ],
+  "formal_json": "input/records/2026-11-29.json",
+  "local_saved": true,
+  "validation": {
+    "status": "verified",
+    "archive_hashes_match": true,
+    "formal_json_matches_context": true,
+    "team_kda_matches_screenshot": true,
+    "positions_with_value": 40,
+    "rewards": 6,
+    "total_reward": "1200.00",
+    "repeat_preview_unchanged": true,
+    "entry_preview": "output/2026-11-29/entry-preview.json",
+    "entry_receipt": "output/2026-11-29/entry-receipt.json",
+    "repeat_preview": "output/2026-11-29/repeat-preview.json"
+  },
+  "publication": {
+    "status": "success",
+    "published_at": "2026-11-30T10:47:30+08:00",
+    "command": "sync",
+    "exit_code": 0,
+    "receipt_file": "output/2026-11-29/sync-receipt.json",
+    "receipt": {
+      "ok": true,
+      "synced": true,
+      "file_id": "DBvLlfXzQoOz",
+      "rows": {
+        "个人统计": 27,
+        "比赛记录": 48,
+        "小局明细": 48,
+        "人员名单": 27
+      }
+    },
+    "sync_state_complete": true
+  },
+  "remote_readback": {
+    "status": "verified",
+    "checked_at": "2026-11-30T10:51:52+08:00",
+    "match_rows": {
+      "比赛记录": 1,
+      "小局明细": 1
+    },
+    "match_image_cells": 4,
+    "cells_matched": 1302,
+    "mismatch_count": 0,
+    "report": "output/2026-11-29/tencent-readback-result.json",
+    "image_basis": "腾讯接口读回对应单元格的 image_url，确认图片存在。"
+  },
+  "status": "verified"
+}

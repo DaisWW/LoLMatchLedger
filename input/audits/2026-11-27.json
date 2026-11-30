@@ -1,0 +1,203 @@
+{
+  "audited_on": "2026-11-30",
+  "scope": {
+    "series_id": "2026-11-27",
+    "games": 5,
+    "players": 10,
+    "performances": 50,
+    "originals": 5
+  },
+  "user_request": "11.27 - 200",
+  "interpretation": {
+    "date": "2026-11-27",
+    "format": "BO5",
+    "format_basis": "按截图顺序录入 5 局，月文队先取三胜。",
+    "team_name_basis": "按同场固定账号阵容沿用月文队和魏巍队的命名。第 1、2、5 局月文队在上半区，第 3、4 局魏巍队在上半区。",
+    "teams": {
+      "月文队": [
+        "唐伟",
+        "新展",
+        "月文",
+        "波波",
+        "陈飞"
+      ],
+      "魏巍队": [
+        "叶集",
+        "名宇",
+        "表弟",
+        "魏巍",
+        "黄鑫"
+      ]
+    },
+    "winner": "月文队",
+    "opponent": "魏巍队",
+    "score": "3:2",
+    "winner_reward": "200.00",
+    "recipients": [
+      "波波",
+      "陈飞",
+      "唐伟",
+      "新展",
+      "月文"
+    ],
+    "total_reward": "1000.00"
+  },
+  "user_confirmations": [
+    {
+      "question": "五局截图里的「婉莹酱的可爱真伤#46…」对应哪位选手？",
+      "user_answer": "波波",
+      "account_alias": "婉莹酱的可爱真伤",
+      "applied_to_games": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "method": "按原图逐行核对账号、英雄头像、胜负、K/D/A、经济、伤害、评分和 MVP/SVP 标记。结合本地英雄图谱、Riot Data Dragon 16.23.1 中文资料、惩戒、辅助任务装备、中路任务鞋和同队阵容判断分路。按画面顺序保留四项队伍目标计数。",
+  "games": [
+    {
+      "game_number": 1,
+      "screenshot_date": "2026-11-27",
+      "time": "21:19",
+      "duration_minutes": 40,
+      "winner": "月文队",
+      "mvp": "新展",
+      "svp": "魏巍",
+      "position_basis": {
+        "月文队": "唐伟的艾克带惩戒，陈飞的牛头有辅助装，月文的辛德拉穿灵能使之靴。波波的伊泽瑞尔带屏障并出射手装，新展的亚恒带传送走上。",
+        "魏巍队": "叶集的凯隐带惩戒，名宇的诺提勒斯有星界据守，黄鑫的泽拉斯穿灵能使之靴。魏巍的芸阿娜出射手装，表弟的盖伦走上。"
+      },
+      "team_gold_minus_player_display_sum_k": {
+        "魏巍队": "0.01"
+      },
+      "source": "screenshots/2026-11-27/game-1-e6b98b491ee9a4090d1587d9c19063840b71579586ee4ac33866b88d7b0d5399.png",
+      "sha256": "e6b98b491ee9a4090d1587d9c19063840b71579586ee4ac33866b88d7b0d5399"
+    },
+    {
+      "game_number": 2,
+      "screenshot_date": "2026-11-27",
+      "time": "22:11",
+      "duration_minutes": 27,
+      "winner": "魏巍队",
+      "mvp": "表弟",
+      "svp": "波波",
+      "position_basis": {
+        "月文队": "唐伟的孙悟空带惩戒，陈飞的锤石有辅助装，月文的维迦穿灵能使之靴。波波的凯特琳带屏障并出暴击装，新展的莫德凯撒走上。",
+        "魏巍队": "叶集的嘉文四世带惩戒，名宇的布隆有星界据守，黄鑫的玛尔扎哈穿灵能使之靴。魏巍的崔丝塔娜带屏障并出射手装，表弟的亚托克斯走上。"
+      },
+      "team_gold_minus_player_display_sum_k": {},
+      "source": "screenshots/2026-11-27/game-2-6c70ee0921f493519f21d6073ab24ac42b12f9570546d2cce039e92292e5c26d.png",
+      "sha256": "6c70ee0921f493519f21d6073ab24ac42b12f9570546d2cce039e92292e5c26d"
+    },
+    {
+      "game_number": 3,
+      "screenshot_date": "2026-11-27",
+      "time": "22:48",
+      "duration_minutes": 29,
+      "winner": "魏巍队",
+      "mvp": "叶集",
+      "svp": "唐伟",
+      "position_basis": {
+        "月文队": "唐伟的塞拉斯带惩戒，陈飞的布里茨有星界据守，月文的加里奥穿装甲战靴。波波的烬出暴击装走下，新展的奎桑提走上。",
+        "魏巍队": "叶集的魔腾带惩戒，名宇的蕾欧娜有星界据守，黄鑫的黛安娜穿带链碾碎者。魏巍的卡莎出射手装走下，表弟的沃利贝尔走上。"
+      },
+      "team_gold_minus_player_display_sum_k": {
+        "魏巍队": "0.01"
+      },
+      "source": "screenshots/2026-11-27/game-3-4a6fb8ac9a86b5c1c471784d3718bd9ef203505b437f0b11f3ae41e691b39806.png",
+      "sha256": "4a6fb8ac9a86b5c1c471784d3718bd9ef203505b437f0b11f3ae41e691b39806"
+    },
+    {
+      "game_number": 4,
+      "screenshot_date": "2026-11-27",
+      "time": "23:29",
+      "duration_minutes": 21,
+      "winner": "月文队",
+      "mvp": "唐伟",
+      "svp": "魏巍",
+      "position_basis": {
+        "月文队": "唐伟的莉莉娅带惩戒，陈飞的萨勒芬妮有星界据守，月文的约里克穿带链碾碎者。对照双人线装备和剩余阵容，新展的内瑟斯走上，波波的劫走下。",
+        "魏巍队": "叶集的贝蕾亚带惩戒，名宇的芮尔有星界据守，黄鑫的维克托穿灵能使之靴。魏巍的库奇带屏障并出射手装，表弟的墨菲特带传送走上。"
+      },
+      "team_gold_minus_player_display_sum_k": {
+        "魏巍队": "-0.01"
+      },
+      "source": "screenshots/2026-11-27/game-4-542a2e0c36ca277ce2c3c63f4492d9059b81d8a3eaf4f16db0f64f414aa96e42.png",
+      "sha256": "542a2e0c36ca277ce2c3c63f4492d9059b81d8a3eaf4f16db0f64f414aa96e42"
+    },
+    {
+      "game_number": 5,
+      "screenshot_date": "2026-11-28",
+      "time": "00:03",
+      "duration_minutes": 35,
+      "winner": "月文队",
+      "mvp": "唐伟",
+      "svp": "魏巍",
+      "position_basis": {
+        "月文队": "唐伟的科加斯带惩戒，陈飞的璐璐有辅助任务装备，月文的俄洛伊穿带链碾碎者。波波的亚索出暴击装走下，新展的兰博走上。",
+        "魏巍队": "叶集的拉莫斯带惩戒，名宇的茂凯有星界据守，黄鑫的奥莉安娜穿灵能使之靴。魏巍的金克丝出暴击装走下，表弟的瑟提走上。"
+      },
+      "team_gold_minus_player_display_sum_k": {},
+      "source": "screenshots/2026-11-27/game-5-2f2b19ecc6d5a0aa3fc25e369502421e071cd16bda65268c5759980e8c0cbef0.png",
+      "sha256": "2f2b19ecc6d5a0aa3fc25e369502421e071cd16bda65268c5759980e8c0cbef0"
+    }
+  ],
+  "pending_positions": [],
+  "limitations": [
+    "末局截图日期为 11-28 00:03，按开赛日归入 11 月 27 日。",
+    "波波账号只显示到 #46，按用户确认登记昵称别名，编号保留截图可见部分。",
+    "黄鑫使用已登记的截断账号别名，显示名保留原图省略号。",
+    "分路为截图推断。位置依据按局记录。队伍经济与个人显示值加总相差 0.01k 时保留原图显示值。"
+  ],
+  "formal_json": "input/records/2026-11-27.json",
+  "local_saved": true,
+  "validation": {
+    "status": "verified",
+    "archive_hashes_match": true,
+    "formal_json_matches_context": true,
+    "team_kda_matches_screenshot": true,
+    "positions_with_value": 50,
+    "rewards": 5,
+    "total_reward": "1000.00",
+    "repeat_preview_unchanged": true,
+    "entry_preview": "output/2026-11-27/entry-preview.json",
+    "entry_receipt": "output/2026-11-27/entry-receipt.json",
+    "repeat_preview": "output/2026-11-27/repeat-preview.json"
+  },
+  "publication": {
+    "status": "success",
+    "published_at": "2026-11-30T10:47:30+08:00",
+    "command": "sync",
+    "exit_code": 0,
+    "receipt_file": "output/2026-11-29/sync-receipt.json",
+    "receipt": {
+      "ok": true,
+      "synced": true,
+      "file_id": "DBvLlfXzQoOz",
+      "rows": {
+        "个人统计": 27,
+        "比赛记录": 48,
+        "小局明细": 48,
+        "人员名单": 27
+      }
+    },
+    "sync_state_complete": true
+  },
+  "remote_readback": {
+    "status": "verified",
+    "checked_at": "2026-11-30T10:51:52+08:00",
+    "match_rows": {
+      "比赛记录": 3,
+      "小局明细": 3
+    },
+    "match_image_cells": 5,
+    "cells_matched": 1302,
+    "mismatch_count": 0,
+    "report": "output/2026-11-29/tencent-readback-result.json",
+    "image_basis": "腾讯接口读回对应单元格的 image_url，确认图片存在。"
+  },
+  "status": "verified"
+}
