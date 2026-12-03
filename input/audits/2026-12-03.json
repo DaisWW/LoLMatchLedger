@@ -1,0 +1,159 @@
+{
+  "date": "2026-12-03",
+  "request": "11.3-100",
+  "formal_json": "input/records/2026-12-03.json",
+  "user_confirmations": [
+    {
+      "field": "比赛日期",
+      "quote": "是12.3 打错了",
+      "confirmed": "2026-12-03"
+    }
+  ],
+  "date_basis": "三张原图均显示 12-03。用户确认原消息中的 11.3 为笔误，按 2026-12-03 新增一场。",
+  "format_basis": "同一组十人按开局时间连打三局，黄鑫队获三胜，按 BO5 登记。",
+  "participant_basis": "按已登记账号对应真人，三局阵容固定。波波、黄鑫和金言用已登记昵称别名，显示名保留原图的截断。",
+  "series": {
+    "format": "BO5",
+    "teams": {
+      "月文队": [
+        "唐伟",
+        "月文",
+        "波波",
+        "陈飞",
+        "魏巍"
+      ],
+      "黄鑫队": [
+        "名宇",
+        "小白",
+        "新展",
+        "金言",
+        "黄鑫"
+      ]
+    },
+    "winner": "黄鑫队",
+    "opponent": "月文队",
+    "score": "3:0"
+  },
+  "rewards": {
+    "per_person": "100.00",
+    "recipients": [
+      "黄鑫",
+      "金言",
+      "名宇",
+      "小白",
+      "新展"
+    ],
+    "total": "500.00"
+  },
+  "games": [
+    {
+      "game_number": 1,
+      "source": "screenshots/2026-12-03/game-1-8800b9d8762e6f450d9352120c8c6f84e0fb9629d6096bcd6e29e6ba1904100c.png",
+      "time": "21:49",
+      "position_basis": {
+        "月文队": "唐伟的艾克带惩戒，陈飞的布隆有摩天雪橇，波波的亚索有炮铜胫甲。月文的俄洛伊穿铁板靴走上，魏巍的卡莎出射手装走下。",
+        "黄鑫队": "小白的黛安娜带惩戒，名宇的诺提勒斯有星界据守，金言的加里奥有装甲战靴。新展的安蓓萨走上，黄鑫的凯特琳走下。"
+      },
+      "mvp": "黄鑫",
+      "svp": "唐伟",
+      "sha256": "8800b9d8762e6f450d9352120c8c6f84e0fb9629d6096bcd6e29e6ba1904100c",
+      "duration_minutes": 35,
+      "winner": "黄鑫队"
+    },
+    {
+      "game_number": 2,
+      "source": "screenshots/2026-12-03/game-2-e6e4a32aaedb057357e169251cb1da95839b4297a1919f50a27afeec0ccde97a.png",
+      "time": "22:34",
+      "position_basis": {
+        "月文队": "唐伟的莉莉娅带惩戒，陈飞的阿利斯塔有星界据守，波波的永恩有炮铜胫甲。月文的潘森带点燃、穿铁板靴走上，魏巍的崔丝塔娜走下。",
+        "黄鑫队": "小白的李青带惩戒，名宇的锤石有星界据守，金言的维迦有猩红明朗。新展的纳尔走上，黄鑫的希维尔出射手装走下。"
+      },
+      "mvp": "新展",
+      "svp": "唐伟",
+      "sha256": "e6e4a32aaedb057357e169251cb1da95839b4297a1919f50a27afeec0ccde97a",
+      "duration_minutes": 30,
+      "winner": "黄鑫队"
+    },
+    {
+      "game_number": 3,
+      "source": "screenshots/2026-12-03/game-3-e74fc74d6c0984428ceb9aa7943f7471635e172cc204c3e9132d9105307a1267.png",
+      "time": "23:17",
+      "position_basis": {
+        "月文队": "唐伟的扎克带惩戒，陈飞的萨勒芬妮有扎兹沙克的溃口，波波的泽拉斯有猩红明朗。月文的雷克顿穿铁板靴走上，魏巍的芸阿娜出射手装走下。",
+        "黄鑫队": "小白的泰隆带惩戒，名宇的蕾欧娜有星界据守，金言的拉克丝有灵能使之靴。新展的不落魔锋穿水银之靴走上，黄鑫的烬出射手装走下。"
+      },
+      "mvp": "黄鑫",
+      "svp": "魏巍",
+      "sha256": "e74fc74d6c0984428ceb9aa7943f7471635e172cc204c3e9132d9105307a1267",
+      "duration_minutes": 24,
+      "winner": "黄鑫队"
+    }
+  ],
+  "pending_accounts": [],
+  "pending_positions": [],
+  "limitations": [
+    "第 2 局的胜方与败方各有 23 次击杀，胜负按原图的胜方和败方标志。黄鑫队总经济显示 61.56k，五名队员的显示数合计 61.55k，分别保留原值。"
+  ],
+  "local_saved": true,
+  "validation": {
+    "status": "verified",
+    "archive_hashes_match": true,
+    "formal_json_matches_context": true,
+    "team_kda_matches_screenshot": true,
+    "positions_with_value": 30,
+    "individual_stat_deltas_match": true,
+    "unrelated_records_unchanged": true,
+    "entry_preview": "output/2026-12-03/entry-preview.json",
+    "repeat_preview": "output/2026-12-03/repeat-preview.json",
+    "repeat_preview_unchanged": true
+  },
+  "publication": {
+    "status": "success",
+    "command": "entry --sync",
+    "exit_code": 0,
+    "receipt": {
+      "synced": true,
+      "file_id": "DBvLlfXzQoOz",
+      "rows": {
+        "个人统计": 27,
+        "比赛记录": 52,
+        "小局明细": 52,
+        "人员名单": 27
+      }
+    },
+    "receipt_at": "2026-12-03T16:32:19.074354+00:00",
+    "receipt_file": "output/2026-12-03/entry-receipt.json",
+    "sync_state_complete": true
+  },
+  "remote_readback": {
+    "status": "verified",
+    "checked_at": "2026-12-03T16:35:09.437938+00:00",
+    "cells_matched": 1358,
+    "by_sheet": {
+      "个人统计": 560,
+      "比赛记录": 424,
+      "小局明细": 318,
+      "人员名单": 56
+    },
+    "image_cells": {
+      "个人统计": 0,
+      "比赛记录": 0,
+      "小局明细": 203,
+      "人员名单": 0
+    },
+    "match_rows": {
+      "比赛记录": 1,
+      "小局明细": 1
+    },
+    "match_image_cells": 3,
+    "match_game_columns": [
+      1,
+      2,
+      3
+    ],
+    "mismatch_count": 0,
+    "image_basis": "按局号核查腾讯返回的 image_url，本地以 SHA-256 核对附件和归档原图。",
+    "report": "output/2026-12-03/tencent-readback-result.json"
+  },
+  "status": "verified"
+}
