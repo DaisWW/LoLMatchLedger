@@ -1,0 +1,180 @@
+{
+  "date": "2026-12-05",
+  "series_id": "2026-12-05",
+  "request": "12.5-200",
+  "formal_json": "input/records/2026-12-05.json",
+  "date_and_team_basis": "用户的两组 12 月 5 日截图分别录入。第一场从 21:23 至 22:49 开局，按首局阵容中的月文、余武命名。第 2、3 局胜方居上。",
+  "format_basis": "按固定队伍统计逐局胜方，余武队取得三胜，按 BO5 登记。",
+  "participant_basis": "逐局比对双方账号，三局各队五人固定。现有金言实名下新增经用户确认的完整账号秃头王工#44528，原有 ZERO小女子有礼了#79738 继续展示。",
+  "user_confirmations": [
+    {
+      "field": "游戏账号归属",
+      "account": "秃头王工#44528",
+      "quote": "金言",
+      "previous_game_ids": [
+        "ZERO小女子有礼了#79738"
+      ],
+      "game_ids": [
+        "ZERO小女子有礼了#79738",
+        "秃头王工#44528"
+      ]
+    },
+    {
+      "field": "第 2 局位置",
+      "quote": "金言中单，陈翔下路",
+      "champions": {
+        "金言": "炽炎雏龙",
+        "陈翔": "爆破鬼才"
+      }
+    }
+  ],
+  "series": {
+    "format": "BO5",
+    "teams": {
+      "月文队": [
+        "月文",
+        "蔡刚",
+        "豪哥",
+        "陈飞",
+        "马凯"
+      ],
+      "余武队": [
+        "余武",
+        "小白",
+        "王硕",
+        "金言",
+        "陈翔"
+      ]
+    },
+    "winner": "余武队",
+    "opponent": "月文队",
+    "score": "3:0"
+  },
+  "rewards": {
+    "per_person": "200.00",
+    "recipients": [
+      "余武",
+      "小白",
+      "王硕",
+      "金言",
+      "陈翔"
+    ],
+    "total": "1000.00"
+  },
+  "games": [
+    {
+      "game_number": 1,
+      "source": "screenshots/2026-12-05/game-1-8d7a2eeed709cfb0bfdc5b7bca302f3c9b6425a34d9cb231e94021adc8010e75.png",
+      "sha256": "8d7a2eeed709cfb0bfdc5b7bca302f3c9b6425a34d9cb231e94021adc8010e75",
+      "screenshot_date": "2026-12-05",
+      "time": "21:23",
+      "duration_minutes": 29,
+      "winner": "余武队",
+      "mvp": "金言",
+      "svp": "蔡刚",
+      "position_basis": {
+        "月文队": "陈飞的贝蕾亚带惩戒，月文的卡蜜尔持星界据守。马凯的劫有猩红明朗，豪哥的德莱厄斯带疾跑走上，蔡刚的泽拉斯承担下路输出。",
+        "余武队": "王硕的塔莉垭带惩戒，小白的乐芙兰持星界据守。金言的内瑟斯有装甲战靴，余武的慎出日炎、心之钢走上，陈翔的拉克丝承担下路输出。"
+      }
+    },
+    {
+      "game_number": 2,
+      "source": "screenshots/2026-12-05/game-2-19657f31ebe5f43c0584675fdd2f046f6d199600ce3adcc44ac24fd35c1f1eb9.png",
+      "sha256": "19657f31ebe5f43c0584675fdd2f046f6d199600ce3adcc44ac24fd35c1f1eb9",
+      "screenshot_date": "2026-12-05",
+      "time": "22:03",
+      "duration_minutes": 33,
+      "winner": "余武队",
+      "mvp": "金言",
+      "svp": "陈飞",
+      "position_basis": {
+        "月文队": "陈飞的黛安娜带惩戒，豪哥的塔姆持星界据守。马凯的玛尔扎哈有猩红明朗，蔡刚的希维尔带屏障，月文的瑟提出铁板靴走上。",
+        "余武队": "王硕的雷克塞带惩戒，余武的诺提勒斯持星界据守，小白的雷克顿带点燃走上。金言的斯莫德走中，陈翔的吉格斯走下，两处由用户确认。"
+      }
+    },
+    {
+      "game_number": 3,
+      "source": "screenshots/2026-12-05/game-3-1c39450c130683f88b330705eca3446d35e6f416c1aa2c378e3b1f5a5fac52b9.png",
+      "sha256": "1c39450c130683f88b330705eca3446d35e6f416c1aa2c378e3b1f5a5fac52b9",
+      "screenshot_date": "2026-12-05",
+      "time": "22:49",
+      "duration_minutes": 22,
+      "winner": "余武队",
+      "mvp": "小白",
+      "svp": "陈飞",
+      "position_basis": {
+        "月文队": "陈飞的安蓓萨带惩戒，豪哥的莫德凯撒持星界据守。马凯的加里奥有不朽之路，月文的贾克斯带点燃、出三相和铁板靴走上，蔡刚的辛德拉走下。",
+        "余武队": "王硕的魔腾带惩戒，余武的斯维因持星界据守。金言的伊泽瑞尔有带链碾碎者，小白的永恩仅出普通狂战士胫甲走上，陈翔的维克兹走下。"
+      }
+    }
+  ],
+  "pending_accounts": [],
+  "pending_positions": [],
+  "limitations": [
+    "第 3 局顶部击杀为 38/5。胜方行显示 38/6/42，败方行显示 5/38/3，双方个人 K/D/A 分别加总与各自队伍栏一致。"
+  ],
+  "local_saved": true,
+  "validation": {
+    "status": "verified",
+    "archive_hashes_match": true,
+    "formal_json_matches_context": true,
+    "team_kda_matches_screenshot": true,
+    "positions_with_value": 30,
+    "individual_stat_deltas_match": true,
+    "unrelated_records_unchanged": true,
+    "entry_preview": "output/2026-12-05/entry-preview.json",
+    "local_receipt": "output/2026-12-05/entry-receipt.json",
+    "repeat_preview": "output/2026-12-05/repeat-preview.json",
+    "repeat_preview_unchanged": true
+  },
+  "publication": {
+    "status": "success",
+    "command": "entry --sync",
+    "published_with": "2026-12-05-2",
+    "included_series": [
+      "2026-12-04",
+      "2026-12-05",
+      "2026-12-05-2"
+    ],
+    "exit_code": 0,
+    "receipt": {
+      "synced": true,
+      "file_id": "DBvLlfXzQoOz",
+      "rows": {
+        "个人统计": 27,
+        "比赛记录": 55,
+        "小局明细": 55,
+        "人员名单": 27
+      }
+    },
+    "receipt_at": "2026-12-06T11:39:13.155121+00:00",
+    "receipt_file": "output/2026-12-05-2/entry-receipt.json",
+    "sync_state_complete": true
+  },
+  "remote_readback": {
+    "status": "verified",
+    "checked_at": "2026-12-06T11:40:42.181014+00:00",
+    "cells_matched": 1400,
+    "by_sheet": {
+      "个人统计": 560,
+      "比赛记录": 448,
+      "小局明细": 336,
+      "人员名单": 56
+    },
+    "match_label": "2026-12-05\n第1场",
+    "match_rows": {
+      "比赛记录": 2,
+      "小局明细": 2
+    },
+    "match_image_cells": 3,
+    "match_game_columns": [
+      1,
+      2,
+      3
+    ],
+    "mismatch_count": 0,
+    "image_basis": "本地按 SHA-256 对照附件和归档。腾讯图片单元格按行列与非空 image_url 核对。",
+    "report": "output/2026-12-05/tencent-readback-batch.json"
+  },
+  "status": "verified"
+}

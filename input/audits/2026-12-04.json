@@ -1,0 +1,176 @@
+{
+  "date": "2026-12-04",
+  "series_id": "2026-12-04",
+  "request": "12.4-200",
+  "formal_json": "input/records/2026-12-04.json",
+  "date_and_team_basis": "四张原图当晚依次开局。按首局阵容中的月文、黄鑫沿用固定队名。第 2 局两队在画面中交换上下位置。",
+  "format_basis": "按固定队伍统计逐局胜方，黄鑫队取得三胜，按 BO5 登记。",
+  "participant_basis": "逐局比对双方五个账号。月文队第 1、2 局为月文、表弟、陈飞、余武、蔡刚。第 3 局豪哥顶替余武，第 4 局余武回场、蔡刚休息。黄鑫队四局五人相同。",
+  "user_confirmations": [],
+  "series": {
+    "format": "BO5",
+    "teams": {
+      "月文队": [
+        "余武",
+        "月文",
+        "蔡刚",
+        "表弟",
+        "豪哥",
+        "陈飞"
+      ],
+      "黄鑫队": [
+        "余文",
+        "名宇",
+        "学艺",
+        "王硕",
+        "黄鑫"
+      ]
+    },
+    "winner": "黄鑫队",
+    "opponent": "月文队",
+    "score": "3:1"
+  },
+  "rewards": {
+    "per_person": "200.00",
+    "recipients": [
+      "余文",
+      "名宇",
+      "学艺",
+      "王硕",
+      "黄鑫"
+    ],
+    "total": "1000.00"
+  },
+  "games": [
+    {
+      "game_number": 1,
+      "source": "screenshots/2026-12-04/game-1-6bcb004feb43374089e6b0e8b831b91d810e3bf0123066e45be0c029ee058d1c.png",
+      "sha256": "6bcb004feb43374089e6b0e8b831b91d810e3bf0123066e45be0c029ee058d1c",
+      "screenshot_date": "2026-12-04",
+      "time": "21:25",
+      "duration_minutes": 24,
+      "winner": "黄鑫队",
+      "mvp": "黄鑫",
+      "svp": "陈飞",
+      "position_basis": {
+        "月文队": "蔡刚的阿利斯塔持星界据守，陈飞的孙悟空带惩戒。月文的辛德拉有灵能使之靴，余武的沃利贝尔以多兰之盾和抗性装走上，表弟的韦鲁斯带屏障走下。",
+        "黄鑫队": "学艺的诺提勒斯持星界据守，王硕的塔莉垭带惩戒。黄鑫的黛安娜有灵能使之靴，余文的莫德凯撒出铁板靴走上，名宇的厄运小姐出无尽之刃走下。"
+      }
+    },
+    {
+      "game_number": 2,
+      "source": "screenshots/2026-12-04/game-2-113547b31b6dfba03cbbbb2127d28f696ee5d1aa37346de73d77da7ee8467b23.png",
+      "sha256": "113547b31b6dfba03cbbbb2127d28f696ee5d1aa37346de73d77da7ee8467b23",
+      "screenshot_date": "2026-12-04",
+      "time": "21:58",
+      "duration_minutes": 29,
+      "winner": "月文队",
+      "mvp": "表弟",
+      "svp": "王硕",
+      "position_basis": {
+        "月文队": "蔡刚的蕾欧娜持星界据守，陈飞的艾克带惩戒。月文的艾瑞莉娅有带链碾碎者，表弟的卡莉丝塔有屏障和飓风，余武的莫德凯撒出荆棘之甲走上。",
+        "黄鑫队": "王硕的雷克塞带惩戒，学艺的诺提勒斯持星界据守。黄鑫的奥瑞利安·索尔有装甲战靴，名宇的伊泽瑞尔出魔宗走下，余文的沃利贝尔走上。"
+      }
+    },
+    {
+      "game_number": 3,
+      "source": "screenshots/2026-12-04/game-3-7411279bbdacc67ffaf6441a8ff0bb3f94bf5154822c6cd345223b936eb8e288.png",
+      "sha256": "7411279bbdacc67ffaf6441a8ff0bb3f94bf5154822c6cd345223b936eb8e288",
+      "screenshot_date": "2026-12-04",
+      "time": "22:46",
+      "duration_minutes": 28,
+      "winner": "黄鑫队",
+      "mvp": "黄鑫",
+      "svp": "豪哥",
+      "position_basis": {
+        "月文队": "陈飞的艾克带惩戒，蔡刚的蕾欧娜持星界据守。月文的潘森有带链碾碎者，表弟的卡莉丝塔带屏障，豪哥的贾克斯带点燃走上。",
+        "黄鑫队": "王硕的塔莉垭带惩戒，学艺的诺提勒斯持星界据守。黄鑫的弗拉基米尔有灵能使之靴，名宇的希维尔带屏障出无尽，余文的莫德凯撒走上。"
+      }
+    },
+    {
+      "game_number": 4,
+      "source": "screenshots/2026-12-04/game-4-f881ada3be9d2fb898309bf8f862969c72f377b43a0c1a4247eab686283de339.png",
+      "sha256": "f881ada3be9d2fb898309bf8f862969c72f377b43a0c1a4247eab686283de339",
+      "screenshot_date": "2026-12-04",
+      "time": "23:24",
+      "duration_minutes": 35,
+      "winner": "黄鑫队",
+      "mvp": "名宇",
+      "svp": "表弟",
+      "position_basis": {
+        "月文队": "陈飞的艾克带惩戒，余武的诺提勒斯持星界据守。月文的永恩有炮铜胫甲，豪哥的德莱厄斯带疾跑走上，表弟的韦鲁斯带屏障走下。",
+        "黄鑫队": "王硕的雷克塞带惩戒，学艺的阿利斯塔持星界据守。黄鑫的劫有猩红明朗，名宇的艾希出飓风、无尽走下，余文的莫德凯撒走上。"
+      }
+    }
+  ],
+  "pending_accounts": [],
+  "pending_positions": [],
+  "limitations": [
+    "截图中黄鑫的账号尾号截断，按已登记的昵称归属。余文与余武使用账本中的 Daydream、Sharonu 别名，原图显示名另存。"
+  ],
+  "local_saved": true,
+  "validation": {
+    "status": "verified",
+    "archive_hashes_match": true,
+    "formal_json_matches_context": true,
+    "team_kda_matches_screenshot": true,
+    "positions_with_value": 40,
+    "individual_stat_deltas_match": true,
+    "unrelated_records_unchanged": true,
+    "entry_preview": "output/2026-12-04/entry-preview.json",
+    "local_receipt": "output/2026-12-04/entry-receipt.json",
+    "repeat_preview": "output/2026-12-04/repeat-preview.json",
+    "repeat_preview_unchanged": true
+  },
+  "publication": {
+    "status": "success",
+    "command": "entry --sync",
+    "published_with": "2026-12-05-2",
+    "included_series": [
+      "2026-12-04",
+      "2026-12-05",
+      "2026-12-05-2"
+    ],
+    "exit_code": 0,
+    "receipt": {
+      "synced": true,
+      "file_id": "DBvLlfXzQoOz",
+      "rows": {
+        "个人统计": 27,
+        "比赛记录": 55,
+        "小局明细": 55,
+        "人员名单": 27
+      }
+    },
+    "receipt_at": "2026-12-06T11:39:13.155121+00:00",
+    "receipt_file": "output/2026-12-05-2/entry-receipt.json",
+    "sync_state_complete": true
+  },
+  "remote_readback": {
+    "status": "verified",
+    "checked_at": "2026-12-06T11:40:42.181014+00:00",
+    "cells_matched": 1400,
+    "by_sheet": {
+      "个人统计": 560,
+      "比赛记录": 448,
+      "小局明细": 336,
+      "人员名单": 56
+    },
+    "match_label": "2026-12-04",
+    "match_rows": {
+      "比赛记录": 3,
+      "小局明细": 3
+    },
+    "match_image_cells": 4,
+    "match_game_columns": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "mismatch_count": 0,
+    "image_basis": "本地按 SHA-256 对照附件和归档。腾讯图片单元格按行列与非空 image_url 核对。",
+    "report": "output/2026-12-05/tencent-readback-batch.json"
+  },
+  "status": "verified"
+}

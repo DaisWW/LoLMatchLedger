@@ -1,0 +1,740 @@
+{
+  "series": {
+    "id": "2026-12-05",
+    "date": "2026-12-05",
+    "format": "BO5",
+    "teams": [
+      "月文队",
+      "余武队"
+    ]
+  },
+  "winner_reward": "200.00",
+  "games": [
+    {
+      "series_id": "2026-12-05",
+      "game_number": 1,
+      "winner": "余武队",
+      "source": "screenshots/2026-12-05/game-1-8d7a2eeed709cfb0bfdc5b7bca302f3c9b6425a34d9cb231e94021adc8010e75.png",
+      "players": [
+        {
+          "name": "豪哥",
+          "account": "胡球抢#50705",
+          "team": "月文队",
+          "champion": "诺克萨斯之手",
+          "position": "上单",
+          "kills": 3,
+          "deaths": 7,
+          "assists": 3,
+          "rating": 6.1,
+          "mvp": false
+        },
+        {
+          "name": "陈飞",
+          "account": "武汉洛文#60325",
+          "team": "月文队",
+          "champion": "狂厄蔷薇",
+          "position": "打野",
+          "kills": 2,
+          "deaths": 10,
+          "assists": 2,
+          "rating": 5,
+          "mvp": false
+        },
+        {
+          "name": "月文",
+          "account": "西郊比克王#53115",
+          "team": "月文队",
+          "champion": "青钢影",
+          "position": "辅助",
+          "kills": 1,
+          "deaths": 10,
+          "assists": 4,
+          "rating": 3,
+          "mvp": false
+        },
+        {
+          "name": "马凯",
+          "account": "留下幸福的泪水#63927",
+          "team": "月文队",
+          "champion": "影流之主",
+          "position": "中单",
+          "kills": 2,
+          "deaths": 8,
+          "assists": 3,
+          "rating": 4.8,
+          "mvp": false
+        },
+        {
+          "name": "蔡刚",
+          "account": "Chivo#86756",
+          "team": "月文队",
+          "champion": "远古巫灵",
+          "position": "下路",
+          "kills": 7,
+          "deaths": 3,
+          "assists": 3,
+          "rating": 8.8,
+          "mvp": true
+        },
+        {
+          "name": "王硕",
+          "account": "已婚男孩RTG#38770",
+          "team": "余武队",
+          "champion": "岩雀",
+          "position": "打野",
+          "kills": 7,
+          "deaths": 1,
+          "assists": 14,
+          "rating": 13.2,
+          "mvp": false
+        },
+        {
+          "name": "小白",
+          "account": "峡谷努努王#53846",
+          "team": "余武队",
+          "champion": "诡术妖姬",
+          "position": "辅助",
+          "kills": 7,
+          "deaths": 4,
+          "assists": 14,
+          "rating": 9.2,
+          "mvp": false
+        },
+        {
+          "name": "金言",
+          "account": "秃头王工#44528",
+          "team": "余武队",
+          "champion": "沙漠死神",
+          "position": "中单",
+          "kills": 15,
+          "deaths": 1,
+          "assists": 10,
+          "rating": 15.4,
+          "mvp": true
+        },
+        {
+          "name": "陈翔",
+          "account": "打你了怎么着#33028",
+          "team": "余武队",
+          "champion": "光辉女郎",
+          "position": "下路",
+          "kills": 1,
+          "deaths": 5,
+          "assists": 12,
+          "rating": 4.8,
+          "mvp": false
+        },
+        {
+          "name": "余武",
+          "account": "Sharonu",
+          "team": "余武队",
+          "champion": "暮光之眼",
+          "position": "上单",
+          "kills": 8,
+          "deaths": 4,
+          "assists": 17,
+          "rating": 9.7,
+          "mvp": false
+        }
+      ],
+      "screenshot": {
+        "time": "21:23",
+        "duration_minutes": 29,
+        "type": "未知",
+        "headline": "15/38",
+        "teams": {
+          "月文队": {
+            "kills": 15,
+            "deaths": 38,
+            "assists": 15,
+            "gold": "49.05k",
+            "objectives": [
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "余武队": {
+            "kills": 38,
+            "deaths": 15,
+            "assists": 67,
+            "gold": "61.85k",
+            "objectives": [
+              9,
+              2,
+              2,
+              4
+            ]
+          }
+        },
+        "players": [
+          {
+            "account": "胡球抢#50705",
+            "display_name": "胡球抢#50705",
+            "gold": "10.31k",
+            "damage": "12.0k",
+            "rating": "6.1",
+            "mvp": false
+          },
+          {
+            "account": "武汉洛文#60325",
+            "display_name": "武汉洛文#60325",
+            "gold": "10.47k",
+            "damage": "10.9k",
+            "rating": "5.0",
+            "mvp": false
+          },
+          {
+            "account": "西郊比克王#53115",
+            "display_name": "西郊比克王#53115",
+            "gold": "6.73k",
+            "damage": "6.8k",
+            "rating": "3.0",
+            "mvp": false
+          },
+          {
+            "account": "留下幸福的泪水#63927",
+            "display_name": "留下幸福的泪水#63927",
+            "gold": "9.90k",
+            "damage": "11.6k",
+            "rating": "4.8",
+            "mvp": false
+          },
+          {
+            "account": "Chivo#86756",
+            "display_name": "Chivo#86756",
+            "gold": "11.65k",
+            "damage": "20.2k",
+            "rating": "8.8",
+            "mvp": true
+          },
+          {
+            "account": "已婚男孩RTG#38770",
+            "display_name": "已婚男孩RTG#38770",
+            "gold": "14.33k",
+            "damage": "17.3k",
+            "rating": "13.2",
+            "mvp": false
+          },
+          {
+            "account": "峡谷努努王#53846",
+            "display_name": "峡谷努努王#53846",
+            "gold": "12.67k",
+            "damage": "15.4k",
+            "rating": "9.2",
+            "mvp": false
+          },
+          {
+            "account": "秃头王工#44528",
+            "display_name": "秃头王工#44528",
+            "gold": "15.20k",
+            "damage": "29.3k",
+            "rating": "15.4",
+            "mvp": true
+          },
+          {
+            "account": "打你了怎么着#33028",
+            "display_name": "打你了怎么着#33028",
+            "gold": "8.92k",
+            "damage": "10.6k",
+            "rating": "4.8",
+            "mvp": false
+          },
+          {
+            "account": "Sharonu",
+            "display_name": "Sharonu丶 #30442",
+            "gold": "10.74k",
+            "damage": "24.0k",
+            "rating": "9.7",
+            "mvp": false
+          }
+        ]
+      }
+    },
+    {
+      "series_id": "2026-12-05",
+      "game_number": 2,
+      "winner": "余武队",
+      "source": "screenshots/2026-12-05/game-2-19657f31ebe5f43c0584675fdd2f046f6d199600ce3adcc44ac24fd35c1f1eb9.png",
+      "players": [
+        {
+          "name": "金言",
+          "account": "秃头王工#44528",
+          "team": "余武队",
+          "champion": "炽炎雏龙",
+          "position": "中单",
+          "kills": 11,
+          "deaths": 3,
+          "assists": 10,
+          "rating": 13.1,
+          "mvp": true
+        },
+        {
+          "name": "陈翔",
+          "account": "打你了怎么着#33028",
+          "team": "余武队",
+          "champion": "爆破鬼才",
+          "position": "下路",
+          "kills": 1,
+          "deaths": 5,
+          "assists": 12,
+          "rating": 6.9,
+          "mvp": false
+        },
+        {
+          "name": "小白",
+          "account": "峡谷努努王#53846",
+          "team": "余武队",
+          "champion": "荒漠屠夫",
+          "position": "上单",
+          "kills": 10,
+          "deaths": 6,
+          "assists": 10,
+          "rating": 13.1,
+          "mvp": false
+        },
+        {
+          "name": "王硕",
+          "account": "已婚男孩RTG#38770",
+          "team": "余武队",
+          "champion": "虚空遁地兽",
+          "position": "打野",
+          "kills": 7,
+          "deaths": 7,
+          "assists": 12,
+          "rating": 8.5,
+          "mvp": false
+        },
+        {
+          "name": "余武",
+          "account": "Sharonu",
+          "team": "余武队",
+          "champion": "深海泰坦",
+          "position": "辅助",
+          "kills": 0,
+          "deaths": 5,
+          "assists": 13,
+          "rating": 4.9,
+          "mvp": false
+        },
+        {
+          "name": "马凯",
+          "account": "留下幸福的泪水#63927",
+          "team": "月文队",
+          "champion": "虚空先知",
+          "position": "中单",
+          "kills": 2,
+          "deaths": 8,
+          "assists": 16,
+          "rating": 6.2,
+          "mvp": false
+        },
+        {
+          "name": "豪哥",
+          "account": "胡球抢#50705",
+          "team": "月文队",
+          "champion": "河流之王",
+          "position": "辅助",
+          "kills": 3,
+          "deaths": 6,
+          "assists": 9,
+          "rating": 5.7,
+          "mvp": false
+        },
+        {
+          "name": "蔡刚",
+          "account": "Chivo#86756",
+          "team": "月文队",
+          "champion": "战争女神",
+          "position": "下路",
+          "kills": 2,
+          "deaths": 3,
+          "assists": 15,
+          "rating": 9,
+          "mvp": false
+        },
+        {
+          "name": "陈飞",
+          "account": "武汉洛文#60325",
+          "team": "月文队",
+          "champion": "皎月女神",
+          "position": "打野",
+          "kills": 12,
+          "deaths": 6,
+          "assists": 9,
+          "rating": 10.9,
+          "mvp": true
+        },
+        {
+          "name": "月文",
+          "account": "西郊比克王#53115",
+          "team": "月文队",
+          "champion": "腕豪",
+          "position": "上单",
+          "kills": 7,
+          "deaths": 6,
+          "assists": 4,
+          "rating": 9.1,
+          "mvp": false
+        }
+      ],
+      "screenshot": {
+        "time": "22:03",
+        "duration_minutes": 33,
+        "type": "未知",
+        "headline": "29/26",
+        "teams": {
+          "余武队": {
+            "kills": 29,
+            "deaths": 26,
+            "assists": 57,
+            "gold": "67.25k",
+            "objectives": [
+              8,
+              1,
+              1,
+              3
+            ]
+          },
+          "月文队": {
+            "kills": 26,
+            "deaths": 29,
+            "assists": 53,
+            "gold": "60.22k",
+            "objectives": [
+              2,
+              0,
+              0,
+              1
+            ]
+          }
+        },
+        "players": [
+          {
+            "account": "秃头王工#44528",
+            "display_name": "秃头王工#44528",
+            "gold": "15.53k",
+            "damage": "43.2k",
+            "rating": "13.1",
+            "mvp": true
+          },
+          {
+            "account": "打你了怎么着#33028",
+            "display_name": "打你了怎么着#33028",
+            "gold": "11.78k",
+            "damage": "28.4k",
+            "rating": "6.9",
+            "mvp": false
+          },
+          {
+            "account": "峡谷努努王#53846",
+            "display_name": "峡谷努努王#53846",
+            "gold": "17.56k",
+            "damage": "44.8k",
+            "rating": "13.1",
+            "mvp": false
+          },
+          {
+            "account": "已婚男孩RTG#38770",
+            "display_name": "已婚男孩RTG#38770",
+            "gold": "13.52k",
+            "damage": "19.1k",
+            "rating": "8.5",
+            "mvp": false
+          },
+          {
+            "account": "Sharonu",
+            "display_name": "Sharonu丶 #30442",
+            "gold": "8.86k",
+            "damage": "8.3k",
+            "rating": "4.9",
+            "mvp": false
+          },
+          {
+            "account": "留下幸福的泪水#63927",
+            "display_name": "留下幸福的泪水#63927",
+            "gold": "11.15k",
+            "damage": "26.8k",
+            "rating": "6.2",
+            "mvp": false
+          },
+          {
+            "account": "胡球抢#50705",
+            "display_name": "胡球抢#50705",
+            "gold": "8.46k",
+            "damage": "11.7k",
+            "rating": "5.7",
+            "mvp": false
+          },
+          {
+            "account": "Chivo#86756",
+            "display_name": "Chivo#86756",
+            "gold": "12.96k",
+            "damage": "17.5k",
+            "rating": "9.0",
+            "mvp": false
+          },
+          {
+            "account": "武汉洛文#60325",
+            "display_name": "武汉洛文#60325",
+            "gold": "15.54k",
+            "damage": "30.1k",
+            "rating": "10.9",
+            "mvp": true
+          },
+          {
+            "account": "西郊比克王#53115",
+            "display_name": "西郊比克王#53115",
+            "gold": "12.10k",
+            "damage": "30.2k",
+            "rating": "9.1",
+            "mvp": false
+          }
+        ]
+      }
+    },
+    {
+      "series_id": "2026-12-05",
+      "game_number": 3,
+      "winner": "余武队",
+      "source": "screenshots/2026-12-05/game-3-1c39450c130683f88b330705eca3446d35e6f416c1aa2c378e3b1f5a5fac52b9.png",
+      "players": [
+        {
+          "name": "小白",
+          "account": "峡谷努努王#53846",
+          "team": "余武队",
+          "champion": "封魔剑魂",
+          "position": "上单",
+          "kills": 13,
+          "deaths": 1,
+          "assists": 5,
+          "rating": 13.7,
+          "mvp": true
+        },
+        {
+          "name": "王硕",
+          "account": "已婚男孩RTG#38770",
+          "team": "余武队",
+          "champion": "永恒梦魇",
+          "position": "打野",
+          "kills": 7,
+          "deaths": 0,
+          "assists": 10,
+          "rating": 11.5,
+          "mvp": false
+        },
+        {
+          "name": "陈翔",
+          "account": "打你了怎么着#33028",
+          "team": "余武队",
+          "champion": "虚空之眼",
+          "position": "下路",
+          "kills": 6,
+          "deaths": 3,
+          "assists": 8,
+          "rating": 8.3,
+          "mvp": false
+        },
+        {
+          "name": "金言",
+          "account": "秃头王工#44528",
+          "team": "余武队",
+          "champion": "探险家",
+          "position": "中单",
+          "kills": 8,
+          "deaths": 1,
+          "assists": 8,
+          "rating": 9.9,
+          "mvp": false
+        },
+        {
+          "name": "余武",
+          "account": "Sharonu",
+          "team": "余武队",
+          "champion": "诺克萨斯统领",
+          "position": "辅助",
+          "kills": 4,
+          "deaths": 1,
+          "assists": 11,
+          "rating": 8.2,
+          "mvp": false
+        },
+        {
+          "name": "豪哥",
+          "account": "胡球抢#50705",
+          "team": "月文队",
+          "champion": "铁铠冥魂",
+          "position": "辅助",
+          "kills": 0,
+          "deaths": 9,
+          "assists": 1,
+          "rating": 3,
+          "mvp": false
+        },
+        {
+          "name": "月文",
+          "account": "西郊比克王#53115",
+          "team": "月文队",
+          "champion": "武器大师",
+          "position": "上单",
+          "kills": 1,
+          "deaths": 9,
+          "assists": 0,
+          "rating": 4,
+          "mvp": false
+        },
+        {
+          "name": "马凯",
+          "account": "留下幸福的泪水#63927",
+          "team": "月文队",
+          "champion": "正义巨像",
+          "position": "中单",
+          "kills": 2,
+          "deaths": 7,
+          "assists": 0,
+          "rating": 5.2,
+          "mvp": false
+        },
+        {
+          "name": "蔡刚",
+          "account": "Chivo#86756",
+          "team": "月文队",
+          "champion": "暗黑元首",
+          "position": "下路",
+          "kills": 2,
+          "deaths": 8,
+          "assists": 0,
+          "rating": 4.8,
+          "mvp": false
+        },
+        {
+          "name": "陈飞",
+          "account": "武汉洛文#60325",
+          "team": "月文队",
+          "champion": "铁血狼母",
+          "position": "打野",
+          "kills": 0,
+          "deaths": 5,
+          "assists": 2,
+          "rating": 6.8,
+          "mvp": true
+        }
+      ],
+      "screenshot": {
+        "time": "22:49",
+        "duration_minutes": 22,
+        "type": "未知",
+        "headline": "38/5",
+        "teams": {
+          "余武队": {
+            "kills": 38,
+            "deaths": 6,
+            "assists": 42,
+            "gold": "50.39k",
+            "objectives": [
+              11,
+              3,
+              0,
+              3
+            ]
+          },
+          "月文队": {
+            "kills": 5,
+            "deaths": 38,
+            "assists": 3,
+            "gold": "30.56k",
+            "objectives": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "players": [
+          {
+            "account": "峡谷努努王#53846",
+            "display_name": "峡谷努努王#53846",
+            "gold": "11.76k",
+            "damage": "23.5k",
+            "rating": "13.7",
+            "mvp": true
+          },
+          {
+            "account": "已婚男孩RTG#38770",
+            "display_name": "已婚男孩RTG#38770",
+            "gold": "10.76k",
+            "damage": "10.1k",
+            "rating": "11.5",
+            "mvp": false
+          },
+          {
+            "account": "打你了怎么着#33028",
+            "display_name": "打你了怎么着#33028",
+            "gold": "9.73k",
+            "damage": "14.2k",
+            "rating": "8.3",
+            "mvp": false
+          },
+          {
+            "account": "秃头王工#44528",
+            "display_name": "秃头王工#44528",
+            "gold": "10.46k",
+            "damage": "18.6k",
+            "rating": "9.9",
+            "mvp": false
+          },
+          {
+            "account": "Sharonu",
+            "display_name": "Sharonu丶 #30442",
+            "gold": "7.68k",
+            "damage": "12.5k",
+            "rating": "8.2",
+            "mvp": false
+          },
+          {
+            "account": "胡球抢#50705",
+            "display_name": "胡球抢#50705",
+            "gold": "4.39k",
+            "damage": "3.4k",
+            "rating": "3.0",
+            "mvp": false
+          },
+          {
+            "account": "西郊比克王#53115",
+            "display_name": "西郊比克王#53115",
+            "gold": "5.74k",
+            "damage": "11.0k",
+            "rating": "4.0",
+            "mvp": false
+          },
+          {
+            "account": "留下幸福的泪水#63927",
+            "display_name": "留下幸福的泪水#63927",
+            "gold": "6.74k",
+            "damage": "5.5k",
+            "rating": "5.2",
+            "mvp": false
+          },
+          {
+            "account": "Chivo#86756",
+            "display_name": "Chivo#86756",
+            "gold": "6.74k",
+            "damage": "8.7k",
+            "rating": "4.8",
+            "mvp": false
+          },
+          {
+            "account": "武汉洛文#60325",
+            "display_name": "武汉洛文#60325",
+            "gold": "6.95k",
+            "damage": "4.6k",
+            "rating": "6.8",
+            "mvp": true
+          }
+        ]
+      }
+    }
+  ]
+}
