@@ -1,0 +1,186 @@
+{
+  "date": "2026-12-06",
+  "series_id": "2026-12-06",
+  "request": "12.6-200",
+  "formal_json": "input/records/2026-12-06.json",
+  "date_and_team_basis": "五张原图的开局日期均为 12 月 6 日，时间依次从 21:15 到 23:54。根据首局参赛人，沿用账本已有的月文队、魏巍队队名。",
+  "format_basis": "两支固定队伍打满五局，月文队赢下第 2、3、5 局，魏巍队赢下第 1、4 局。",
+  "participant_basis": "逐图核对双方各五个账号，五局阵容固定。黄鑫、波波的账号在截图中截断，使用账本已登记的昵称别名匹配，截图数据保留可见的 #53...、#99...。第 4 局小白的账号后缀部分被浮层遮挡，另四局可见同一完整账号。",
+  "user_confirmations": [],
+  "series": {
+    "format": "BO5",
+    "teams": {
+      "月文队": [
+        "唐伟",
+        "月文",
+        "波波",
+        "陈飞",
+        "黄鑫"
+      ],
+      "魏巍队": [
+        "名宇",
+        "小白",
+        "王硕",
+        "表弟",
+        "魏巍"
+      ]
+    },
+    "winner": "月文队",
+    "opponent": "魏巍队",
+    "score": "3:2"
+  },
+  "rewards": {
+    "per_person": "200.00",
+    "recipients": [
+      "波波",
+      "陈飞",
+      "黄鑫",
+      "唐伟",
+      "月文"
+    ],
+    "total": "1000.00"
+  },
+  "games": [
+    {
+      "game_number": 1,
+      "source": "screenshots/2026-12-06/game-1-2421452ad59839d1737e71a68bb342d5d7c64115e2da88698e24b71f2223bd98.png",
+      "sha256": "2421452ad59839d1737e71a68bb342d5d7c64115e2da88698e24b71f2223bd98",
+      "screenshot_date": "2026-12-06",
+      "time": "21:15",
+      "duration_minutes": 34,
+      "winner": "魏巍队",
+      "mvp": "魏巍",
+      "svp": "波波",
+      "position_basis": {
+        "月文队": "唐伟的婕拉带惩戒，陈飞的诺提勒斯持摩天雪橇。黄鑫的奥瑞利安·索尔有装甲战靴，月文的沃利贝尔出振奋盔甲走上，波波的亚索出破败王者之刃和不朽盾弓走下。",
+        "魏巍队": "王硕的塔莉垭带惩戒，名宇的锤石持星界据守。表弟的亚托克斯有带链碾碎者，小白的莫德凯撒出铁板靴、荆棘之甲走上，魏巍的芸阿娜出卢安娜的飓风、无尽之刃走下。"
+      }
+    },
+    {
+      "game_number": 2,
+      "source": "screenshots/2026-12-06/game-2-126487d7a5df16331530c47a6210be150be0ae104a6f3a3a14dbcca7fef71f29.png",
+      "sha256": "126487d7a5df16331530c47a6210be150be0ae104a6f3a3a14dbcca7fef71f29",
+      "screenshot_date": "2026-12-06",
+      "time": "21:57",
+      "duration_minutes": 31,
+      "winner": "月文队",
+      "mvp": "波波",
+      "svp": "小白",
+      "position_basis": {
+        "月文队": "唐伟的艾克带惩戒，陈飞的蕾欧娜持星界据守。黄鑫的黛安娜有装甲战靴，月文的俄洛伊出多兰之盾、铁板靴走上，波波的劫持多兰之盔并出穿甲装走下。",
+        "魏巍队": "王硕的雷克塞带惩戒，名宇的阿利斯塔持星界据守。表弟的德莱厄斯有带链碾碎者，小白的瑟提出多兰之盾、铁板靴走上，魏巍的崔丝塔娜出收集者、无尽之刃走下。"
+      }
+    },
+    {
+      "game_number": 3,
+      "source": "screenshots/2026-12-06/game-3-b63536900eb8abd776ce3e29da75814f96c5690deec3e69492a446754372e0b2.png",
+      "sha256": "b63536900eb8abd776ce3e29da75814f96c5690deec3e69492a446754372e0b2",
+      "screenshot_date": "2026-12-06",
+      "time": "22:36",
+      "duration_minutes": 26,
+      "winner": "月文队",
+      "mvp": "唐伟",
+      "svp": "魏巍",
+      "position_basis": {
+        "月文队": "唐伟的塞拉斯带惩戒，陈飞的芮尔持星界据守。黄鑫的永恩有炮铜胫甲，月文的雷克顿持多兰之刃、出铁板靴走上，波波的斯维因带疾跑、出冰杖走下。",
+        "魏巍队": "王硕的特朗德尔带惩戒，名宇的布隆持星界据守。表弟的菲兹有灵能使之靴，小白的潘森带点燃、出星蚀和黑色切割者走上，魏巍的卡莎持多兰之弓走下。"
+      }
+    },
+    {
+      "game_number": 4,
+      "source": "screenshots/2026-12-06/game-4-ed5e7c742598a63158453e0b5a226a5e0ead02d3183f403ff37374228769ca21.png",
+      "sha256": "ed5e7c742598a63158453e0b5a226a5e0ead02d3183f403ff37374228769ca21",
+      "screenshot_date": "2026-12-06",
+      "time": "23:17",
+      "duration_minutes": 28,
+      "winner": "魏巍队",
+      "mvp": "王硕",
+      "svp": "波波",
+      "position_basis": {
+        "月文队": "唐伟的赫卡里姆带疾跑和惩戒，陈飞的洛持星界据守。黄鑫的弗拉基米尔有灵能使之靴，月文的不落魔锋出多兰之盾、三相之力走上，波波的伊泽瑞尔出三相之力、朔极之矛走下。",
+        "魏巍队": "王硕的魔腾带惩戒，名宇的烈娜塔持星界据守。表弟的安蓓萨有带链碾碎者，小白的墨菲特出棘刺背心和冰霜之心走上，魏巍的凯特琳持多兰之弓、出收集者走下。"
+      }
+    },
+    {
+      "game_number": 5,
+      "source": "screenshots/2026-12-06/game-5-88b46210923a99caaf7a937021a1dd19b15166edef7d6ab628715af15f10de73.png",
+      "sha256": "88b46210923a99caaf7a937021a1dd19b15166edef7d6ab628715af15f10de73",
+      "screenshot_date": "2026-12-06",
+      "time": "23:54",
+      "duration_minutes": 27,
+      "winner": "月文队",
+      "mvp": "月文",
+      "svp": "魏巍",
+      "position_basis": {
+        "月文队": "唐伟的孙悟空带惩戒，陈飞的布里茨持星界据守。黄鑫的维迦有装甲战靴，月文的盖伦带点燃、出挺进破坏者和狂战士胫甲走上，波波的烬出无尽之刃、收集者走下。",
+        "魏巍队": "王硕的赵信带惩戒，名宇的加里奥持摩天雪橇。表弟的泰达米尔有炮铜胫甲，小白的内瑟斯带疾跑、出冰脉护手走上，魏巍的霞持多兰之弓、出育恩塔尔荒野箭走下。"
+      }
+    }
+  ],
+  "recognition_basis": "逐局核对头像、胜败栏和 MVP/SVP 标记，按召唤师技能、辅助装备、中路任务鞋及双方其余出装判断分路。第 4 局月文的不落魔锋头像与扎亨的参考图和 12 月 3 日第 3 局的同一头像相符。",
+  "pending_accounts": [],
+  "pending_positions": [],
+  "limitations": [
+    "原图没有逐人标出分路，五局位置依各局技能、装备和阵容判断。"
+  ],
+  "local_saved": true,
+  "validation": {
+    "status": "verified",
+    "archive_hashes_match": true,
+    "formal_json_matches_context": true,
+    "team_kda_matches_screenshot": true,
+    "positions_with_value": 50,
+    "individual_stat_deltas_match": true,
+    "unrelated_players_and_series_unchanged": true,
+    "entry_preview": "output/2026-12-06/entry-preview.json",
+    "local_receipt": "output/2026-12-06/entry-receipt.json",
+    "repeat_preview": "output/2026-12-06/repeat-preview.json",
+    "repeat_preview_unchanged": true
+  },
+  "publication": {
+    "status": "success",
+    "command": "entry --sync",
+    "exit_code": 0,
+    "receipt": {
+      "synced": true,
+      "file_id": "DBvLlfXzQoOz",
+      "rows": {
+        "个人统计": 27,
+        "比赛记录": 56,
+        "小局明细": 56,
+        "人员名单": 27
+      }
+    },
+    "receipt_at": "2026-12-06T16:34:36.8825787Z",
+    "receipt_file": "output/2026-12-06/entry-receipt.json",
+    "sync_state_complete": true
+  },
+  "remote_readback": {
+    "status": "verified",
+    "checked_at": "2026-12-07T00:35:00.286002+08:00",
+    "cells_matched": 1414,
+    "by_sheet": {
+      "个人统计": 560,
+      "比赛记录": 456,
+      "小局明细": 342,
+      "人员名单": 56
+    },
+    "match_label": "2026-12-06",
+    "match_rows": {
+      "比赛记录": 1,
+      "小局明细": 1
+    },
+    "match_image_cells": 5,
+    "match_game_columns": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "mismatch_count": 0,
+    "image_basis": "本地已比对五张附件和归档的 SHA-256。腾讯读回逐格核对图片所在行列及非空 image_url。",
+    "report": "output/2026-12-06/tencent-readback.json"
+  },
+  "status": "verified"
+}
