@@ -1,0 +1,826 @@
+{
+  "audited_on": "2026-11-27",
+  "scope": {
+    "series_id": "2026-11-26",
+    "games": 4,
+    "players": 11,
+    "performances": 40,
+    "originals": 4
+  },
+  "user_request": "11.26 -100",
+  "interpretation": {
+    "date": "2026-11-26",
+    "date_basis": "用户指定 11.26，四张原图顶部时间均为 11-26。",
+    "format": "BO5",
+    "format_basis": "四局结束，月文队 3 胜、魏巍队 1 胜，满足五局三胜。",
+    "team_name_basis": "按完整账号逐局归属固定队伍，不按截图上下半区定义队伍。月文、唐伟、新展及同队替补组成月文队；波波、黄鑫、表弟、名宇、魏巍组成魏巍队。",
+    "teams": {
+      "月文队": [
+        "月文",
+        "唐伟",
+        "小白",
+        "新展",
+        "小豪",
+        "陈飞"
+      ],
+      "魏巍队": [
+        "波波",
+        "黄鑫",
+        "表弟",
+        "名宇",
+        "魏巍"
+      ]
+    },
+    "winner": "月文队",
+    "score": "3:1",
+    "winner_reward": "100.00",
+    "recipients": [
+      "月文",
+      "唐伟",
+      "小白",
+      "新展",
+      "小豪",
+      "陈飞"
+    ],
+    "total_reward": "600.00",
+    "roster_basis": [
+      "第1局月文队由月文、唐伟、小白、新展、陈飞出场。",
+      "第2局上下名单换边，底部五人为月文、唐伟、小白、新展、小豪，顶部五人为魏巍队。",
+      "第3与第4局月文队均由月文、唐伟、新展、小豪、陈飞出场；魏巍队均由波波、黄鑫、表弟、名宇、魏巍出场。"
+    ]
+  },
+  "method": "逐张原图核对每行游戏账号、英雄头像、K/D/A、经济、伤害、评分和 MVP/SVP 标签。以游戏账号与账本映射区分固定队伍；依原图时间顺序编号。分路未由截图明确标示，输入 position 保持 null。时间、比赛时长、顶部击杀比分、队伍经济、目标计数及个人展示值均按截图保存。",
+  "originals": [
+    {
+      "game": 1,
+      "source": "screenshots/2026-11-26/game-1-0f6aa79da802add3fe80a2c1571ae4c18ff2a07902d8062c88318347b97d7967.png",
+      "sha256": "0f6aa79da802add3fe80a2c1571ae4c18ff2a07902d8062c88318347b97d7967"
+    },
+    {
+      "game": 2,
+      "source": "screenshots/2026-11-26/game-2-b2e2419dcea89187eba38cfaf820affd6a6cd69b3828d898164122aa1827ca24.png",
+      "sha256": "b2e2419dcea89187eba38cfaf820affd6a6cd69b3828d898164122aa1827ca24"
+    },
+    {
+      "game": 3,
+      "source": "screenshots/2026-11-26/game-3-2aa892f049218eeeeff3174da9fb09c67eb28dd1bade5c0e583144e35e9aa670.png",
+      "sha256": "2aa892f049218eeeeff3174da9fb09c67eb28dd1bade5c0e583144e35e9aa670"
+    },
+    {
+      "game": 4,
+      "source": "screenshots/2026-11-26/game-4-c94065c2897a477cf824d5029be672db22562fe21828a135042ba0004675dbf2.png",
+      "sha256": "c94065c2897a477cf824d5029be672db22562fe21828a135042ba0004675dbf2"
+    }
+  ],
+  "games": [
+    {
+      "game_number": 1,
+      "time": "21:22",
+      "duration_minutes": 26,
+      "top_team": "月文队",
+      "score": "25/6",
+      "winner": "月文队",
+      "mvp": "新展",
+      "svp": "魏巍",
+      "players": [
+        {
+          "name": "月文",
+          "account": "西郊比克王#53115",
+          "team": "月文队",
+          "champion": "暗黑元首",
+          "kda": [
+            2,
+            0,
+            7
+          ],
+          "gold": "9.00k",
+          "damage": "10.4k",
+          "rating": "8.0",
+          "mvp_mark": false
+        },
+        {
+          "name": "唐伟",
+          "account": "貌似有杀气#21730",
+          "team": "月文队",
+          "champion": "时间刺客",
+          "kda": [
+            7,
+            3,
+            10
+          ],
+          "gold": "12.17k",
+          "damage": "14.8k",
+          "rating": "10.3",
+          "mvp_mark": false
+        },
+        {
+          "name": "小白",
+          "account": "峡谷努努王#53846",
+          "team": "月文队",
+          "champion": "赏金猎人",
+          "kda": [
+            9,
+            1,
+            6
+          ],
+          "gold": "14.57k",
+          "damage": "21.0k",
+          "rating": "12.9",
+          "mvp_mark": false
+        },
+        {
+          "name": "新展",
+          "account": "小科比肘妈妈#26637",
+          "team": "月文队",
+          "champion": "铁铠冥魂",
+          "kda": [
+            7,
+            0,
+            5
+          ],
+          "gold": "12.48k",
+          "damage": "20.2k",
+          "rating": "13.2",
+          "mvp_mark": true
+        },
+        {
+          "name": "陈飞",
+          "account": "武汉洛文#60325",
+          "team": "月文队",
+          "champion": "兽灵行者",
+          "kda": [
+            0,
+            2,
+            16
+          ],
+          "gold": "7.23k",
+          "damage": "4.9k",
+          "rating": "6.4",
+          "mvp_mark": false
+        },
+        {
+          "name": "波波",
+          "account": "小蜜疯提莫爽爽粉",
+          "team": "魏巍队",
+          "champion": "离群之刺",
+          "kda": [
+            2,
+            3,
+            1
+          ],
+          "gold": "8.44k",
+          "damage": "12.9k",
+          "rating": "7.9",
+          "mvp_mark": false
+        },
+        {
+          "name": "黄鑫",
+          "account": "菩提树下的回眸、",
+          "team": "魏巍队",
+          "champion": "皎月女神",
+          "kda": [
+            2,
+            6,
+            3
+          ],
+          "gold": "9.42k",
+          "damage": "12.0k",
+          "rating": "7.6",
+          "mvp_mark": false
+        },
+        {
+          "name": "魏巍",
+          "account": "Nevermore0#65760",
+          "team": "魏巍队",
+          "champion": "麦林炮手",
+          "kda": [
+            0,
+            3,
+            3
+          ],
+          "gold": "9.75k",
+          "damage": "9.8k",
+          "rating": "8.5",
+          "mvp_mark": true
+        },
+        {
+          "name": "表弟",
+          "account": "、 念一支花开#44866",
+          "team": "魏巍队",
+          "champion": "暗裔剑魔",
+          "kda": [
+            2,
+            8,
+            0
+          ],
+          "gold": "7.61k",
+          "damage": "13.5k",
+          "rating": "4.4",
+          "mvp_mark": false
+        },
+        {
+          "name": "名宇",
+          "account": "VerRelic#92222",
+          "team": "魏巍队",
+          "champion": "深海泰坦",
+          "kda": [
+            0,
+            5,
+            4
+          ],
+          "gold": "5.85k",
+          "damage": "2.8k",
+          "rating": "4.4",
+          "mvp_mark": false
+        }
+      ]
+    },
+    {
+      "game_number": 2,
+      "time": "22:14",
+      "duration_minutes": 32,
+      "top_team": "魏巍队",
+      "score": "29/12",
+      "winner": "魏巍队",
+      "mvp": "黄鑫",
+      "svp": "小豪",
+      "players": [
+        {
+          "name": "波波",
+          "account": "小蜜疯提莫爽爽粉",
+          "team": "魏巍队",
+          "champion": "潮汐海灵",
+          "kda": [
+            11,
+            5,
+            10
+          ],
+          "gold": "14.29k",
+          "damage": "25.4k",
+          "rating": "11.0",
+          "mvp_mark": false
+        },
+        {
+          "name": "名宇",
+          "account": "VerRelic#92222",
+          "team": "魏巍队",
+          "champion": "曙光女神",
+          "kda": [
+            0,
+            1,
+            17
+          ],
+          "gold": "8.55k",
+          "damage": "4.1k",
+          "rating": "9.4",
+          "mvp_mark": false
+        },
+        {
+          "name": "表弟",
+          "account": "、 念一支花开#44866",
+          "team": "魏巍队",
+          "champion": "诺克萨斯统领",
+          "kda": [
+            6,
+            4,
+            7
+          ],
+          "gold": "12.11k",
+          "damage": "21.3k",
+          "rating": "10.5",
+          "mvp_mark": false
+        },
+        {
+          "name": "黄鑫",
+          "account": "菩提树下的回眸、",
+          "team": "魏巍队",
+          "champion": "翠神",
+          "kda": [
+            8,
+            1,
+            14
+          ],
+          "gold": "15.36k",
+          "damage": "15.1k",
+          "rating": "14.6",
+          "mvp_mark": true
+        },
+        {
+          "name": "魏巍",
+          "account": "Nevermore0#65760",
+          "team": "魏巍队",
+          "champion": "虚空之女",
+          "kda": [
+            4,
+            1,
+            8
+          ],
+          "gold": "14.38k",
+          "damage": "11.3k",
+          "rating": "12.7",
+          "mvp_mark": false
+        },
+        {
+          "name": "新展",
+          "account": "小科比肘妈妈#26637",
+          "team": "月文队",
+          "champion": "封魔剑魂",
+          "kda": [
+            0,
+            7,
+            3
+          ],
+          "gold": "9.78k",
+          "damage": "21.9k",
+          "rating": "7.1",
+          "mvp_mark": false
+        },
+        {
+          "name": "小豪",
+          "account": "毕加索真不如桐叶#82117",
+          "team": "月文队",
+          "champion": "逆羽",
+          "kda": [
+            2,
+            3,
+            2
+          ],
+          "gold": "12.03k",
+          "damage": "13.9k",
+          "rating": "9.5",
+          "mvp_mark": true
+        },
+        {
+          "name": "小白",
+          "account": "峡谷努努王#53846",
+          "team": "月文队",
+          "champion": "弗雷尔卓德之心",
+          "kda": [
+            0,
+            6,
+            6
+          ],
+          "gold": "7.34k",
+          "damage": "5.7k",
+          "rating": "5.3",
+          "mvp_mark": false
+        },
+        {
+          "name": "月文",
+          "account": "西郊比克王#53115",
+          "team": "月文队",
+          "champion": "不屈之枪",
+          "kda": [
+            5,
+            5,
+            2
+          ],
+          "gold": "11.46k",
+          "damage": "12.3k",
+          "rating": "8.8",
+          "mvp_mark": false
+        },
+        {
+          "name": "唐伟",
+          "account": "貌似有杀气#21730",
+          "team": "月文队",
+          "champion": "发条魔灵",
+          "kda": [
+            5,
+            8,
+            4
+          ],
+          "gold": "10.80k",
+          "damage": "18.0k",
+          "rating": "7.1",
+          "mvp_mark": false
+        }
+      ]
+    },
+    {
+      "game_number": 3,
+      "time": "23:00",
+      "duration_minutes": 26,
+      "top_team": "月文队",
+      "score": "25/9",
+      "winner": "月文队",
+      "mvp": "新展",
+      "svp": "魏巍",
+      "players": [
+        {
+          "name": "唐伟",
+          "account": "貌似有杀气#21730",
+          "team": "月文队",
+          "champion": "齐天大圣",
+          "kda": [
+            7,
+            1,
+            8
+          ],
+          "gold": "13.29k",
+          "damage": "13.7k",
+          "rating": "13.9",
+          "mvp_mark": false
+        },
+        {
+          "name": "新展",
+          "account": "小科比肘妈妈#26637",
+          "team": "月文队",
+          "champion": "铁血狼母",
+          "kda": [
+            7,
+            2,
+            10
+          ],
+          "gold": "14.07k",
+          "damage": "35.7k",
+          "rating": "14.3",
+          "mvp_mark": true
+        },
+        {
+          "name": "月文",
+          "account": "西郊比克王#53115",
+          "team": "月文队",
+          "champion": "正义巨像",
+          "kda": [
+            6,
+            2,
+            12
+          ],
+          "gold": "9.01k",
+          "damage": "11.7k",
+          "rating": "9.0",
+          "mvp_mark": false
+        },
+        {
+          "name": "小豪",
+          "account": "毕加索真不如桐叶#82117",
+          "team": "月文队",
+          "champion": "探险家",
+          "kda": [
+            2,
+            3,
+            4
+          ],
+          "gold": "10.87k",
+          "damage": "12.4k",
+          "rating": "5.1",
+          "mvp_mark": false
+        },
+        {
+          "name": "陈飞",
+          "account": "武汉洛文#60325",
+          "team": "月文队",
+          "champion": "星籁歌姬",
+          "kda": [
+            3,
+            1,
+            9
+          ],
+          "gold": "7.64k",
+          "damage": "7.3k",
+          "rating": "7.7",
+          "mvp_mark": false
+        },
+        {
+          "name": "魏巍",
+          "account": "Nevermore0#65760",
+          "team": "魏巍队",
+          "champion": "不破之誓",
+          "kda": [
+            2,
+            2,
+            2
+          ],
+          "gold": "11.07k",
+          "damage": "11.7k",
+          "rating": "8.8",
+          "mvp_mark": true
+        },
+        {
+          "name": "波波",
+          "account": "小蜜疯提莫爽爽粉",
+          "team": "魏巍队",
+          "champion": "暮光之眼",
+          "kda": [
+            2,
+            6,
+            1
+          ],
+          "gold": "8.99k",
+          "damage": "14.3k",
+          "rating": "4.2",
+          "mvp_mark": false
+        },
+        {
+          "name": "表弟",
+          "account": "、 念一支花开#44866",
+          "team": "魏巍队",
+          "champion": "青钢影",
+          "kda": [
+            2,
+            5,
+            1
+          ],
+          "gold": "7.35k",
+          "damage": "7.9k",
+          "rating": "4.2",
+          "mvp_mark": false
+        },
+        {
+          "name": "黄鑫",
+          "account": "菩提树下的回眸、",
+          "team": "魏巍队",
+          "champion": "德邦总管",
+          "kda": [
+            2,
+            6,
+            3
+          ],
+          "gold": "8.98k",
+          "damage": "7.9k",
+          "rating": "4.7",
+          "mvp_mark": false
+        },
+        {
+          "name": "名宇",
+          "account": "VerRelic#92222",
+          "team": "魏巍队",
+          "champion": "魂锁典狱长",
+          "kda": [
+            1,
+            6,
+            4
+          ],
+          "gold": "6.50k",
+          "damage": "4.1k",
+          "rating": "3.7",
+          "mvp_mark": false
+        }
+      ]
+    },
+    {
+      "game_number": 4,
+      "time": "23:39",
+      "duration_minutes": 25,
+      "top_team": "月文队",
+      "score": "30/14",
+      "winner": "月文队",
+      "mvp": "新展",
+      "svp": "波波",
+      "players": [
+        {
+          "name": "月文",
+          "account": "西郊比克王#53115",
+          "team": "月文队",
+          "champion": "虚空之眼",
+          "kda": [
+            6,
+            3,
+            6
+          ],
+          "gold": "9.33k",
+          "damage": "18.0k",
+          "rating": "8.8",
+          "mvp_mark": false
+        },
+        {
+          "name": "唐伟",
+          "account": "貌似有杀气#21730",
+          "team": "月文队",
+          "champion": "百裂冥犬",
+          "kda": [
+            8,
+            4,
+            12
+          ],
+          "gold": "12.19k",
+          "damage": "20.9k",
+          "rating": "12.6",
+          "mvp_mark": false
+        },
+        {
+          "name": "新展",
+          "account": "小科比肘妈妈#26637",
+          "team": "月文队",
+          "champion": "腕豪",
+          "kda": [
+            7,
+            2,
+            6
+          ],
+          "gold": "10.94k",
+          "damage": "17.3k",
+          "rating": "12.9",
+          "mvp_mark": true
+        },
+        {
+          "name": "小豪",
+          "account": "毕加索真不如桐叶#82117",
+          "team": "月文队",
+          "champion": "戏命师",
+          "kda": [
+            5,
+            3,
+            13
+          ],
+          "gold": "11.80k",
+          "damage": "16.9k",
+          "rating": "10.8",
+          "mvp_mark": false
+        },
+        {
+          "name": "陈飞",
+          "account": "武汉洛文#60325",
+          "team": "月文队",
+          "champion": "奥术先驱",
+          "kda": [
+            4,
+            2,
+            17
+          ],
+          "gold": "8.02k",
+          "damage": "9.0k",
+          "rating": "11.5",
+          "mvp_mark": false
+        },
+        {
+          "name": "魏巍",
+          "account": "Nevermore0#65760",
+          "team": "魏巍队",
+          "champion": "皮城女警",
+          "kda": [
+            3,
+            6,
+            0
+          ],
+          "gold": "10.46k",
+          "damage": "9.6k",
+          "rating": "8.1",
+          "mvp_mark": false
+        },
+        {
+          "name": "黄鑫",
+          "account": "菩提树下的回眸、",
+          "team": "魏巍队",
+          "champion": "虚空恐惧",
+          "kda": [
+            0,
+            7,
+            5
+          ],
+          "gold": "7.58k",
+          "damage": "8.0k",
+          "rating": "6.1",
+          "mvp_mark": false
+        },
+        {
+          "name": "表弟",
+          "account": "、 念一支花开#44866",
+          "team": "魏巍队",
+          "champion": "熔岩巨兽",
+          "kda": [
+            1,
+            5,
+            5
+          ],
+          "gold": "6.88k",
+          "damage": "12.5k",
+          "rating": "7.7",
+          "mvp_mark": false
+        },
+        {
+          "name": "波波",
+          "account": "小蜜疯提莫爽爽粉",
+          "team": "魏巍队",
+          "champion": "疾风剑豪",
+          "kda": [
+            9,
+            5,
+            1
+          ],
+          "gold": "11.71k",
+          "damage": "21.5k",
+          "rating": "11.8",
+          "mvp_mark": true
+        },
+        {
+          "name": "名宇",
+          "account": "VerRelic#92222",
+          "team": "魏巍队",
+          "champion": "光辉女郎",
+          "kda": [
+            0,
+            7,
+            9
+          ],
+          "gold": "6.57k",
+          "damage": "9.5k",
+          "rating": "5.3",
+          "mvp_mark": false
+        }
+      ]
+    }
+  ],
+  "pending_positions": [],
+  "limitations": [
+    "原图提供完整战绩面板，未标注游戏内分路；40 人次的 position 均登记为 null。"
+  ],
+  "validation": {
+    "status": "verified",
+    "games": 4,
+    "performances": 40,
+    "positions_with_value": 0,
+    "rewards": 6,
+    "total_reward": "600.00",
+    "archive_hashes_match": true,
+    "formal_json_matches_context": true,
+    "team_kda_matches_screenshot": true,
+    "derived_statistics_checked": true,
+    "series_label": "2026-11-26",
+    "repeat_preview_unchanged": true
+  },
+  "local_saved": true,
+  "publication": {
+    "status": "success",
+    "published_at": "2026-11-27T10:44:22+08:00",
+    "exit_code": 0,
+    "receipt_file": "output/2026-11-26/entry-receipt.json",
+    "receipt": {
+      "synced": true,
+      "file_id": "DBvLlfXzQoOz",
+      "rows": {
+        "个人统计": 27,
+        "比赛记录": 45,
+        "小局明细": 45,
+        "人员名单": 27
+      }
+    },
+    "sync_state_complete": true,
+    "attempts": [
+      {
+        "command": "entry --sync",
+        "exit_code": 0,
+        "synced": true
+      }
+    ],
+    "original_uploads": {
+      "verified_by": "腾讯同步接口回执",
+      "this_series": 4
+    }
+  },
+  "remote_readback": {
+    "status": "verified",
+    "file_id": "DBvLlfXzQoOz",
+    "sheets": {
+      "个人统计": {
+        "rows_with_header": 28,
+        "columns": 20,
+        "cells_checked": 560,
+        "cells_matched": 560,
+        "image_cells_expected": 0,
+        "image_cells_present": 0
+      },
+      "比赛记录": {
+        "rows_with_header": 46,
+        "columns": 8,
+        "cells_checked": 368,
+        "cells_matched": 368,
+        "image_cells_expected": 0,
+        "image_cells_present": 0
+      },
+      "小局明细": {
+        "rows_with_header": 46,
+        "columns": 6,
+        "cells_checked": 276,
+        "cells_matched": 276,
+        "image_cells_expected": 174,
+        "image_cells_present": 174
+      },
+      "人员名单": {
+        "rows_with_header": 28,
+        "columns": 2,
+        "cells_checked": 56,
+        "cells_matched": 56,
+        "image_cells_expected": 0,
+        "image_cells_present": 0
+      }
+    },
+    "match_label": "2026-11-26",
+    "match_rows": {
+      "比赛记录": [
+        1
+      ],
+      "小局明细": [
+        1
+      ]
+    },
+    "match_image_placeholders": 4,
+    "mismatches": [],
+    "image_basis": "读回的远端 image_url 显示全部小局明细图片占位存在，其中本场四局各一张。",
+    "mismatch_count": 0,
+    "checked_at": "2026-11-27T10:44:22+08:00",
+    "report": "output/2026-11-26/tencent-readback-result.json"
+  },
+  "status": "verified"
+}

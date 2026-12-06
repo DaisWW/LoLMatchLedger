@@ -1,0 +1,246 @@
+{
+  "audited_on": "2026-11-17",
+  "scope": {
+    "series_id": "2026-11-16",
+    "games": 4,
+    "players": 10,
+    "performances": 40,
+    "originals": 4
+  },
+  "user_request": "11.16 -200",
+  "interpretation": {
+    "date": "2026-11-16",
+    "date_basis": "截图均为11-16；按当前年份及现有账本的2026年日期延续登记。",
+    "format": "BO5",
+    "format_basis": "同一批双方人员的四局有效对局，月文队依次胜、负、胜、胜，最终3:1结束。",
+    "teams": {
+      "月文队": [
+        "小陆",
+        "月文",
+        "金言",
+        "小白",
+        "世聪"
+      ],
+      "魏巍队": [
+        "陈飞",
+        "小豪",
+        "波波",
+        "魏巍",
+        "名宇"
+      ]
+    },
+    "team_name_basis": "按已登记人员映射和现有队名惯例，使用双方参赛者月文、魏巍的固定队名；第2局上下胜负区域互换时队伍身份保持不变。",
+    "winner_reward": "200.00",
+    "reward_basis": "按项目约定，将日期后的200理解为整场胜方每位实际参赛者奖金200元，按人去重登记。",
+    "recipients": [
+      "小陆",
+      "月文",
+      "金言",
+      "小白",
+      "世聪"
+    ],
+    "total_reward": "1000.00"
+  },
+  "method": "逐张核对原图及放大区域；账号使用context中现有完整账号或已确认昵称；逐人记录英雄、K/D/A、评分、MVP/SVP、位置和原始经济伤害；目标图标仅保留从左到右的计数。英雄头像与已缓存的英雄参考图对照复核。",
+  "user_confirmations": [
+    {
+      "series_id": "2026-11-16",
+      "game_number": 3,
+      "question": "第3局（23:12）魏巍队的上、中分路是哪种？",
+      "user_answer": "小豪（永恩）上单，波波（科加斯）中单",
+      "positions": {
+        "小豪": "上单",
+        "波波": "中单"
+      }
+    },
+    {
+      "series_id": "2026-11-16",
+      "game_number": 3,
+      "question": "第3局（23:12）月文队的上、中分路是哪种？",
+      "user_answer": "小陆（菲奥娜）上单，月文（约里克）中单",
+      "positions": {
+        "小陆": "上单",
+        "月文": "中单"
+      }
+    }
+  ],
+  "games": [
+    {
+      "game_number": 1,
+      "source": "screenshots/2026-11-16/game-1-2931b8ef901b168273b169d309d1b025dd6251301922ad9fda623d56bd514da4.png",
+      "sha256": "2931b8ef901b168273b169d309d1b025dd6251301922ad9fda623d56bd514da4",
+      "time": "21:28",
+      "winner": "月文队",
+      "mvp": "小陆",
+      "svp": "魏巍",
+      "position_basis": {
+        "陈飞": "阿木木带惩戒，出打野坦装；无辅助工资装，登记打野。",
+        "小豪": "奥恩带传送、坦装，与对方蒙多对位；泽拉斯为本方中路法师，登记上单。",
+        "波波": "泽拉斯带传送、法师输出装，与对方永恩构成中路对位，登记中单。",
+        "魏巍": "崔丝塔娜出海妖等持续输出装备，无惩戒及辅助工资装，登记下路。",
+        "名宇": "泰坦持辅助工资装备，与崔丝塔娜搭档，登记辅助。",
+        "小陆": "蒙多带传送、坦装，与对方奥恩对位，登记上单。",
+        "月文": "永恩带传送、输出装，与对方泽拉斯构成中路对位，登记中单。",
+        "金言": "牛头持辅助工资装备，登记辅助。",
+        "小白": "艾克带惩戒，法术输出打野装备，登记打野。",
+        "世聪": "厄运小姐持射手输出装备，与牛头搭档，登记下路。"
+      }
+    },
+    {
+      "game_number": 2,
+      "source": "screenshots/2026-11-16/game-2-2da7f0f42d5b6d0a4b9316f95c41d0fb2fa31c4008605aea4050003245e55f22.png",
+      "sha256": "2da7f0f42d5b6d0a4b9316f95c41d0fb2fa31c4008605aea4050003245e55f22",
+      "time": "22:13",
+      "winner": "魏巍队",
+      "mvp": "小豪",
+      "svp": "小陆",
+      "position_basis": {
+        "陈飞": "嘉文四世带惩戒，登记打野。",
+        "名宇": "泰坦持辅助工资装备，登记辅助。",
+        "波波": "阿卡丽带点燃、法师输出装备，与辛德拉形成中路对位，登记中单。",
+        "小豪": "安蓓萨带传送、战士输出装，与蒙多对位，登记上单。",
+        "魏巍": "崔丝塔娜持射手输出装备，与泰坦搭档，登记下路。",
+        "世聪": "烬持射手暴击输出装备，与蕾欧娜搭档，登记下路。",
+        "金言": "蕾欧娜持辅助工资装备，登记辅助。",
+        "小白": "艾克带惩戒，登记打野。",
+        "月文": "辛德拉带传送、法师输出装备，与阿卡丽形成中路对位，登记中单。",
+        "小陆": "蒙多带传送、坦装，与安蓓萨对位，登记上单。"
+      }
+    },
+    {
+      "game_number": 3,
+      "source": "screenshots/2026-11-16/game-3-79f663b9f3664859d0c297590e9a8d7717decdf15add054da1a68eca8b6d7a68.png",
+      "sha256": "79f663b9f3664859d0c297590e9a8d7717decdf15add054da1a68eca8b6d7a68",
+      "time": "23:12",
+      "winner": "月文队",
+      "mvp": "金言",
+      "svp": "小豪",
+      "position_basis": {
+        "波波": "科加斯与永恩均可摇摆；用户明确确认科加斯中单。",
+        "名宇": "泰坦持辅助工资装备，登记辅助。",
+        "小豪": "科加斯与永恩均可摇摆；用户明确确认永恩上单。",
+        "陈飞": "嘉文四世带惩戒，登记打野。",
+        "魏巍": "皮城女警持射手输出装备，与泰坦搭档，登记下路。",
+        "小白": "艾克带惩戒，登记打野。",
+        "小陆": "菲奥娜与约里克均可摇摆；用户明确确认菲奥娜上单。",
+        "月文": "菲奥娜与约里克均可摇摆；用户明确确认约里克中单。",
+        "金言": "塔姆持辅助工资装备，登记辅助。",
+        "世聪": "卡莎持射手输出装备，与塔姆搭档，登记下路。"
+      }
+    },
+    {
+      "game_number": 4,
+      "source": "screenshots/2026-11-16/game-4-f9c18edae7c3a3a2eac35fa26ed5e365aa237cde63c035dbb19200430fa0133f.png",
+      "sha256": "f9c18edae7c3a3a2eac35fa26ed5e365aa237cde63c035dbb19200430fa0133f",
+      "time": "23:58",
+      "winner": "月文队",
+      "mvp": "小陆",
+      "svp": "波波",
+      "position_basis": {
+        "陈飞": "嘉文四世带惩戒，登记打野。",
+        "魏巍": "卡莎出射手混合输出装备，与星籁歌姬搭档，登记下路。",
+        "波波": "异画师带传送、法师输出装备，与维克兹对位，登记中单。",
+        "名宇": "星籁歌姬持辅助工资装备，登记辅助。",
+        "小豪": "安蓓萨带传送、战士输出装，与奎桑提对位，登记上单。",
+        "世聪": "皮城女警持射手输出装备，与泰坦搭档，登记下路。",
+        "月文": "维克兹带传送、法师输出装备，与异画师对位，登记中单。",
+        "小白": "孙悟空带惩戒，登记打野。",
+        "小陆": "奎桑提带传送、坦装，与安蓓萨对位，登记上单。",
+        "金言": "泰坦持辅助工资装备，登记辅助。"
+      }
+    }
+  ],
+  "formal_json": "input/records/2026-11-16.json",
+  "limitations": [
+    "截图类型原值为未知，原样保留。",
+    "波波、小豪、金言的账号编号在画面中截断，战绩使用既有已确认昵称，不补猜编号；display_name保留画面截断形式。",
+    "目标图标仅保存从左到右的四个计数，不根据图标猜测名称。",
+    "经济及伤害保留截图k单位与小数精度，不换算为伪精确整数。",
+    "原图上传结果按发布接口回执核验，文字单元格读回不等同于逐图验证远端图片。"
+  ],
+  "validation": {
+    "dry_run_passed": true,
+    "preview_receipt": "output/2026-11-16/entry-preview.json",
+    "consistent_database_backup": "output/2026-11-16/ledger-before.sqlite3",
+    "report_before": "output/2026-11-16/report-before.json",
+    "entry_receipt": "output/2026-11-16/entry-saved.json",
+    "archive_hashes_match": true,
+    "repeat_preview_unchanged": true,
+    "local_readback": {
+      "games": 4,
+      "performances": 40,
+      "rewards": 5,
+      "positions_verified": 40
+    },
+    "historical_detail_unchanged": true,
+    "derived_statistics_checked": true,
+    "sync_preview": "output/2026-11-16/sync-preview.json",
+    "champion_correction_only": true,
+    "tencent_preview_unchanged_by_correction": true
+  },
+  "local_saved": true,
+  "publication": {
+    "status": "success",
+    "exit_code": 0,
+    "receipt": {
+      "ok": true,
+      "synced": true,
+      "file_id": "DBvLlfXzQoOz",
+      "rows": {
+        "个人统计": 24,
+        "比赛记录": 32,
+        "小局明细": 32,
+        "人员名单": 24
+      }
+    },
+    "sync_state_complete": true,
+    "original_uploads": {
+      "verified_by": "sync 接口回执",
+      "this_series": 4
+    }
+  },
+  "remote_readback": {
+    "checked_at": "2026-11-17T01:40:42+08:00",
+    "sheets": {
+      "个人统计": {
+        "rows_with_header": 25,
+        "columns": 20,
+        "cells_checked": 500,
+        "cells_matched": 500
+      },
+      "比赛记录": {
+        "rows_with_header": 33,
+        "columns": 8,
+        "cells_checked": 264,
+        "cells_matched": 264
+      },
+      "小局明细": {
+        "rows_with_header": 33,
+        "columns": 6,
+        "cells_checked": 72,
+        "cells_matched": 72,
+        "image_cells_checked_by_publication": 126
+      },
+      "人员名单": {
+        "rows_with_header": 25,
+        "columns": 2,
+        "cells_checked": 50,
+        "cells_matched": 50
+      }
+    },
+    "image_basis": "逐格比对文字及数值；图片单元格依据发布接口回执。",
+    "status": "verified",
+    "mismatch_count": 0
+  },
+  "status": "verified",
+  "champion_corrections": [
+    {
+      "game_number": 2,
+      "name": "月文",
+      "recorded": "乐芙兰",
+      "observed": "辛德拉",
+      "basis": "逐个对照参考头像，原图紫色头冠与脸部特征和Syndra头像一致。",
+      "correction_receipt": "output/2026-11-16/champion-correction-receipt.json"
+    }
+  ]
+}

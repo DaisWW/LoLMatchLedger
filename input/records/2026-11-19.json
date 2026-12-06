@@ -1,0 +1,982 @@
+{
+  "series": {
+    "id": "2026-11-19",
+    "date": "2026-11-19",
+    "format": "BO5",
+    "teams": [
+      "月文队",
+      "魏巍队"
+    ]
+  },
+  "winner_reward": "200.00",
+  "games": [
+    {
+      "series_id": "2026-11-19",
+      "game_number": 1,
+      "winner": "月文队",
+      "source": "screenshots/2026-11-19/game-1-19f87e167e95210de8aa7e0bfbdca14785e1e41b7b859da22e444936beaff767.png",
+      "players": [
+        {
+          "name": "月文",
+          "account": "西郊比克王#53115",
+          "team": "月文队",
+          "champion": "约里克",
+          "kills": 5,
+          "deaths": 2,
+          "assists": 14,
+          "rating": 13.4,
+          "mvp": true,
+          "position": "中单"
+        },
+        {
+          "name": "陈飞",
+          "account": "武汉洛文#60325",
+          "team": "月文队",
+          "champion": "贝蕾亚",
+          "kills": 13,
+          "deaths": 4,
+          "assists": 8,
+          "rating": 11.8,
+          "mvp": false,
+          "position": "打野"
+        },
+        {
+          "name": "豪哥",
+          "account": "胡球抢#50705",
+          "team": "月文队",
+          "champion": "贾克斯",
+          "kills": 7,
+          "deaths": 4,
+          "assists": 11,
+          "rating": 8.8,
+          "mvp": false,
+          "position": "上单"
+        },
+        {
+          "name": "蔡刚",
+          "account": "FakeR小智55开#16091",
+          "team": "月文队",
+          "champion": "吉格斯",
+          "kills": 10,
+          "deaths": 1,
+          "assists": 14,
+          "rating": 12.4,
+          "mvp": false,
+          "position": "下路"
+        },
+        {
+          "name": "陈翔",
+          "account": "打你了怎么着#33028",
+          "team": "月文队",
+          "champion": "芮尔",
+          "kills": 1,
+          "deaths": 5,
+          "assists": 24,
+          "rating": 4.7,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "名宇",
+          "account": "Fajor#27107",
+          "team": "魏巍队",
+          "champion": "加里奥",
+          "kills": 4,
+          "deaths": 4,
+          "assists": 5,
+          "rating": 8.5,
+          "mvp": false,
+          "position": "中单"
+        },
+        {
+          "name": "魏巍",
+          "account": "Nevermore0#65760",
+          "team": "魏巍队",
+          "champion": "卡莎",
+          "kills": 5,
+          "deaths": 7,
+          "assists": 5,
+          "rating": 9.1,
+          "mvp": true,
+          "position": "下路"
+        },
+        {
+          "name": "余文",
+          "account": "Daydream",
+          "team": "魏巍队",
+          "champion": "诺提勒斯",
+          "kills": 1,
+          "deaths": 8,
+          "assists": 10,
+          "rating": 4.5,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "余武",
+          "account": "Sharonu",
+          "team": "魏巍队",
+          "champion": "科加斯",
+          "kills": 4,
+          "deaths": 10,
+          "assists": 3,
+          "rating": 3.9,
+          "mvp": false,
+          "position": "上单"
+        },
+        {
+          "name": "学艺",
+          "account": "GADNG#77723",
+          "team": "魏巍队",
+          "champion": "嘉文四世",
+          "kills": 2,
+          "deaths": 7,
+          "assists": 8,
+          "rating": 6.3,
+          "mvp": false,
+          "position": "打野"
+        }
+      ],
+      "screenshot": {
+        "time": "21:10",
+        "duration_minutes": 27,
+        "type": "未知",
+        "headline": "36/16",
+        "teams": {
+          "月文队": {
+            "kills": 36,
+            "deaths": 16,
+            "assists": 71,
+            "gold": "60.17k",
+            "objectives": [
+              9,
+              1,
+              0,
+              3
+            ]
+          },
+          "魏巍队": {
+            "kills": 16,
+            "deaths": 36,
+            "assists": 31,
+            "gold": "47.06k",
+            "objectives": [
+              1,
+              0,
+              0,
+              1
+            ]
+          }
+        },
+        "players": [
+          {
+            "account": "西郊比克王#53115",
+            "display_name": "西郊比克王#53115",
+            "gold": "12.97k",
+            "damage": "32.2k",
+            "rating": "13.4",
+            "mvp": true
+          },
+          {
+            "account": "武汉洛文#60325",
+            "display_name": "武汉洛文#60325",
+            "gold": "14.75k",
+            "damage": "19.3k",
+            "rating": "11.8",
+            "mvp": false
+          },
+          {
+            "account": "胡球抢#50705",
+            "display_name": "胡球抢#50705",
+            "gold": "10.90k",
+            "damage": "24.0k",
+            "rating": "8.8",
+            "mvp": false
+          },
+          {
+            "account": "FakeR小智55开#16091",
+            "display_name": "FakeR小智55开#16091",
+            "gold": "13.27k",
+            "damage": "26.7k",
+            "rating": "12.4",
+            "mvp": false
+          },
+          {
+            "account": "打你了怎么着#33028",
+            "display_name": "打你了怎么着#33028",
+            "gold": "8.27k",
+            "damage": "5.8k",
+            "rating": "4.7",
+            "mvp": false
+          },
+          {
+            "account": "Fajor#27107",
+            "display_name": "Fajor#27107",
+            "gold": "8.92k",
+            "damage": "22.4k",
+            "rating": "8.5",
+            "mvp": false
+          },
+          {
+            "account": "Nevermore0#65760",
+            "display_name": "Nevermore0#65760",
+            "gold": "12.06k",
+            "damage": "21.9k",
+            "rating": "9.1",
+            "mvp": true
+          },
+          {
+            "account": "Daydream",
+            "display_name": "Daydream丶 er#29581",
+            "gold": "7.78k",
+            "damage": "7.9k",
+            "rating": "4.5",
+            "mvp": false
+          },
+          {
+            "account": "Sharonu",
+            "display_name": "Sharonu丶 #30442",
+            "gold": "8.22k",
+            "damage": "12.9k",
+            "rating": "3.9",
+            "mvp": false
+          },
+          {
+            "account": "GADNG#77723",
+            "display_name": "GADNG#77723",
+            "gold": "10.07k",
+            "damage": "12.9k",
+            "rating": "6.3",
+            "mvp": false
+          }
+        ]
+      }
+    },
+    {
+      "series_id": "2026-11-19",
+      "game_number": 2,
+      "winner": "魏巍队",
+      "source": "screenshots/2026-11-19/game-2-6c286f6cf632beb45561a005d26c3791741edcbde63fa7089a703becef4d30b0.png",
+      "players": [
+        {
+          "name": "月文",
+          "account": "西郊比克王#53115",
+          "team": "月文队",
+          "champion": "奎桑提",
+          "kills": 11,
+          "deaths": 8,
+          "assists": 17,
+          "rating": 9.8,
+          "mvp": true,
+          "position": "中单"
+        },
+        {
+          "name": "豪哥",
+          "account": "胡球抢#50705",
+          "team": "月文队",
+          "champion": "沃利贝尔",
+          "kills": 12,
+          "deaths": 11,
+          "assists": 10,
+          "rating": 7.4,
+          "mvp": false,
+          "position": "上单"
+        },
+        {
+          "name": "蔡刚",
+          "account": "FakeR小智55开#16091",
+          "team": "月文队",
+          "champion": "阿利斯塔",
+          "kills": 2,
+          "deaths": 9,
+          "assists": 24,
+          "rating": 4.5,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "陈翔",
+          "account": "打你了怎么着#33028",
+          "team": "月文队",
+          "champion": "萨勒芬妮",
+          "kills": 8,
+          "deaths": 8,
+          "assists": 26,
+          "rating": 9.2,
+          "mvp": false,
+          "position": "下路"
+        },
+        {
+          "name": "陈飞",
+          "account": "武汉洛文#60325",
+          "team": "月文队",
+          "champion": "纳亚菲利",
+          "kills": 9,
+          "deaths": 11,
+          "assists": 15,
+          "rating": 7.2,
+          "mvp": false,
+          "position": "打野"
+        },
+        {
+          "name": "余文",
+          "account": "Daydream",
+          "team": "魏巍队",
+          "champion": "莫德凯撒",
+          "kills": 11,
+          "deaths": 7,
+          "assists": 17,
+          "rating": 12.1,
+          "mvp": false,
+          "position": "上单"
+        },
+        {
+          "name": "学艺",
+          "account": "GADNG#77723",
+          "team": "魏巍队",
+          "champion": "诺提勒斯",
+          "kills": 3,
+          "deaths": 8,
+          "assists": 26,
+          "rating": 6.3,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "魏巍",
+          "account": "Nevermore0#65760",
+          "team": "魏巍队",
+          "champion": "嘉文四世",
+          "kills": 18,
+          "deaths": 5,
+          "assists": 25,
+          "rating": 14.2,
+          "mvp": true,
+          "position": "打野"
+        },
+        {
+          "name": "余武",
+          "account": "Sharonu",
+          "team": "魏巍队",
+          "champion": "加里奥",
+          "kills": 6,
+          "deaths": 9,
+          "assists": 27,
+          "rating": 7.2,
+          "mvp": false,
+          "position": "中单"
+        },
+        {
+          "name": "名宇",
+          "account": "Fajor#27107",
+          "team": "魏巍队",
+          "champion": "艾希",
+          "kills": 9,
+          "deaths": 13,
+          "assists": 18,
+          "rating": 9,
+          "mvp": false,
+          "position": "下路"
+        }
+      ],
+      "screenshot": {
+        "time": "21:49",
+        "duration_minutes": 46,
+        "type": "未知",
+        "headline": "42/47",
+        "teams": {
+          "月文队": {
+            "kills": 42,
+            "deaths": 47,
+            "assists": 92,
+            "gold": "83.08k",
+            "objectives": [
+              8,
+              2,
+              0,
+              3
+            ]
+          },
+          "魏巍队": {
+            "kills": 47,
+            "deaths": 42,
+            "assists": 113,
+            "gold": "92.77k",
+            "objectives": [
+              8,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        "players": [
+          {
+            "account": "西郊比克王#53115",
+            "display_name": "西郊比克王#53115",
+            "gold": "17.46k",
+            "damage": "57.0k",
+            "rating": "9.8",
+            "mvp": true
+          },
+          {
+            "account": "胡球抢#50705",
+            "display_name": "胡球抢#50705",
+            "gold": "17.47k",
+            "damage": "53.3k",
+            "rating": "7.4",
+            "mvp": false
+          },
+          {
+            "account": "FakeR小智55开#16091",
+            "display_name": "FakeR小智55开#16091",
+            "gold": "11.84k",
+            "damage": "11.2k",
+            "rating": "4.5",
+            "mvp": false
+          },
+          {
+            "account": "打你了怎么着#33028",
+            "display_name": "打你了怎么着#33028",
+            "gold": "17.62k",
+            "damage": "53.5k",
+            "rating": "9.2",
+            "mvp": false
+          },
+          {
+            "account": "武汉洛文#60325",
+            "display_name": "武汉洛文#60325",
+            "gold": "18.68k",
+            "damage": "24.8k",
+            "rating": "7.2",
+            "mvp": false
+          },
+          {
+            "account": "Daydream",
+            "display_name": "Daydream丶 er#29581",
+            "gold": "19.10k",
+            "damage": "65.7k",
+            "rating": "12.1",
+            "mvp": false
+          },
+          {
+            "account": "GADNG#77723",
+            "display_name": "GADNG#77723",
+            "gold": "13.70k",
+            "damage": "16.1k",
+            "rating": "6.3",
+            "mvp": false
+          },
+          {
+            "account": "Nevermore0#65760",
+            "display_name": "Nevermore0#65760",
+            "gold": "23.89k",
+            "damage": "70.1k",
+            "rating": "14.2",
+            "mvp": true
+          },
+          {
+            "account": "Sharonu",
+            "display_name": "Sharonu丶 #30442",
+            "gold": "14.84k",
+            "damage": "32.0k",
+            "rating": "7.2",
+            "mvp": false
+          },
+          {
+            "account": "Fajor#27107",
+            "display_name": "Fajor#27107",
+            "gold": "21.24k",
+            "damage": "50.4k",
+            "rating": "9.0",
+            "mvp": false
+          }
+        ]
+      }
+    },
+    {
+      "series_id": "2026-11-19",
+      "game_number": 3,
+      "winner": "月文队",
+      "source": "screenshots/2026-11-19/game-3-95fdbbe5cb13e74be64651c196e8939b0bfd64cfd2e09af6409a123c94744717.png",
+      "players": [
+        {
+          "name": "蔡刚",
+          "account": "FakeR小智55开#16091",
+          "team": "月文队",
+          "champion": "吉格斯",
+          "kills": 1,
+          "deaths": 0,
+          "assists": 7,
+          "rating": 10,
+          "mvp": false,
+          "position": "下路"
+        },
+        {
+          "name": "陈翔",
+          "account": "打你了怎么着#33028",
+          "team": "月文队",
+          "champion": "芮尔",
+          "kills": 2,
+          "deaths": 1,
+          "assists": 9,
+          "rating": 8.3,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "月文",
+          "account": "西郊比克王#53115",
+          "team": "月文队",
+          "champion": "永恩",
+          "kills": 6,
+          "deaths": 1,
+          "assists": 7,
+          "rating": 14.6,
+          "mvp": true,
+          "position": "中单"
+        },
+        {
+          "name": "陈飞",
+          "account": "武汉洛文#60325",
+          "team": "月文队",
+          "champion": "黛安娜",
+          "kills": 7,
+          "deaths": 3,
+          "assists": 4,
+          "rating": 11.5,
+          "mvp": false,
+          "position": "打野"
+        },
+        {
+          "name": "豪哥",
+          "account": "胡球抢#50705",
+          "team": "月文队",
+          "champion": "沃利贝尔",
+          "kills": 1,
+          "deaths": 5,
+          "assists": 4,
+          "rating": 7,
+          "mvp": false,
+          "position": "上单"
+        },
+        {
+          "name": "魏巍",
+          "account": "Nevermore0#65760",
+          "team": "魏巍队",
+          "champion": "卡兹克",
+          "kills": 3,
+          "deaths": 5,
+          "assists": 4,
+          "rating": 7.9,
+          "mvp": false,
+          "position": "打野"
+        },
+        {
+          "name": "名宇",
+          "account": "Fajor#27107",
+          "team": "魏巍队",
+          "champion": "霞",
+          "kills": 1,
+          "deaths": 3,
+          "assists": 4,
+          "rating": 10.4,
+          "mvp": true,
+          "position": "下路"
+        },
+        {
+          "name": "学艺",
+          "account": "GADNG#77723",
+          "team": "魏巍队",
+          "champion": "诺提勒斯",
+          "kills": 1,
+          "deaths": 5,
+          "assists": 3,
+          "rating": 3.5,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "余文",
+          "account": "Daydream",
+          "team": "魏巍队",
+          "champion": "科加斯",
+          "kills": 2,
+          "deaths": 2,
+          "assists": 3,
+          "rating": 9.1,
+          "mvp": false,
+          "position": "上单"
+        },
+        {
+          "name": "余武",
+          "account": "Sharonu",
+          "team": "魏巍队",
+          "champion": "雷克顿",
+          "kills": 3,
+          "deaths": 2,
+          "assists": 2,
+          "rating": 10,
+          "mvp": false,
+          "position": "中单"
+        }
+      ],
+      "screenshot": {
+        "time": "22:49",
+        "duration_minutes": 33,
+        "type": "未知",
+        "headline": "17/10",
+        "teams": {
+          "月文队": {
+            "kills": 17,
+            "deaths": 10,
+            "assists": 31,
+            "gold": "61.13k",
+            "objectives": [
+              11,
+              3,
+              1,
+              4
+            ]
+          },
+          "魏巍队": {
+            "kills": 10,
+            "deaths": 17,
+            "assists": 16,
+            "gold": "51.88k",
+            "objectives": [
+              0,
+              0,
+              0,
+              1
+            ]
+          }
+        },
+        "players": [
+          {
+            "account": "FakeR小智55开#16091",
+            "display_name": "FakeR小智55开#16091",
+            "gold": "11.77k",
+            "damage": "27.8k",
+            "rating": "10.0",
+            "mvp": false
+          },
+          {
+            "account": "打你了怎么着#33028",
+            "display_name": "打你了怎么着#33028",
+            "gold": "9.74k",
+            "damage": "4.3k",
+            "rating": "8.3",
+            "mvp": false
+          },
+          {
+            "account": "西郊比克王#53115",
+            "display_name": "西郊比克王#53115",
+            "gold": "13.79k",
+            "damage": "25.3k",
+            "rating": "14.6",
+            "mvp": true
+          },
+          {
+            "account": "武汉洛文#60325",
+            "display_name": "武汉洛文#60325",
+            "gold": "15.00k",
+            "damage": "14.6k",
+            "rating": "11.5",
+            "mvp": false
+          },
+          {
+            "account": "胡球抢#50705",
+            "display_name": "胡球抢#50705",
+            "gold": "10.82k",
+            "damage": "14.3k",
+            "rating": "7.0",
+            "mvp": false
+          },
+          {
+            "account": "Nevermore0#65760",
+            "display_name": "Nevermore0#65760",
+            "gold": "11.83k",
+            "damage": "10.7k",
+            "rating": "7.9",
+            "mvp": false
+          },
+          {
+            "account": "Fajor#27107",
+            "display_name": "Fajor#27107",
+            "gold": "12.04k",
+            "damage": "14.8k",
+            "rating": "10.4",
+            "mvp": true
+          },
+          {
+            "account": "GADNG#77723",
+            "display_name": "GADNG#77723",
+            "gold": "7.12k",
+            "damage": "3.3k",
+            "rating": "3.5",
+            "mvp": false
+          },
+          {
+            "account": "Daydream",
+            "display_name": "Daydream丶 er#29581",
+            "gold": "9.91k",
+            "damage": "8.3k",
+            "rating": "9.1",
+            "mvp": false
+          },
+          {
+            "account": "Sharonu",
+            "display_name": "Sharonu丶 #30442",
+            "gold": "10.99k",
+            "damage": "13.9k",
+            "rating": "10.0",
+            "mvp": false
+          }
+        ]
+      }
+    },
+    {
+      "series_id": "2026-11-19",
+      "game_number": 4,
+      "winner": "月文队",
+      "source": "screenshots/2026-11-19/game-4-89572e3fb90009ad5633f2d614a9cbe9a8d49db3584e2742bff9afec061c9d31.png",
+      "players": [
+        {
+          "name": "余武",
+          "account": "Sharonu",
+          "team": "魏巍队",
+          "champion": "加里奥",
+          "kills": 2,
+          "deaths": 7,
+          "assists": 5,
+          "rating": 4.8,
+          "mvp": false,
+          "position": "中单"
+        },
+        {
+          "name": "学艺",
+          "account": "GADNG#77723",
+          "team": "魏巍队",
+          "champion": "蕾欧娜",
+          "kills": 1,
+          "deaths": 6,
+          "assists": 7,
+          "rating": 5.4,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "魏巍",
+          "account": "Nevermore0#65760",
+          "team": "魏巍队",
+          "champion": "易大师",
+          "kills": 7,
+          "deaths": 5,
+          "assists": 4,
+          "rating": 10.6,
+          "mvp": true,
+          "position": "打野"
+        },
+        {
+          "name": "龚恒",
+          "account": "丶姿丿态#39324",
+          "team": "魏巍队",
+          "champion": "莫德凯撒",
+          "kills": 3,
+          "deaths": 6,
+          "assists": 6,
+          "rating": 7.2,
+          "mvp": false,
+          "position": "上单"
+        },
+        {
+          "name": "名宇",
+          "account": "Fajor#27107",
+          "team": "魏巍队",
+          "champion": "烬",
+          "kills": 2,
+          "deaths": 5,
+          "assists": 6,
+          "rating": 7.1,
+          "mvp": false,
+          "position": "下路"
+        },
+        {
+          "name": "豪哥",
+          "account": "胡球抢#50705",
+          "team": "月文队",
+          "champion": "德莱厄斯",
+          "kills": 10,
+          "deaths": 3,
+          "assists": 6,
+          "rating": 12.1,
+          "mvp": false,
+          "position": "上单"
+        },
+        {
+          "name": "陈翔",
+          "account": "打你了怎么着#33028",
+          "team": "月文队",
+          "champion": "泽拉斯",
+          "kills": 4,
+          "deaths": 5,
+          "assists": 9,
+          "rating": 5.2,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "月文",
+          "account": "西郊比克王#53115",
+          "team": "月文队",
+          "champion": "亚恒",
+          "kills": 9,
+          "deaths": 1,
+          "assists": 12,
+          "rating": 16.6,
+          "mvp": true,
+          "position": "中单"
+        },
+        {
+          "name": "蔡刚",
+          "account": "FakeR小智55开#16091",
+          "team": "月文队",
+          "champion": "吉格斯",
+          "kills": 4,
+          "deaths": 2,
+          "assists": 14,
+          "rating": 10.9,
+          "mvp": false,
+          "position": "下路"
+        },
+        {
+          "name": "陈飞",
+          "account": "武汉洛文#60325",
+          "team": "月文队",
+          "champion": "阿木木",
+          "kills": 2,
+          "deaths": 4,
+          "assists": 11,
+          "rating": 8.4,
+          "mvp": false,
+          "position": "打野"
+        }
+      ],
+      "screenshot": {
+        "time": "23:36",
+        "duration_minutes": 36,
+        "type": "未知",
+        "headline": "15/29",
+        "teams": {
+          "魏巍队": {
+            "kills": 15,
+            "deaths": 29,
+            "assists": 28,
+            "gold": "58.29k",
+            "objectives": [
+              0,
+              0,
+              0,
+              3
+            ]
+          },
+          "月文队": {
+            "kills": 29,
+            "deaths": 15,
+            "assists": 52,
+            "gold": "69.75k",
+            "objectives": [
+              10,
+              2,
+              1,
+              2
+            ]
+          }
+        },
+        "players": [
+          {
+            "account": "Sharonu",
+            "display_name": "Sharonu丶 #30442",
+            "gold": "10.16k",
+            "damage": "18.7k",
+            "rating": "4.8",
+            "mvp": false
+          },
+          {
+            "account": "GADNG#77723",
+            "display_name": "GADNG#77723",
+            "gold": "8.35k",
+            "damage": "10.0k",
+            "rating": "5.4",
+            "mvp": false
+          },
+          {
+            "account": "Nevermore0#65760",
+            "display_name": "Nevermore0#65760",
+            "gold": "16.47k",
+            "damage": "28.6k",
+            "rating": "10.6",
+            "mvp": true
+          },
+          {
+            "account": "丶姿丿态#39324",
+            "display_name": "丶姿丿态#39324",
+            "gold": "10.40k",
+            "damage": "21.4k",
+            "rating": "7.2",
+            "mvp": false
+          },
+          {
+            "account": "Fajor#27107",
+            "display_name": "Fajor#27107",
+            "gold": "12.90k",
+            "damage": "18.9k",
+            "rating": "7.1",
+            "mvp": false
+          },
+          {
+            "account": "胡球抢#50705",
+            "display_name": "胡球抢#50705",
+            "gold": "14.56k",
+            "damage": "27.9k",
+            "rating": "12.1",
+            "mvp": false
+          },
+          {
+            "account": "打你了怎么着#33028",
+            "display_name": "打你了怎么着#33028",
+            "gold": "10.85k",
+            "damage": "17.7k",
+            "rating": "5.2",
+            "mvp": false
+          },
+          {
+            "account": "西郊比克王#53115",
+            "display_name": "西郊比克王#53115",
+            "gold": "16.26k",
+            "damage": "37.9k",
+            "rating": "16.6",
+            "mvp": true
+          },
+          {
+            "account": "FakeR小智55开#16091",
+            "display_name": "FakeR小智55开#16091",
+            "gold": "13.79k",
+            "damage": "25.1k",
+            "rating": "10.9",
+            "mvp": false
+          },
+          {
+            "account": "武汉洛文#60325",
+            "display_name": "武汉洛文#60325",
+            "gold": "14.29k",
+            "damage": "12.5k",
+            "rating": "8.4",
+            "mvp": false
+          }
+        ]
+      }
+    }
+  ]
+}

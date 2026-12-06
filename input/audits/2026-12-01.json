@@ -1,0 +1,166 @@
+{
+  "date": "2026-12-01",
+  "request": "12.1 -100",
+  "scope": "按三张附件原图时间顺序录入 12 月 1 日整场比赛、30 条战绩、截图原始数据、位置及胜方每人奖金，并同步腾讯文档后读回核验。",
+  "interpretation": {
+    "date": "2026-12-01",
+    "format": "BO5",
+    "format_basis": "三张有效小局均由同队获胜，沿用账本 BO5 约定，黄鑫队以 3:0 结束系列赛。",
+    "team_name_basis": "沿用账本以队员姓名命名队伍的约定；按账号追踪固定队伍，不以截图上下顺序区分。第 1 局黄鑫队在下半区，第 2、3 局在上半区。",
+    "teams": {
+      "月文队": [
+        "唐伟",
+        "陈飞",
+        "小豪",
+        "月文",
+        "小陆"
+      ],
+      "黄鑫队": [
+        "黄鑫",
+        "波波",
+        "王硕",
+        "表弟",
+        "名宇",
+        "金言"
+      ]
+    },
+    "substitution": "名宇在黄鑫队参加第 1、2 局；金言在同队替补参加第 3 局。",
+    "winner": "黄鑫队",
+    "opponent": "月文队",
+    "score": "3:0",
+    "winner_reward": "100.00",
+    "recipients": [
+      "黄鑫",
+      "波波",
+      "王硕",
+      "表弟",
+      "名宇",
+      "金言"
+    ],
+    "total_reward": "600.00"
+  },
+  "user_confirmations": [],
+  "pending_accounts": [],
+  "method": "原图逐行核对账号、英雄、K/D/A、经济、伤害、评分及 MVP/SVP 标记。人员归属读取本次 context；英雄头像与已有英雄参考图比较；位置结合惩戒、辅助任务装备、升级鞋、其他召唤师技能及双方阵容判断。四项队伍目标计数按画面顺序保留。",
+  "games": [
+    {
+      "game_number": 1,
+      "time": "21:30",
+      "duration_minutes": 27,
+      "winner": "黄鑫队",
+      "mvp": "表弟",
+      "svp": "小陆",
+      "position_basis": {
+        "月文队": "唐伟的扎克带惩戒；陈飞的诺提勒斯带点燃并有星界据守；小豪的维克托穿灵能使之靴；月文的俄洛伊带传送走上；小陆的霞带治疗走下。",
+        "黄鑫队": "王硕的雷克塞带惩戒；名宇的布隆有星界据守；波波的辛德拉穿灵能使之靴；表弟的莫德凯撒带点燃走上；黄鑫的卡莎带治疗走下。"
+      },
+      "team_gold_minus_player_display_sum_k": {
+        "月文队": "-0.01",
+        "黄鑫队": "0.01"
+      },
+      "source": "screenshots/2026-12-01/game-1-0788cd09f8ffb07b38669eb10a6f6b775e4cc67fcd1424782d5fb2ab573f4e0e.png",
+      "sha256": "0788cd09f8ffb07b38669eb10a6f6b775e4cc67fcd1424782d5fb2ab573f4e0e"
+    },
+    {
+      "game_number": 2,
+      "time": "22:07",
+      "duration_minutes": 33,
+      "winner": "黄鑫队",
+      "mvp": "表弟",
+      "svp": "唐伟",
+      "position_basis": {
+        "月文队": "唐伟的嘉文四世带惩戒；陈飞的璐璐有扎兹沙克的溃口；月文的潘森穿猩红明朗走中；小豪的阿狸带虚弱走上；小陆的金克丝带净化走下。",
+        "黄鑫队": "王硕的贝蕾亚带惩戒；名宇的锤石有星界据守；波波的菲兹穿猩红明朗走中；表弟的孙悟空带虚弱走上；黄鑫的凯特琳带治疗走下。"
+      },
+      "team_gold_minus_player_display_sum_k": {
+        "月文队": "0.01"
+      },
+      "source": "screenshots/2026-12-01/game-2-1b624396c0b6f67908955970c850fee231d9d0beda976d419e3d24720d05b739.png",
+      "sha256": "1b624396c0b6f67908955970c850fee231d9d0beda976d419e3d24720d05b739"
+    },
+    {
+      "game_number": 3,
+      "time": "22:58",
+      "duration_minutes": 24,
+      "winner": "黄鑫队",
+      "mvp": "表弟",
+      "svp": "唐伟",
+      "position_basis": {
+        "月文队": "唐伟的莉莉娅带惩戒；陈飞的芮尔有星界据守；小豪的塞拉斯穿灵能使之靴走中；月文的沃利贝尔带虚弱走上；小陆的库奇带治疗走下。",
+        "黄鑫队": "王硕的黛安娜带惩戒；金言的阿利斯塔有星界据守；波波的伊泽瑞尔穿灵能使之靴走中；表弟的亚托克斯带点燃走上；黄鑫的希维尔带治疗走下。"
+      },
+      "team_gold_minus_player_display_sum_k": {
+        "黄鑫队": "0.01",
+        "月文队": "-0.01"
+      },
+      "source": "screenshots/2026-12-01/game-3-da0025990c6d7308eba6eb30495224d065da541c2aa74f423fe1f4d0004c2fec.png",
+      "sha256": "da0025990c6d7308eba6eb30495224d065da541c2aa74f423fe1f4d0004c2fec"
+    }
+  ],
+  "pending_positions": [],
+  "limitations": [
+    "分路为原图证据推断，依据记录在各局 position_basis。",
+    "黄鑫、波波、小豪、金言使用当前账本已确认的昵称别名，不补全截图中不可见的账号编号。",
+    "队伍经济与个人显示值加总相差 0.01k 时保留原图显示值。",
+    "第 3 局波波与表弟同为 12.4 分，只有表弟有 MVP 标记，不以同分推断其他 MVP。"
+  ],
+  "local_saved": true,
+  "publication": {
+    "status": "success",
+    "command": "entry --sync",
+    "exit_code": 0,
+    "published_at": "2026-12-02T01:43:45.552578+00:00",
+    "receipt_file": "output/2026-12-01/entry-receipt.json",
+    "receipt": {
+      "synced": true,
+      "file_id": "DBvLlfXzQoOz",
+      "rows": {
+        "个人统计": 27,
+        "比赛记录": 50,
+        "小局明细": 50,
+        "人员名单": 27
+      }
+    },
+    "sync_state_complete": true
+  },
+  "remote_readback": {
+    "status": "verified",
+    "checked_at": "2026-12-02T01:46:26.980303+00:00",
+    "cells_matched": 1330,
+    "by_sheet": {
+      "个人统计": 560,
+      "比赛记录": 408,
+      "小局明细": 306,
+      "人员名单": 56
+    },
+    "image_cells": {
+      "个人统计": 0,
+      "比赛记录": 0,
+      "小局明细": 196,
+      "人员名单": 0
+    },
+    "match_rows": {
+      "比赛记录": 1,
+      "小局明细": 1
+    },
+    "match_image_cells": 3,
+    "mismatch_count": 0,
+    "image_basis": "通过腾讯接口返回的非空 image_url 核对原图单元格存在，不代表独立验证远端图片字节。",
+    "report": "output/2026-12-01/tencent-readback-result.json"
+  },
+  "status": "verified",
+  "formal_json": "input/records/2026-12-01.json",
+  "validation": {
+    "status": "verified",
+    "archive_hashes_match": true,
+    "formal_json_matches_context": true,
+    "team_kda_matches_screenshot": true,
+    "positions_with_value": 30,
+    "rewards": 6,
+    "total_reward": "600.00",
+    "unrelated_records_unchanged": true,
+    "entry_preview": "output/2026-12-01/entry-preview.json",
+    "repeat_preview_unchanged": true,
+    "repeat_preview": "output/2026-12-01/repeat-preview.json"
+  }
+}

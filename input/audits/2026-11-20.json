@@ -1,0 +1,250 @@
+{
+  "audited_on": "2026-11-20",
+  "scope": {
+    "series_id": "2026-11-19",
+    "games": 4,
+    "players": 11,
+    "performances": 40,
+    "originals": 4
+  },
+  "user_request": "11.19-200",
+  "interpretation": {
+    "date": "2026-11-19",
+    "date_basis": "四张原图都显示 11-19。以当前年份 2026 年和账本编号惯例登记。",
+    "format": "BO5",
+    "format_basis": "按截图时间排序有四个有效小局，胜局顺序为月文队、魏巍队、月文队、月文队。依账本赛制按 3 比 1 完赛登记。",
+    "teams": {
+      "月文队": [
+        "月文",
+        "陈飞",
+        "豪哥",
+        "蔡刚",
+        "陈翔"
+      ],
+      "魏巍队": [
+        "名宇",
+        "魏巍",
+        "余文",
+        "余武",
+        "学艺",
+        "龚恒"
+      ]
+    },
+    "team_name_basis": "沿用历史固定队名，以双方四局均出场的月文、魏巍标记各自队伍。",
+    "substitution": "魏巍队前 3 局由余文出场，第 4 局由龚恒出场。",
+    "winner": "月文队",
+    "winner_reward": "200.00",
+    "reward_basis": "按项目约定，日期后的连字符为分隔符，200 表示整场胜方每位实际参赛者登记 200 元。",
+    "recipients": [
+      "月文",
+      "陈飞",
+      "豪哥",
+      "蔡刚",
+      "陈翔"
+    ],
+    "total_reward": "1000.00"
+  },
+  "user_confirmations": [
+    {
+      "question": "请确认 11 月 19 日这两个游戏 ID 分别对应谁（填写账本姓名或群内称呼）\n\n- `胡球抢#50705`，月文队四局均出场\n- 尾号 `#39324`（姿…态），魏巍队第 4 局替下余文",
+      "asked_about": [
+        "胡球抢#50705",
+        "丶姿丿态#39324"
+      ],
+      "user_answer": "豪哥     龚恒",
+      "accounts": {
+        "胡球抢#50705": "豪哥",
+        "丶姿丿态#39324": "龚恒"
+      }
+    },
+    {
+      "series_id": "2026-11-19",
+      "question": "第 2 局月文用奎桑提，豪哥用沃利贝尔。谁走中单？这两格也可以先留待确认。",
+      "user_answer": "月文中单，豪哥上单",
+      "follow_up": "每把都是月文中  豪哥上单",
+      "positions": {
+        "1": {
+          "月文": "中单",
+          "豪哥": "上单"
+        },
+        "2": {
+          "月文": "中单",
+          "豪哥": "上单"
+        },
+        "3": {
+          "月文": "中单",
+          "豪哥": "上单"
+        },
+        "4": {
+          "月文": "中单",
+          "豪哥": "上单"
+        }
+      }
+    }
+  ],
+  "method": "按截图时间逐张核对两队名单、英雄、K/D/A、评分、MVP/SVP 标签、个人经济和英雄伤害、团队经济与目标计数。放大核对头像、召唤师技能和装备栏，英雄与装备图标使用 Riot Data Dragon 参考图比对。分路根据惩戒、辅助装备、三级鞋、装备栏与对位判断。",
+  "games": [
+    {
+      "game_number": 1,
+      "time": "21:10",
+      "duration_minutes": 27,
+      "winner": "月文队",
+      "mvp": "月文",
+      "svp": "魏巍",
+      "position_basis": {
+        "月文队": "约里克有中路任务的三级鞋带链碾碎者，贾克斯带点燃、铁板靴，对位科加斯。贝蕾亚带惩戒，芮尔持星界据守。吉格斯主栏无鞋，和芮尔搭档走下。",
+        "魏巍队": "加里奥有中路任务的三级鞋装甲战靴。嘉文四世带惩戒，诺提勒斯持星界据守。卡莎持多兰之弓与射手装备，科加斯带传送、心之钢对位贾克斯。"
+      },
+      "source": "screenshots/2026-11-19/game-1-19f87e167e95210de8aa7e0bfbdca14785e1e41b7b859da22e444936beaff767.png",
+      "sha256": "19f87e167e95210de8aa7e0bfbdca14785e1e41b7b859da22e444936beaff767"
+    },
+    {
+      "game_number": 2,
+      "time": "21:49",
+      "duration_minutes": 46,
+      "winner": "魏巍队",
+      "mvp": "魏巍",
+      "svp": "月文",
+      "position_basis": {
+        "月文队": "纳亚菲利带惩戒，阿利斯塔持星界据守。萨勒芬妮带治疗，主栏无鞋，持法术输出装备和远见改造。用户确认月文的奎桑提走中、豪哥的沃利贝尔走上，并确认其余三局也是月文中单、豪哥上单。",
+        "魏巍队": "加里奥有中路任务的三级鞋装甲战靴，莫德凯撒带传送走上。嘉文四世带惩戒，诺提勒斯持星界据守，艾希持射手装备和远见改造。"
+      },
+      "source": "screenshots/2026-11-19/game-2-6c286f6cf632beb45561a005d26c3791741edcbde63fa7089a703becef4d30b0.png",
+      "sha256": "6c286f6cf632beb45561a005d26c3791741edcbde63fa7089a703becef4d30b0"
+    },
+    {
+      "game_number": 3,
+      "time": "22:49",
+      "duration_minutes": 33,
+      "winner": "月文队",
+      "mvp": "月文",
+      "svp": "名宇",
+      "position_basis": {
+        "月文队": "永恩有中路任务的三级鞋炮铜胫甲，沃利贝尔带点燃、持水银之靴与心之钢走上。黛安娜带惩戒，芮尔持星界据守，吉格斯主栏无鞋，与芮尔搭档走下。",
+        "魏巍队": "雷克顿有中路任务的三级鞋装甲战靴，科加斯带传送、持心之钢走上。卡兹克带惩戒，诺提勒斯持星界据守，霞持多兰之弓与射手装备。"
+      },
+      "source": "screenshots/2026-11-19/game-3-95fdbbe5cb13e74be64651c196e8939b0bfd64cfd2e09af6409a123c94744717.png",
+      "sha256": "95fdbbe5cb13e74be64651c196e8939b0bfd64cfd2e09af6409a123c94744717"
+    },
+    {
+      "game_number": 4,
+      "time": "23:36",
+      "duration_minutes": 36,
+      "winner": "月文队",
+      "mvp": "月文",
+      "svp": "魏巍",
+      "position_basis": {
+        "月文队": "亚恒有中路任务的三级鞋带链碾碎者，德莱厄斯带疾跑、持水银之靴走上。阿木木带惩戒，泽拉斯持星界据守，吉格斯主栏无鞋，与泽拉斯搭档走下。",
+        "魏巍队": "加里奥有中路任务的三级鞋装甲战靴，莫德凯撒带传送走上。易大师带惩戒，蕾欧娜持星界据守，烬持射手装备和远见改造。"
+      },
+      "source": "screenshots/2026-11-19/game-4-89572e3fb90009ad5633f2d614a9cbe9a8d49db3584e2742bff9afec061c9d31.png",
+      "sha256": "89572e3fb90009ad5633f2d614a9cbe9a8d49db3584e2742bff9afec061c9d31"
+    }
+  ],
+  "formal_json": "input/records/2026-11-19.json",
+  "pending_positions": [],
+  "limitations": [
+    "赛制和固定队名由小局胜负及账本惯例确定。",
+    "余文、余武沿用历史已确认的账号别名，原始显示名记录在截图数据中。",
+    "经济、伤害与目标计数按原图显示值和顺序保存，各队经济与个人显示经济之和可能存在末位舍入差异。"
+  ],
+  "local_saved": true,
+  "publication": {
+    "status": "success",
+    "checked_at": "2026-11-20T11:03:38+08:00",
+    "exit_code": 0,
+    "receipt_file": "output/entry-2026-11-19/position-confirmation/sync-receipt.json",
+    "receipt": {
+      "ok": true,
+      "synced": true,
+      "file_id": "DBvLlfXzQoOz",
+      "rows": {
+        "个人统计": 26,
+        "比赛记录": 35,
+        "小局明细": 35,
+        "人员名单": 26
+      }
+    },
+    "sync_state_complete": true,
+    "original_uploads": {
+      "verified_by": "sync 接口回执",
+      "this_series": 4
+    }
+  },
+  "remote_readback": {
+    "checked_at": "2026-11-20T11:04:37+08:00",
+    "sheets": {
+      "个人统计": {
+        "rows_with_header": 27,
+        "columns": 20,
+        "cells_checked": 540,
+        "cells_matched": 540
+      },
+      "比赛记录": {
+        "rows_with_header": 36,
+        "columns": 8,
+        "cells_checked": 288,
+        "cells_matched": 288
+      },
+      "小局明细": {
+        "rows_with_header": 36,
+        "columns": 6,
+        "cells_checked": 78,
+        "cells_matched": 78,
+        "image_cells_checked_by_publication": 138
+      },
+      "人员名单": {
+        "rows_with_header": 27,
+        "columns": 2,
+        "cells_checked": 54,
+        "cells_matched": 54
+      }
+    },
+    "mismatches": [],
+    "mismatch_count": 0,
+    "status": "verified",
+    "image_basis": "图片上传由发布回执确认。读回逐格比对文字和数值。",
+    "report": "output/entry-2026-11-19/position-confirmation/readback-result.json"
+  },
+  "status": "verified",
+  "validation": {
+    "status": "verified",
+    "games": 4,
+    "performances": 40,
+    "unique_players": 11,
+    "positions_with_value": 40,
+    "positions_pending": [],
+    "rewards": 5,
+    "total_reward": "1000.00",
+    "archive_hashes_match": true,
+    "formal_json_matches_context": true,
+    "historical_detail_unchanged": true,
+    "derived_statistics_checked": true,
+    "entry_preview": "output/entry-2026-11-19/entry-preview.json",
+    "entry_receipt": "output/entry-2026-11-19/entry-saved.json",
+    "repeat_preview": "output/entry-2026-11-19/position-confirmation/repeat-preview.json",
+    "repeat_preview_unchanged": true,
+    "sync_preview": "output/entry-2026-11-19/position-confirmation/sync-preview.json",
+    "context_readback": "output/entry-2026-11-19/position-confirmation/context-saved.json"
+  },
+  "position_update": {
+    "checked_at": "2026-11-20T11:01:37+08:00",
+    "changes": [
+      {
+        "game_number": 2,
+        "name": "月文",
+        "before": null,
+        "after": "中单"
+      },
+      {
+        "game_number": 2,
+        "name": "豪哥",
+        "before": null,
+        "after": "上单"
+      }
+    ],
+    "receipt": "output/entry-2026-11-19/position-confirmation/positions-receipt.json",
+    "previous_audit": "output/entry-2026-11-19/position-confirmation/audit-before.json",
+    "score_rewards_and_other_detail_checked": true
+  }
+}

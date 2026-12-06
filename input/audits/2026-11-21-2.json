@@ -1,0 +1,191 @@
+{
+  "audited_on": "2026-11-21",
+  "scope": {
+    "series_id": "2026-11-20-2",
+    "games": 3,
+    "players": 10,
+    "performances": 30,
+    "originals": 3
+  },
+  "user_request": "11.20 第二场  200",
+  "interpretation": {
+    "date": "2026-11-20",
+    "date_basis": "用户指定为 11 月 20 日第二场。三张原图的日期均为 11 月 21 日，保留各局凌晨时间。",
+    "format": "BO5",
+    "format_basis": "完整三局均为月文队胜，按 BO5 的 3:0 完赛登记。",
+    "teams": {
+      "月文队": [
+        "月文",
+        "新展",
+        "唐伟",
+        "波波",
+        "陈飞"
+      ],
+      "黄鑫队": [
+        "黄鑫",
+        "小白",
+        "王硕",
+        "表弟",
+        "陈翔"
+      ]
+    },
+    "team_name_basis": "沿用账本已有的队名，按各局参赛账号划分固定队伍。",
+    "winner": "月文队",
+    "score": "3:0",
+    "winner_reward": "200.00",
+    "recipients": [
+      "月文",
+      "新展",
+      "唐伟",
+      "波波",
+      "陈飞"
+    ],
+    "total_reward": "1000.00"
+  },
+  "user_confirmations": [
+    {
+      "game_number": 2,
+      "question": "11 月 20 日第二场第 2 局，黄鑫队这边是表弟（卡蜜尔）上单、小白（黛安娜）中单吗？截图里的装备和技能还不足以区分这两个位置。",
+      "user_answer": "表弟上单，小白中单",
+      "positions": {
+        "表弟": "上单",
+        "小白": "中单"
+      }
+    }
+  ],
+  "method": "逐图核对队伍胜负、账号、英雄头像、K/D/A、评分、MVP/SVP、经济、伤害与四项队伍目标计数。召唤师技能、三级鞋和辅助装图标与 Riot Data Dragon 16.23.1 对照。",
+  "games": [
+    {
+      "game_number": 1,
+      "screenshot_date": "2026-11-21",
+      "time": "00:08",
+      "duration_minutes": 29,
+      "winner": "月文队",
+      "mvp": "唐伟",
+      "svp": "表弟",
+      "position_basis": {
+        "月文队": "唐伟的凯隐带惩戒，陈飞的芮尔持星界据守。新展的加里奥穿中路任务三级鞋猩红明朗。月文的俄洛伊持多兰之盾和黑色切割者，对位亚托克斯走上。波波的辛德拉与芮尔走下。",
+        "黄鑫队": "王硕的扎克带惩戒，陈翔的诺提勒斯持星界据守。小白的永恩穿中路任务三级鞋炮铜胫甲。黄鑫的霞持多兰之弓和无尽之刃走下，表弟的亚托克斯对位俄洛伊走上。"
+      },
+      "source": "screenshots/2026-11-20/game-1-6cdbfe22c196d4ebba5572afc4495460a9b43eff29c2ecc02101a88f60172d52.png",
+      "sha256": "6cdbfe22c196d4ebba5572afc4495460a9b43eff29c2ecc02101a88f60172d52"
+    },
+    {
+      "game_number": 2,
+      "screenshot_date": "2026-11-21",
+      "time": "00:45",
+      "duration_minutes": 18,
+      "winner": "月文队",
+      "mvp": "唐伟",
+      "svp": "表弟",
+      "position_basis": {
+        "月文队": "唐伟的婕拉带惩戒，陈飞的诺提勒斯持星界据守。新展的劫穿中路任务三级鞋猩红明朗。波波的伊泽瑞尔持多兰之弓与三相之力走下，月文的沃利贝尔走上。",
+        "黄鑫队": "王硕的贝蕾亚带惩戒，陈翔的芮尔持异世珍藏，黄鑫的霞持多兰之弓与育恩塔尔荒野箭走下。用户确认表弟的卡蜜尔上单、小白的黛安娜中单。"
+      },
+      "source": "screenshots/2026-11-20/game-2-546cb2136ff5cbae6f7137487044e54d912cfc16aa2928fab0fa92d5588a51df.png",
+      "sha256": "546cb2136ff5cbae6f7137487044e54d912cfc16aa2928fab0fa92d5588a51df"
+    },
+    {
+      "game_number": 3,
+      "screenshot_date": "2026-11-21",
+      "time": "01:20",
+      "duration_minutes": 24,
+      "winner": "月文队",
+      "mvp": "唐伟",
+      "svp": "表弟",
+      "position_basis": {
+        "月文队": "唐伟的艾克带惩戒，陈飞的布里茨持星界据守。新展的赵信穿中路任务三级鞋带链碾碎者。波波的伊泽瑞尔持多兰之弓与三相之力走下，月文的永恩走上。",
+        "黄鑫队": "王硕的贝蕾亚带惩戒，陈翔的萨勒芬妮持扎兹沙克的溃口。小白的辛德拉穿中路任务三级鞋灵能使之靴。黄鑫的烬持多兰之弓与收集者走下，表弟的安蓓萨对位永恩走上。"
+      },
+      "source": "screenshots/2026-11-20/game-3-473e1e46bbf26ed8d734c8c9852c474e7d76ed278d54d3f5c9828f7542858d19.png",
+      "sha256": "473e1e46bbf26ed8d734c8c9852c474e7d76ed278d54d3f5c9828f7542858d19"
+    }
+  ],
+  "formal_json": "input/records/2026-11-20-2.json",
+  "pending_positions": [],
+  "limitations": [
+    "波波和黄鑫沿用已登记的账号别名，截图显示名保留原图省略号。",
+    "截图顶部类型为“未知”，按原值保存。"
+  ],
+  "local_saved": true,
+  "validation": {
+    "status": "verified",
+    "games": 3,
+    "performances": 30,
+    "positions_with_value": 30,
+    "rewards": 5,
+    "total_reward": "1000.00",
+    "archive_hashes_match": true,
+    "formal_json_matches_context": true,
+    "historical_detail_unchanged_except_first_series_correction": true,
+    "derived_statistics_checked": true,
+    "repeat_preview_unchanged": true,
+    "same_day_labels_checked": true,
+    "entry_preview": "output/entry-2026-11-20/recheck/second-preview.json",
+    "entry_receipt": "output/entry-2026-11-20/recheck/second-receipt.json",
+    "positions_receipt": "output/entry-2026-11-20/recheck/second-position-receipt.json",
+    "repeat_preview": "output/entry-2026-11-20/recheck/second-repeat.json"
+  },
+  "publication": {
+    "status": "success",
+    "checked_at": "2026-11-21T15:51:05+08:00",
+    "exit_code": 0,
+    "receipt_file": "output/entry-2026-11-20/tencent-publication/sync-receipt.json",
+    "receipt": {
+      "ok": true,
+      "synced": true,
+      "file_id": "DBvLlfXzQoOz",
+      "rows": {
+        "个人统计": 27,
+        "比赛记录": 37,
+        "小局明细": 37,
+        "人员名单": 27
+      }
+    },
+    "sync_state_complete": true,
+    "original_uploads": {
+      "verified_by": "sync 接口回执",
+      "this_series": 3
+    }
+  },
+  "remote_readback": {
+    "sheets": {
+      "个人统计": {
+        "rows_with_header": 28,
+        "columns": 20,
+        "cells_checked": 560,
+        "cells_matched": 560
+      },
+      "比赛记录": {
+        "rows_with_header": 38,
+        "columns": 8,
+        "cells_checked": 304,
+        "cells_matched": 304
+      },
+      "小局明细": {
+        "rows_with_header": 38,
+        "columns": 6,
+        "cells_checked": 84,
+        "cells_matched": 84,
+        "image_cells_checked_by_publication": 144
+      },
+      "人员名单": {
+        "rows_with_header": 28,
+        "columns": 2,
+        "cells_checked": 56,
+        "cells_matched": 56
+      }
+    },
+    "mismatches": [],
+    "image_basis": "图片上传由发布回执确认。读回逐格比对全部文字和数值。",
+    "status": "verified",
+    "checked_at": "2026-11-21T15:52:25+08:00",
+    "mismatch_count": 0,
+    "match_rows_verified": [
+      "2026-11-20\n第1场",
+      "2026-11-20\n第2场"
+    ],
+    "report": "output/entry-2026-11-20/tencent-publication/readback-result.json"
+  },
+  "status": "verified"
+}

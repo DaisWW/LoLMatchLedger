@@ -1,0 +1,221 @@
+{
+  "audited_on": "2026-12-01",
+  "scope": {
+    "series_id": "2026-11-30",
+    "games": 5,
+    "accounts": 11,
+    "performances": 50,
+    "originals": 5,
+    "players": 11
+  },
+  "user_request": "11.30 -100",
+  "interpretation": {
+    "date": "2026-11-30",
+    "format": "BO5",
+    "format_basis": "按开赛时间顺序，五局胜方依次为余武队、月文队、月文队、余武队、月文队。",
+    "team_name_basis": "沿用账本命名习惯，按固定阵容记作月文队和余武队。第 1、2、5 局月文队在画面上半区，第 3、4 局余武队在上半区。余聪第 1 局出场，龚恒第 2 至第 5 局出场，均在余武队。",
+    "teams": {
+      "月文队": [
+        "豪哥",
+        "金言",
+        "学艺",
+        "月文",
+        "蔡刚"
+      ],
+      "余武队": [
+        "余武",
+        "陈翔",
+        "陈飞",
+        "名宇",
+        "余聪",
+        "龚恒"
+      ]
+    },
+    "winner": "月文队",
+    "opponent": "余武队",
+    "score": "3:2",
+    "winner_reward": "100.00",
+    "expected_reward_total": "500.00",
+    "recipients": [
+      "学艺",
+      "月文",
+      "蔡刚",
+      "豪哥",
+      "金言"
+    ]
+  },
+  "user_confirmations": [
+    {
+      "question": "5 局都出场的 Chivo#86756 在账本里对应哪位选手？",
+      "user_answer": "蔡刚  是这个人的账户 同步文档",
+      "accounts": {
+        "Chivo#86756": "蔡刚"
+      }
+    }
+  ],
+  "pending_accounts": [],
+  "method": "按原图逐行核对账号、英雄头像、胜负、K/D/A、经济、伤害、评分和 MVP/SVP 标记。使用已有英雄和装备图谱及 Riot Data Dragon 16.23.1 参考图核对易混图标。分路依据惩戒、辅助任务装备、中路任务鞋、双方阵容及对位。按画面顺序保留四项队伍目标计数。",
+  "games": [
+    {
+      "game_number": 1,
+      "screenshot_date": "2026-11-30",
+      "time": "21:37",
+      "duration_minutes": 43,
+      "winner": "余武队",
+      "mvp": "陈飞",
+      "svp": "蔡刚",
+      "position_basis": {
+        "月文队": "金言的贝蕾亚带惩戒，学艺的斯维因有星界据守，月文的艾瑞莉娅穿带链碾碎者。豪哥的贾克斯带传送走上，蔡刚的泽拉斯走下。",
+        "余武队": "陈飞的安蓓萨带惩戒，余武的萨勒芬妮有扎兹沙克的溃口，名宇的伊泽瑞尔穿猩红明朗。陈翔的科加斯带传送走上，余聪的维克兹走下。"
+      },
+      "team_gold_minus_player_display_sum_k": {
+        "月文队": "-0.01",
+        "余武队": "-0.01"
+      },
+      "source": "screenshots/2026-11-30/game-1-ff62cb49e291dc9f008a3bcb4116bfa77d0eee087d30fd016b8b01895ca09fd3.png",
+      "sha256": "ff62cb49e291dc9f008a3bcb4116bfa77d0eee087d30fd016b8b01895ca09fd3"
+    },
+    {
+      "game_number": 2,
+      "screenshot_date": "2026-11-30",
+      "time": "22:34",
+      "duration_minutes": 41,
+      "winner": "月文队",
+      "mvp": "金言",
+      "svp": "名宇",
+      "position_basis": {
+        "月文队": "金言的凯隐带惩戒，学艺的阿利斯塔有星界据守，月文的辛德拉穿灵能使之靴。豪哥的贾克斯走上，蔡刚的泽拉斯走下。",
+        "余武队": "陈飞的嘉文四世带惩戒，余武的蕾欧娜有星界据守，名宇的菲兹穿猩红明朗。陈翔的蒙多医生走上，龚恒的维克兹走下。"
+      },
+      "team_gold_minus_player_display_sum_k": {
+        "月文队": "0.01",
+        "余武队": "-0.01"
+      },
+      "source": "screenshots/2026-11-30/game-2-c897130f260ff657ee5a47328d948b6ec38bf3514cc7303f44d5bd33d7c4fdba.png",
+      "sha256": "c897130f260ff657ee5a47328d948b6ec38bf3514cc7303f44d5bd33d7c4fdba"
+    },
+    {
+      "game_number": 3,
+      "screenshot_date": "2026-11-30",
+      "time": "23:29",
+      "duration_minutes": 34,
+      "winner": "月文队",
+      "mvp": "月文",
+      "svp": "龚恒",
+      "position_basis": {
+        "月文队": "金言的黛安娜带惩戒，学艺的阿利斯塔有星界据守，月文的永恩穿炮铜胫甲。豪哥的德莱厄斯走上，蔡刚的泽拉斯走下。",
+        "余武队": "陈飞的嘉文四世带惩戒，余武的斯维因有星界据守，名宇的维克托穿灵能使之靴。陈翔的莫德凯撒走上，龚恒的吉格斯走下。"
+      },
+      "team_gold_minus_player_display_sum_k": {
+        "余武队": "0.01",
+        "月文队": "0.01"
+      },
+      "source": "screenshots/2026-11-30/game-3-359c2a10c3283d484427602ad84d033d649071a1b0c19fea0d9ae4a117bea077.png",
+      "sha256": "359c2a10c3283d484427602ad84d033d649071a1b0c19fea0d9ae4a117bea077"
+    },
+    {
+      "game_number": 4,
+      "screenshot_date": "2026-12-01",
+      "time": "00:12",
+      "duration_minutes": 35,
+      "winner": "余武队",
+      "mvp": "龚恒",
+      "svp": "蔡刚",
+      "position_basis": {
+        "月文队": "金言的李青带惩戒，学艺的阿利斯塔有星界据守，月文的阿卡丽穿灵能使之靴。豪哥的德莱厄斯走上，蔡刚的泽拉斯走下。",
+        "余武队": "陈飞的安蓓萨带惩戒，余武的斯维因有星界据守，名宇的拉克丝穿猩红明朗。陈翔的瑟提走上，龚恒的吉格斯走下。"
+      },
+      "team_gold_minus_player_display_sum_k": {},
+      "source": "screenshots/2026-11-30/game-4-79693ab6379a3a50fe5168991337be35a761136a25efa49e8fc4e157f07a3b63.png",
+      "sha256": "79693ab6379a3a50fe5168991337be35a761136a25efa49e8fc4e157f07a3b63"
+    },
+    {
+      "game_number": 5,
+      "screenshot_date": "2026-12-01",
+      "time": "01:02",
+      "duration_minutes": 28,
+      "winner": "月文队",
+      "mvp": "金言",
+      "svp": "陈飞",
+      "position_basis": {
+        "月文队": "金言的扎克带惩戒，学艺的诺提勒斯有星界据守，月文的瑟提穿装甲战靴。豪哥的沃利贝尔走上，蔡刚的泽拉斯走下。",
+        "余武队": "陈飞的安蓓萨带惩戒，余武的斯维因有星界据守，名宇的厄加特穿装甲战靴。陈翔的亚恒走上，龚恒的维迦走下。"
+      },
+      "team_gold_minus_player_display_sum_k": {
+        "余武队": "-0.01"
+      },
+      "source": "screenshots/2026-11-30/game-5-53e12b575ac9de8de41b229a9cc0c2349098de21c3ad88fdcd7f5d0241071f60.png",
+      "sha256": "53e12b575ac9de8de41b229a9cc0c2349098de21c3ad88fdcd7f5d0241071f60"
+    }
+  ],
+  "pending_positions": [],
+  "limitations": [
+    "第 4、5 局截图为 12 月 1 日 00:12 和 01:02，和前三局按开赛日合并归入 11 月 30 日。",
+    "金言和余武沿用账本已登记的账号别名，截图显示名保留画面文字。",
+    "分路为截图推断。队伍经济与个人显示值加总相差 0.01k 时保留原图显示值。"
+  ],
+  "local_saved": true,
+  "validation": {
+    "status": "verified",
+    "archive_hashes_match": true,
+    "formal_json_matches_context": true,
+    "team_kda_matches_screenshot": true,
+    "positions_with_value": 50,
+    "rewards": 5,
+    "total_reward": "500.00",
+    "entry_preview": "output/2026-11-30/entry-preview.json",
+    "repeat_preview_unchanged": true,
+    "repeat_preview": "output/2026-11-30/repeat-preview.json"
+  },
+  "publication": {
+    "status": "success",
+    "attempts": [
+      {
+        "command": "entry --sync",
+        "exit_code": 1,
+        "local_saved": true,
+        "reason": "Windows 拒绝原子替换腾讯同步状态文件（WinError 5）。"
+      },
+      {
+        "command": "sync",
+        "exit_code": 0,
+        "synced": true
+      }
+    ],
+    "published_at": "2026-12-01T03:04:25+00:00",
+    "command": "sync",
+    "exit_code": 0,
+    "receipt_file": "output/2026-11-30/sync-receipt.json",
+    "receipt": {
+      "ok": true,
+      "synced": true,
+      "file_id": "DBvLlfXzQoOz",
+      "rows": {
+        "个人统计": 27,
+        "比赛记录": 49,
+        "小局明细": 49,
+        "人员名单": 27
+      }
+    },
+    "sync_state_complete": true
+  },
+  "remote_readback": {
+    "status": "verified",
+    "checked_at": "2026-12-01T03:05:05+00:00",
+    "match_rows": {
+      "比赛记录": 1,
+      "小局明细": 1
+    },
+    "player_rows": {
+      "个人统计": 19,
+      "人员名单": 18
+    },
+    "match_image_cells": 5,
+    "cells_matched": 1316,
+    "mismatch_count": 0,
+    "report": "output/2026-11-30/tencent-readback-result.json",
+    "image_basis": "通过腾讯接口返回的 image_url 核对对应图片单元格是否有图。"
+  },
+  "status": "verified",
+  "formal_json": "input/records/2026-11-30.json"
+}

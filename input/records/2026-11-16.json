@@ -1,0 +1,982 @@
+{
+  "series": {
+    "id": "2026-11-16",
+    "date": "2026-11-16",
+    "format": "BO5",
+    "teams": [
+      "月文队",
+      "魏巍队"
+    ]
+  },
+  "winner_reward": "200.00",
+  "games": [
+    {
+      "series_id": "2026-11-16",
+      "game_number": 1,
+      "winner": "月文队",
+      "source": "screenshots/2026-11-16/game-1-2931b8ef901b168273b169d309d1b025dd6251301922ad9fda623d56bd514da4.png",
+      "players": [
+        {
+          "name": "陈飞",
+          "account": "武汉洛文#60325",
+          "team": "魏巍队",
+          "champion": "阿木木",
+          "kills": 0,
+          "deaths": 7,
+          "assists": 8,
+          "rating": 5.7,
+          "mvp": false,
+          "position": "打野"
+        },
+        {
+          "name": "小豪",
+          "account": "毕加索真不如桐叶",
+          "team": "魏巍队",
+          "champion": "奥恩",
+          "kills": 2,
+          "deaths": 4,
+          "assists": 5,
+          "rating": 9.1,
+          "mvp": false,
+          "position": "上单"
+        },
+        {
+          "name": "波波",
+          "account": "小蜜疯提莫爽爽粉",
+          "team": "魏巍队",
+          "champion": "泽拉斯",
+          "kills": 7,
+          "deaths": 4,
+          "assists": 5,
+          "rating": 11.1,
+          "mvp": false,
+          "position": "中单"
+        },
+        {
+          "name": "魏巍",
+          "account": "Nevermore0#65760",
+          "team": "魏巍队",
+          "champion": "崔丝塔娜",
+          "kills": 5,
+          "deaths": 2,
+          "assists": 2,
+          "rating": 12.2,
+          "mvp": true,
+          "position": "下路"
+        },
+        {
+          "name": "名宇",
+          "account": "Fajor#27107",
+          "team": "魏巍队",
+          "champion": "深海泰坦",
+          "kills": 1,
+          "deaths": 8,
+          "assists": 6,
+          "rating": 3.9,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "小陆",
+          "account": "莫、 LBB#50891",
+          "team": "月文队",
+          "champion": "祖安狂人",
+          "kills": 6,
+          "deaths": 1,
+          "assists": 5,
+          "rating": 14.7,
+          "mvp": true,
+          "position": "上单"
+        },
+        {
+          "name": "月文",
+          "account": "西郊比克王#53115",
+          "team": "月文队",
+          "champion": "永恩",
+          "kills": 2,
+          "deaths": 5,
+          "assists": 6,
+          "rating": 6.5,
+          "mvp": false,
+          "position": "中单"
+        },
+        {
+          "name": "金言",
+          "account": "ZERO小女子有礼了",
+          "team": "月文队",
+          "champion": "牛头酋长",
+          "kills": 0,
+          "deaths": 2,
+          "assists": 14,
+          "rating": 8.4,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "小白",
+          "account": "峡谷努努王#53846",
+          "team": "月文队",
+          "champion": "艾克",
+          "kills": 11,
+          "deaths": 4,
+          "assists": 9,
+          "rating": 12.7,
+          "mvp": false,
+          "position": "打野"
+        },
+        {
+          "name": "世聪",
+          "account": "抹掉丶祝福#17603",
+          "team": "月文队",
+          "champion": "厄运小姐",
+          "kills": 6,
+          "deaths": 3,
+          "assists": 7,
+          "rating": 9.5,
+          "mvp": false,
+          "position": "下路"
+        }
+      ],
+      "screenshot": {
+        "time": "21:28",
+        "duration_minutes": 32,
+        "type": "未知",
+        "headline": "15/25",
+        "teams": {
+          "魏巍队": {
+            "kills": 15,
+            "deaths": 25,
+            "assists": 26,
+            "gold": "53.92k",
+            "objectives": [
+              3,
+              0,
+              1,
+              0
+            ]
+          },
+          "月文队": {
+            "kills": 25,
+            "deaths": 15,
+            "assists": 41,
+            "gold": "60.90k",
+            "objectives": [
+              7,
+              1,
+              0,
+              4
+            ]
+          }
+        },
+        "players": [
+          {
+            "account": "武汉洛文#60325",
+            "display_name": "武汉洛文#60325",
+            "gold": "9.58k",
+            "damage": "14.0k",
+            "rating": "5.7",
+            "mvp": false
+          },
+          {
+            "account": "毕加索真不如桐叶",
+            "display_name": "毕加索真不如桐叶#82...",
+            "gold": "9.23k",
+            "damage": "21.6k",
+            "rating": "9.1",
+            "mvp": false
+          },
+          {
+            "account": "小蜜疯提莫爽爽粉",
+            "display_name": "小蜜疯提莫爽爽粉#79...",
+            "gold": "12.76k",
+            "damage": "44.9k",
+            "rating": "11.1",
+            "mvp": false
+          },
+          {
+            "account": "Nevermore0#65760",
+            "display_name": "Nevermore0#65760",
+            "gold": "14.42k",
+            "damage": "30.5k",
+            "rating": "12.2",
+            "mvp": true
+          },
+          {
+            "account": "Fajor#27107",
+            "display_name": "Fajor#27107",
+            "gold": "7.93k",
+            "damage": "8.9k",
+            "rating": "3.9",
+            "mvp": false
+          },
+          {
+            "account": "莫、 LBB#50891",
+            "display_name": "莫、 LBB#50891",
+            "gold": "14.15k",
+            "damage": "32.2k",
+            "rating": "14.7",
+            "mvp": true
+          },
+          {
+            "account": "西郊比克王#53115",
+            "display_name": "西郊比克王#53115",
+            "gold": "10.13k",
+            "damage": "18.9k",
+            "rating": "6.5",
+            "mvp": false
+          },
+          {
+            "account": "ZERO小女子有礼了",
+            "display_name": "ZERO小女子有礼了#7...",
+            "gold": "8.63k",
+            "damage": "5.1k",
+            "rating": "8.4",
+            "mvp": false
+          },
+          {
+            "account": "峡谷努努王#53846",
+            "display_name": "峡谷努努王#53846",
+            "gold": "15.37k",
+            "damage": "27.8k",
+            "rating": "12.7",
+            "mvp": false
+          },
+          {
+            "account": "抹掉丶祝福#17603",
+            "display_name": "抹掉、 祝福#17603",
+            "gold": "12.62k",
+            "damage": "17.3k",
+            "rating": "9.5",
+            "mvp": false
+          }
+        ]
+      }
+    },
+    {
+      "series_id": "2026-11-16",
+      "game_number": 2,
+      "winner": "魏巍队",
+      "source": "screenshots/2026-11-16/game-2-2da7f0f42d5b6d0a4b9316f95c41d0fb2fa31c4008605aea4050003245e55f22.png",
+      "players": [
+        {
+          "name": "陈飞",
+          "account": "武汉洛文#60325",
+          "team": "魏巍队",
+          "champion": "嘉文四世",
+          "kills": 7,
+          "deaths": 4,
+          "assists": 24,
+          "rating": 10.3,
+          "mvp": false,
+          "position": "打野"
+        },
+        {
+          "name": "名宇",
+          "account": "Fajor#27107",
+          "team": "魏巍队",
+          "champion": "深海泰坦",
+          "kills": 0,
+          "deaths": 4,
+          "assists": 24,
+          "rating": 5.2,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "波波",
+          "account": "小蜜疯提莫爽爽粉",
+          "team": "魏巍队",
+          "champion": "阿卡丽",
+          "kills": 15,
+          "deaths": 4,
+          "assists": 12,
+          "rating": 10.3,
+          "mvp": false,
+          "position": "中单"
+        },
+        {
+          "name": "小豪",
+          "account": "毕加索真不如桐叶",
+          "team": "魏巍队",
+          "champion": "安蓓萨",
+          "kills": 6,
+          "deaths": 4,
+          "assists": 14,
+          "rating": 10.7,
+          "mvp": true,
+          "position": "上单"
+        },
+        {
+          "name": "魏巍",
+          "account": "Nevermore0#65760",
+          "team": "魏巍队",
+          "champion": "崔丝塔娜",
+          "kills": 6,
+          "deaths": 4,
+          "assists": 11,
+          "rating": 9.2,
+          "mvp": false,
+          "position": "下路"
+        },
+        {
+          "name": "世聪",
+          "account": "抹掉丶祝福#17603",
+          "team": "月文队",
+          "champion": "烬",
+          "kills": 3,
+          "deaths": 7,
+          "assists": 6,
+          "rating": 5.4,
+          "mvp": false,
+          "position": "下路"
+        },
+        {
+          "name": "金言",
+          "account": "ZERO小女子有礼了",
+          "team": "月文队",
+          "champion": "蕾欧娜",
+          "kills": 0,
+          "deaths": 7,
+          "assists": 13,
+          "rating": 4.5,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "小白",
+          "account": "峡谷努努王#53846",
+          "team": "月文队",
+          "champion": "艾克",
+          "kills": 6,
+          "deaths": 9,
+          "assists": 8,
+          "rating": 7.7,
+          "mvp": false,
+          "position": "打野"
+        },
+        {
+          "name": "月文",
+          "account": "西郊比克王#53115",
+          "team": "月文队",
+          "champion": "辛德拉",
+          "kills": 3,
+          "deaths": 6,
+          "assists": 5,
+          "rating": 6.9,
+          "mvp": false,
+          "position": "中单"
+        },
+        {
+          "name": "小陆",
+          "account": "莫、 LBB#50891",
+          "team": "月文队",
+          "champion": "祖安狂人",
+          "kills": 8,
+          "deaths": 5,
+          "assists": 6,
+          "rating": 13.1,
+          "mvp": true,
+          "position": "上单"
+        }
+      ],
+      "screenshot": {
+        "time": "22:13",
+        "duration_minutes": 45,
+        "type": "未知",
+        "headline": "34/20",
+        "teams": {
+          "魏巍队": {
+            "kills": 34,
+            "deaths": 20,
+            "assists": 85,
+            "gold": "86.44k",
+            "objectives": [
+              10,
+              1,
+              1,
+              4
+            ]
+          },
+          "月文队": {
+            "kills": 20,
+            "deaths": 34,
+            "assists": 38,
+            "gold": "77.07k",
+            "objectives": [
+              4,
+              0,
+              0,
+              2
+            ]
+          }
+        },
+        "players": [
+          {
+            "account": "武汉洛文#60325",
+            "display_name": "武汉洛文#60325",
+            "gold": "19.14k",
+            "damage": "43.8k",
+            "rating": "10.3",
+            "mvp": false
+          },
+          {
+            "account": "Fajor#27107",
+            "display_name": "Fajor#27107",
+            "gold": "12.34k",
+            "damage": "14.9k",
+            "rating": "5.2",
+            "mvp": false
+          },
+          {
+            "account": "小蜜疯提莫爽爽粉",
+            "display_name": "小蜜疯提莫爽爽粉#79...",
+            "gold": "17.99k",
+            "damage": "59.9k",
+            "rating": "10.3",
+            "mvp": false
+          },
+          {
+            "account": "毕加索真不如桐叶",
+            "display_name": "毕加索真不如桐叶#82...",
+            "gold": "18.11k",
+            "damage": "74.4k",
+            "rating": "10.7",
+            "mvp": true
+          },
+          {
+            "account": "Nevermore0#65760",
+            "display_name": "Nevermore0#65760",
+            "gold": "18.87k",
+            "damage": "52.8k",
+            "rating": "9.2",
+            "mvp": false
+          },
+          {
+            "account": "抹掉丶祝福#17603",
+            "display_name": "抹掉、 祝福#17603",
+            "gold": "14.93k",
+            "damage": "23.4k",
+            "rating": "5.4",
+            "mvp": false
+          },
+          {
+            "account": "ZERO小女子有礼了",
+            "display_name": "ZERO小女子有礼了#7...",
+            "gold": "10.27k",
+            "damage": "7.8k",
+            "rating": "4.5",
+            "mvp": false
+          },
+          {
+            "account": "峡谷努努王#53846",
+            "display_name": "峡谷努努王#53846",
+            "gold": "17.55k",
+            "damage": "26.7k",
+            "rating": "7.7",
+            "mvp": false
+          },
+          {
+            "account": "西郊比克王#53115",
+            "display_name": "西郊比克王#53115",
+            "gold": "15.54k",
+            "damage": "26.1k",
+            "rating": "6.9",
+            "mvp": false
+          },
+          {
+            "account": "莫、 LBB#50891",
+            "display_name": "莫、 LBB#50891",
+            "gold": "18.78k",
+            "damage": "51.5k",
+            "rating": "13.1",
+            "mvp": true
+          }
+        ]
+      }
+    },
+    {
+      "series_id": "2026-11-16",
+      "game_number": 3,
+      "winner": "月文队",
+      "source": "screenshots/2026-11-16/game-3-79f663b9f3664859d0c297590e9a8d7717decdf15add054da1a68eca8b6d7a68.png",
+      "players": [
+        {
+          "name": "波波",
+          "account": "小蜜疯提莫爽爽粉",
+          "team": "魏巍队",
+          "champion": "科加斯",
+          "kills": 9,
+          "deaths": 8,
+          "assists": 7,
+          "rating": 11.2,
+          "mvp": false,
+          "position": "中单"
+        },
+        {
+          "name": "名宇",
+          "account": "Fajor#27107",
+          "team": "魏巍队",
+          "champion": "深海泰坦",
+          "kills": 0,
+          "deaths": 12,
+          "assists": 10,
+          "rating": 3.7,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "小豪",
+          "account": "毕加索真不如桐叶",
+          "team": "魏巍队",
+          "champion": "永恩",
+          "kills": 8,
+          "deaths": 6,
+          "assists": 4,
+          "rating": 12.3,
+          "mvp": true,
+          "position": "上单"
+        },
+        {
+          "name": "陈飞",
+          "account": "武汉洛文#60325",
+          "team": "魏巍队",
+          "champion": "嘉文四世",
+          "kills": 3,
+          "deaths": 5,
+          "assists": 10,
+          "rating": 10.5,
+          "mvp": false,
+          "position": "打野"
+        },
+        {
+          "name": "魏巍",
+          "account": "Nevermore0#65760",
+          "team": "魏巍队",
+          "champion": "皮城女警",
+          "kills": 1,
+          "deaths": 6,
+          "assists": 7,
+          "rating": 9.5,
+          "mvp": false,
+          "position": "下路"
+        },
+        {
+          "name": "小白",
+          "account": "峡谷努努王#53846",
+          "team": "月文队",
+          "champion": "艾克",
+          "kills": 9,
+          "deaths": 5,
+          "assists": 15,
+          "rating": 13.1,
+          "mvp": false,
+          "position": "打野"
+        },
+        {
+          "name": "小陆",
+          "account": "莫、 LBB#50891",
+          "team": "月文队",
+          "champion": "菲奥娜",
+          "kills": 8,
+          "deaths": 6,
+          "assists": 10,
+          "rating": 10.9,
+          "mvp": false,
+          "position": "上单"
+        },
+        {
+          "name": "月文",
+          "account": "西郊比克王#53115",
+          "team": "月文队",
+          "champion": "约里克",
+          "kills": 1,
+          "deaths": 7,
+          "assists": 14,
+          "rating": 7.4,
+          "mvp": false,
+          "position": "中单"
+        },
+        {
+          "name": "金言",
+          "account": "ZERO小女子有礼了",
+          "team": "月文队",
+          "champion": "塔姆",
+          "kills": 9,
+          "deaths": 1,
+          "assists": 18,
+          "rating": 15.3,
+          "mvp": true,
+          "position": "辅助"
+        },
+        {
+          "name": "世聪",
+          "account": "抹掉丶祝福#17603",
+          "team": "月文队",
+          "champion": "卡莎",
+          "kills": 10,
+          "deaths": 2,
+          "assists": 13,
+          "rating": 13.6,
+          "mvp": false,
+          "position": "下路"
+        }
+      ],
+      "screenshot": {
+        "time": "23:12",
+        "duration_minutes": 36,
+        "type": "未知",
+        "headline": "21/37",
+        "teams": {
+          "魏巍队": {
+            "kills": 21,
+            "deaths": 37,
+            "assists": 38,
+            "gold": "65.08k",
+            "objectives": [
+              4,
+              0,
+              1,
+              2
+            ]
+          },
+          "月文队": {
+            "kills": 37,
+            "deaths": 21,
+            "assists": 70,
+            "gold": "74.47k",
+            "objectives": [
+              10,
+              2,
+              1,
+              4
+            ]
+          }
+        },
+        "players": [
+          {
+            "account": "小蜜疯提莫爽爽粉",
+            "display_name": "小蜜疯提莫爽爽粉#79...",
+            "gold": "14.03k",
+            "damage": "41.9k",
+            "rating": "11.2",
+            "mvp": false
+          },
+          {
+            "account": "Fajor#27107",
+            "display_name": "Fajor#27107",
+            "gold": "8.54k",
+            "damage": "6.7k",
+            "rating": "3.7",
+            "mvp": false
+          },
+          {
+            "account": "毕加索真不如桐叶",
+            "display_name": "毕加索真不如桐叶#82...",
+            "gold": "14.66k",
+            "damage": "37.0k",
+            "rating": "12.3",
+            "mvp": true
+          },
+          {
+            "account": "武汉洛文#60325",
+            "display_name": "武汉洛文#60325",
+            "gold": "13.86k",
+            "damage": "17.7k",
+            "rating": "10.5",
+            "mvp": false
+          },
+          {
+            "account": "Nevermore0#65760",
+            "display_name": "Nevermore0#65760",
+            "gold": "13.99k",
+            "damage": "27.0k",
+            "rating": "9.5",
+            "mvp": false
+          },
+          {
+            "account": "峡谷努努王#53846",
+            "display_name": "峡谷努努王#53846",
+            "gold": "16.22k",
+            "damage": "33.8k",
+            "rating": "13.1",
+            "mvp": false
+          },
+          {
+            "account": "莫、 LBB#50891",
+            "display_name": "莫、 LBB#50891",
+            "gold": "16.93k",
+            "damage": "24.7k",
+            "rating": "10.9",
+            "mvp": false
+          },
+          {
+            "account": "西郊比克王#53115",
+            "display_name": "西郊比克王#53115",
+            "gold": "11.98k",
+            "damage": "17.6k",
+            "rating": "7.4",
+            "mvp": false
+          },
+          {
+            "account": "ZERO小女子有礼了",
+            "display_name": "ZERO小女子有礼了#7...",
+            "gold": "14.07k",
+            "damage": "21.5k",
+            "rating": "15.3",
+            "mvp": true
+          },
+          {
+            "account": "抹掉丶祝福#17603",
+            "display_name": "抹掉、 祝福#17603",
+            "gold": "15.27k",
+            "damage": "31.1k",
+            "rating": "13.6",
+            "mvp": false
+          }
+        ]
+      }
+    },
+    {
+      "series_id": "2026-11-16",
+      "game_number": 4,
+      "winner": "月文队",
+      "source": "screenshots/2026-11-16/game-4-f9c18edae7c3a3a2eac35fa26ed5e365aa237cde63c035dbb19200430fa0133f.png",
+      "players": [
+        {
+          "name": "陈飞",
+          "account": "武汉洛文#60325",
+          "team": "魏巍队",
+          "champion": "嘉文四世",
+          "kills": 2,
+          "deaths": 7,
+          "assists": 13,
+          "rating": 6.0,
+          "mvp": false,
+          "position": "打野"
+        },
+        {
+          "name": "魏巍",
+          "account": "Nevermore0#65760",
+          "team": "魏巍队",
+          "champion": "卡莎",
+          "kills": 5,
+          "deaths": 4,
+          "assists": 6,
+          "rating": 10.7,
+          "mvp": false,
+          "position": "下路"
+        },
+        {
+          "name": "波波",
+          "account": "小蜜疯提莫爽爽粉",
+          "team": "魏巍队",
+          "champion": "异画师",
+          "kills": 5,
+          "deaths": 2,
+          "assists": 5,
+          "rating": 11.7,
+          "mvp": true,
+          "position": "中单"
+        },
+        {
+          "name": "名宇",
+          "account": "Fajor#27107",
+          "team": "魏巍队",
+          "champion": "星籁歌姬",
+          "kills": 4,
+          "deaths": 6,
+          "assists": 8,
+          "rating": 6.0,
+          "mvp": false,
+          "position": "辅助"
+        },
+        {
+          "name": "小豪",
+          "account": "毕加索真不如桐叶",
+          "team": "魏巍队",
+          "champion": "安蓓萨",
+          "kills": 3,
+          "deaths": 8,
+          "assists": 3,
+          "rating": 6.8,
+          "mvp": false,
+          "position": "上单"
+        },
+        {
+          "name": "世聪",
+          "account": "抹掉丶祝福#17603",
+          "team": "月文队",
+          "champion": "皮城女警",
+          "kills": 12,
+          "deaths": 4,
+          "assists": 3,
+          "rating": 9.5,
+          "mvp": false,
+          "position": "下路"
+        },
+        {
+          "name": "月文",
+          "account": "西郊比克王#53115",
+          "team": "月文队",
+          "champion": "维克兹",
+          "kills": 5,
+          "deaths": 4,
+          "assists": 9,
+          "rating": 7.4,
+          "mvp": false,
+          "position": "中单"
+        },
+        {
+          "name": "小白",
+          "account": "峡谷努努王#53846",
+          "team": "月文队",
+          "champion": "孙悟空",
+          "kills": 5,
+          "deaths": 4,
+          "assists": 11,
+          "rating": 9.4,
+          "mvp": false,
+          "position": "打野"
+        },
+        {
+          "name": "小陆",
+          "account": "莫、 LBB#50891",
+          "team": "月文队",
+          "champion": "奎桑提",
+          "kills": 5,
+          "deaths": 4,
+          "assists": 5,
+          "rating": 10.0,
+          "mvp": true,
+          "position": "上单"
+        },
+        {
+          "name": "金言",
+          "account": "ZERO小女子有礼了",
+          "team": "月文队",
+          "champion": "深海泰坦",
+          "kills": 0,
+          "deaths": 3,
+          "assists": 18,
+          "rating": 6.8,
+          "mvp": false,
+          "position": "辅助"
+        }
+      ],
+      "screenshot": {
+        "time": "23:58",
+        "duration_minutes": 37,
+        "type": "未知",
+        "headline": "19/27",
+        "teams": {
+          "魏巍队": {
+            "kills": 19,
+            "deaths": 27,
+            "assists": 35,
+            "gold": "65.00k",
+            "objectives": [
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "月文队": {
+            "kills": 27,
+            "deaths": 19,
+            "assists": 46,
+            "gold": "74.75k",
+            "objectives": [
+              11,
+              4,
+              1,
+              6
+            ]
+          }
+        },
+        "players": [
+          {
+            "account": "武汉洛文#60325",
+            "display_name": "武汉洛文#60325",
+            "gold": "12.18k",
+            "damage": "8.8k",
+            "rating": "6.0",
+            "mvp": false
+          },
+          {
+            "account": "Nevermore0#65760",
+            "display_name": "Nevermore0#65760",
+            "gold": "16.28k",
+            "damage": "19.2k",
+            "rating": "10.7",
+            "mvp": false
+          },
+          {
+            "account": "小蜜疯提莫爽爽粉",
+            "display_name": "小蜜疯提莫爽爽粉#79...",
+            "gold": "14.38k",
+            "damage": "36.6k",
+            "rating": "11.7",
+            "mvp": true
+          },
+          {
+            "account": "Fajor#27107",
+            "display_name": "Fajor#27107",
+            "gold": "10.06k",
+            "damage": "11.0k",
+            "rating": "6.0",
+            "mvp": false
+          },
+          {
+            "account": "毕加索真不如桐叶",
+            "display_name": "毕加索真不如桐叶#82...",
+            "gold": "12.10k",
+            "damage": "28.0k",
+            "rating": "6.8",
+            "mvp": false
+          },
+          {
+            "account": "抹掉丶祝福#17603",
+            "display_name": "抹掉、 祝福#17603",
+            "gold": "18.45k",
+            "damage": "25.0k",
+            "rating": "9.5",
+            "mvp": false
+          },
+          {
+            "account": "西郊比克王#53115",
+            "display_name": "西郊比克王#53115",
+            "gold": "13.22k",
+            "damage": "29.2k",
+            "rating": "7.4",
+            "mvp": false
+          },
+          {
+            "account": "峡谷努努王#53846",
+            "display_name": "峡谷努努王#53846",
+            "gold": "15.44k",
+            "damage": "20.3k",
+            "rating": "9.4",
+            "mvp": false
+          },
+          {
+            "account": "莫、 LBB#50891",
+            "display_name": "莫、 LBB#50891",
+            "gold": "16.45k",
+            "damage": "23.0k",
+            "rating": "10.0",
+            "mvp": true
+          },
+          {
+            "account": "ZERO小女子有礼了",
+            "display_name": "ZERO小女子有礼了#7...",
+            "gold": "11.20k",
+            "damage": "6.1k",
+            "rating": "6.8",
+            "mvp": false
+          }
+        ]
+      }
+    }
+  ]
+}
