@@ -1,0 +1,209 @@
+{
+  "date": "2026-12-07",
+  "series_id": "2026-12-07",
+  "request": "11.7-100",
+  "formal_json": "input/records/2026-12-07.json",
+  "user_confirmations": [
+    {
+      "field": "系列赛日期",
+      "original": "11.7-100",
+      "quote": "12 月 7 日（截图日期）"
+    }
+  ],
+  "date_and_team_basis": "前四局均在 12 月 7 日开局，第五局于 12 月 8 日 00:25 开局。按用户确认，以首局日期登记整场。截图没有队名，依据首局阵容沿用账本中的月文队、魏巍队。",
+  "participant_basis": "按账号匹配截图每行，月文队五局阵容一致。魏巍队的余文（Daydream）出场第 1、3 局，余武（Sharonu）出场第 2、4、5 局。其完整屏显名与历史原图对应，使用已登记别名。黄鑫采用已登记昵称，原始资料保留截断的 #53...。",
+  "series": {
+    "format": "BO5",
+    "teams": {
+      "月文队": [
+        "月文",
+        "蔡刚",
+        "表弟",
+        "陈翔",
+        "陈飞"
+      ],
+      "魏巍队": [
+        "余文",
+        "余武",
+        "名宇",
+        "学艺",
+        "魏巍",
+        "黄鑫"
+      ]
+    },
+    "winner": "月文队",
+    "score": "3:2"
+  },
+  "rewards": {
+    "per_person": "100.00",
+    "recipients": [
+      "表弟",
+      "陈飞",
+      "陈翔",
+      "蔡刚",
+      "月文"
+    ],
+    "total": "500.00"
+  },
+  "games": [
+    {
+      "game_number": 1,
+      "source": "screenshots/2026-12-07/game-1-e5e37329d5f40151ce29826b6a17e0cfe4c626ae08f38bdc02451e44a38b60d6.png",
+      "sha256": "e5e37329d5f40151ce29826b6a17e0cfe4c626ae08f38bdc02451e44a38b60d6",
+      "screenshot_date": "2026-12-07",
+      "time": "21:29",
+      "duration_minutes": 31,
+      "winner": "魏巍队",
+      "mvp": "余文",
+      "svp": "表弟",
+      "position_basis": {
+        "月文队": "陈飞的黛安娜带惩戒，陈翔的芮尔持星界据守。表弟的永恩有中路任务鞋炮铜胫甲，月文的卡蜜尔带点燃走上，蔡刚的泽拉斯与芮尔走下。",
+        "魏巍队": "名宇的赵信带惩戒，学艺的诺提勒斯持星界据守。黄鑫的维迦有中路任务鞋装甲战靴，余文的莫德凯撒带传送走上，魏巍的崔丝塔娜持多兰之弓走下。"
+      }
+    },
+    {
+      "game_number": 2,
+      "source": "screenshots/2026-12-07/game-2-0ea822e87c480bfa1ba7a408041b2c5f6a9fd65ec475d93c88b07acbcaea334d.png",
+      "sha256": "0ea822e87c480bfa1ba7a408041b2c5f6a9fd65ec475d93c88b07acbcaea334d",
+      "screenshot_date": "2026-12-07",
+      "time": "22:13",
+      "duration_minutes": 26,
+      "winner": "月文队",
+      "mvp": "月文",
+      "svp": "魏巍",
+      "position_basis": {
+        "月文队": "陈飞的莉莉娅带惩戒，陈翔的瑟提持血鸣。表弟的亚托克斯有中路任务鞋不朽之路，月文的莫德凯撒带点燃走上，蔡刚的维克兹与瑟提走下。",
+        "魏巍队": "名宇的嘉文四世带惩戒，学艺的诺提勒斯持星界据守。黄鑫的弗拉基米尔有灵能使之靴，余武的沃利贝尔持多兰之盾走上，魏巍的薇恩持多兰之弓走下。"
+      }
+    },
+    {
+      "game_number": 3,
+      "source": "screenshots/2026-12-07/game-3-2c792cfa64267a637b6fe3ebfeedaaacb93ca618cc837f3c69c123ea4e5e8b16.png",
+      "sha256": "2c792cfa64267a637b6fe3ebfeedaaacb93ca618cc837f3c69c123ea4e5e8b16",
+      "screenshot_date": "2026-12-07",
+      "time": "22:51",
+      "duration_minutes": 37,
+      "winner": "月文队",
+      "mvp": "月文",
+      "svp": "魏巍",
+      "position_basis": {
+        "月文队": "陈飞的阿木木带惩戒，陈翔的瑟提持血鸣。表弟的亚托克斯有带链碾碎者，月文的特朗德尔带点燃走上，蔡刚的泽拉斯与瑟提走下。",
+        "魏巍队": "名宇的科加斯带惩戒，学艺的诺提勒斯持星界据守。黄鑫的黛安娜有装甲战靴，余文的慎带传送走上，魏巍的薇恩持多兰之弓走下。"
+      }
+    },
+    {
+      "game_number": 4,
+      "source": "screenshots/2026-12-07/game-4-51f12ddbc3680bae7cc41f0c537f0e71d8b8e973390fa9758b7c2f403ad8f0b3.png",
+      "sha256": "51f12ddbc3680bae7cc41f0c537f0e71d8b8e973390fa9758b7c2f403ad8f0b3",
+      "screenshot_date": "2026-12-07",
+      "time": "23:37",
+      "duration_minutes": 35,
+      "winner": "魏巍队",
+      "mvp": "黄鑫",
+      "svp": "蔡刚",
+      "position_basis": {
+        "月文队": "陈飞的艾克带惩戒，陈翔的瑟提持血鸣。表弟的贾克斯有带链碾碎者，月文的特朗德尔带传送、持多兰之盾走上，蔡刚的泽拉斯与瑟提走下。",
+        "魏巍队": "名宇的黛安娜带惩戒，学艺的诺提勒斯持星界据守。黄鑫的薇古丝有灵能使之靴，余武的慎带传送走上，魏巍的崔丝塔娜持多兰之弓走下。"
+      }
+    },
+    {
+      "game_number": 5,
+      "source": "screenshots/2026-12-07/game-5-9f1ae821677b3f3efdbdcf728f995c1d3aebc6c8e762eaf7f8734c806c222e95.png",
+      "sha256": "9f1ae821677b3f3efdbdcf728f995c1d3aebc6c8e762eaf7f8734c806c222e95",
+      "screenshot_date": "2026-12-08",
+      "time": "00:25",
+      "duration_minutes": 29,
+      "winner": "月文队",
+      "mvp": "月文",
+      "svp": "黄鑫",
+      "position_basis": {
+        "月文队": "陈飞的阿木木带惩戒，陈翔的斯维因持扎兹沙克的溃口。表弟的安蓓萨有带链碾碎者，月文的俄洛伊持多兰之盾走上，蔡刚的吉格斯与斯维因走下。",
+        "魏巍队": "名宇的嘉文四世带惩戒，学艺的诺提勒斯持星界据守。黄鑫的奥瑞利安·索尔有带链碾碎者，余武的沃利贝尔持多兰之盾走上，魏巍的崔丝塔娜持多兰之弓走下。"
+      }
+    }
+  ],
+  "recognition_basis": "逐行读取击杀、死亡、助攻、评分、经济和英雄伤害。胜方取原图胜方栏，第三局双方均为 32 次击杀。第五局月文和表弟同为 13.3 分，MVP 标记在月文头像。结合头像参考图复核英雄，魏巍第 2、3 局的薇恩和表弟第 4 局的贾克斯另与历史原图的相同头像比对。",
+  "pending_accounts": [],
+  "pending_positions": [],
+  "limitations": [
+    "原图没有逐人分路标签，分路根据当局召唤师技能、任务装备和双方阵容推定。"
+  ],
+  "local_saved": true,
+  "validation": {
+    "status": "verified",
+    "archive_hashes_match": true,
+    "input_player_and_screenshot_fields_match_context": true,
+    "positions_with_value": 50,
+    "players_per_game": [
+      10,
+      10,
+      10,
+      10,
+      10
+    ],
+    "appearances": {
+      "余文": 2,
+      "余武": 3,
+      "名宇": 5,
+      "学艺": 5,
+      "月文": 5,
+      "蔡刚": 5,
+      "表弟": 5,
+      "陈翔": 5,
+      "陈飞": 5,
+      "魏巍": 5,
+      "黄鑫": 5
+    },
+    "individual_stat_deltas_match": true,
+    "other_records_and_players_unchanged": true,
+    "reward_total": "500.00",
+    "team_kda_matches_screenshot": true,
+    "repeat_preview_unchanged": true,
+    "entry_preview": "output/2026-12-07/entry-preview.json",
+    "local_receipt": "output/2026-12-07/entry-receipt.json",
+    "repeat_preview": "output/2026-12-07/repeat-preview.json"
+  },
+  "publication": {
+    "status": "success",
+    "command": "entry --sync",
+    "exit_code": 0,
+    "receipt": {
+      "synced": true,
+      "file_id": "DBvLlfXzQoOz",
+      "rows": {
+        "个人统计": 27,
+        "比赛记录": 57,
+        "小局明细": 57,
+        "人员名单": 27
+      }
+    },
+    "sync_state_complete": true
+  },
+  "remote_readback": {
+    "status": "verified",
+    "checked_at": "2026-12-08T01:22:13.678891+08:00",
+    "cells_matched": 1428,
+    "by_sheet": {
+      "个人统计": 560,
+      "比赛记录": 464,
+      "小局明细": 348,
+      "人员名单": 56
+    },
+    "match_rows": {
+      "比赛记录": 1,
+      "小局明细": 1
+    },
+    "match_image_cells": 5,
+    "match_game_columns": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "mismatch_count": 0,
+    "image_basis": "本地附件与归档逐图比对 SHA-256；腾讯按对应行列核对非空图片链接。",
+    "report": "output/2026-12-07/tencent-readback.json"
+  },
+  "status": "verified"
+}
