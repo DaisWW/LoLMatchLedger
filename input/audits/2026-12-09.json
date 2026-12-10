@@ -1,0 +1,229 @@
+{
+  "date": "2026-12-09",
+  "series_id": "2026-12-09",
+  "request": "12.9 -100",
+  "formal_json": "input/records/2026-12-09.json",
+  "date_and_team_basis": "四张截图均为 12 月 9 日，按 21:21、22:03、22:41、23:18 排序。魏巍所在队伍取得第三胜，按 BO5 结算。沿用账本中月文队、魏巍队的固定队名，按账号归队。",
+  "participant_basis": "逐图对照已登记账号。月文队首局由表弟出场，第二至四局由小陆接替上单。其余九人四局均出场。小豪、金言、黄鑫的游戏 ID 在截图中被截断，战绩使用已登记别名，原图显示名保留可见的编号前缀与省略号。",
+  "series": {
+    "format": "BO5",
+    "teams": {
+      "月文队": [
+        "名宇",
+        "小豪",
+        "小陆",
+        "月文",
+        "表弟",
+        "陈飞"
+      ],
+      "魏巍队": [
+        "王硕",
+        "金言",
+        "马凯",
+        "魏巍",
+        "黄鑫"
+      ]
+    },
+    "winner": "魏巍队",
+    "score": "3:1",
+    "score_team_order": [
+      "魏巍队",
+      "月文队"
+    ]
+  },
+  "rewards": {
+    "per_person": "100.00",
+    "recipients": [
+      "黄鑫",
+      "金言",
+      "马凯",
+      "王硕",
+      "魏巍"
+    ],
+    "total": "500.00"
+  },
+  "games": [
+    {
+      "game_number": 1,
+      "source": "screenshots/2026-12-09/game-1-00bbfcdd911da05d022c2ab50495378eef7082a1b7ba4a4c7af05fb0e9340c32.png",
+      "sha256": "00bbfcdd911da05d022c2ab50495378eef7082a1b7ba4a4c7af05fb0e9340c32",
+      "screenshot_date": "2026-12-09",
+      "time": "21:21",
+      "duration_minutes": 32,
+      "winner": "魏巍队",
+      "mvp": "王硕",
+      "svp": "表弟",
+      "position_basis": {
+        "月文队": "小豪的劫带惩戒打野，陈飞的阿利斯塔持星界据守辅助。月文的辛德拉持中路升级鞋灵能使之靴，名宇的芸阿娜持多兰之弓走下，表弟的莫德凯撒带点燃走上。",
+        "魏巍队": "王硕的贝蕾亚带惩戒，马凯的诺提勒斯持星界据守。黄鑫的塞拉斯持灵能使之靴走中，魏巍的卡莎持多兰之弓走下，金言的菲奥娜走上。"
+      }
+    },
+    {
+      "game_number": 2,
+      "source": "screenshots/2026-12-09/game-2-54fcf106e6d642f2857a0ea88a5f27a1530e42b0794a63604d8665140267d9de.png",
+      "sha256": "54fcf106e6d642f2857a0ea88a5f27a1530e42b0794a63604d8665140267d9de",
+      "screenshot_date": "2026-12-09",
+      "time": "22:03",
+      "duration_minutes": 29,
+      "winner": "魏巍队",
+      "mvp": "黄鑫",
+      "svp": "小陆",
+      "position_basis": {
+        "月文队": "小豪的纳亚菲利带惩戒，陈飞的锤石持星界据守。月文的艾瑞莉娅持中路升级鞋带链碾碎者，名宇的烬持多兰之盔、走下，小陆的格温带疾跑走上。",
+        "魏巍队": "王硕的科加斯带惩戒，马凯的布里茨持星界据守。黄鑫的弗拉基米尔持灵能使之靴走中，魏巍的凯特琳持多兰之弓走下，金言的约里克走上。"
+      }
+    },
+    {
+      "game_number": 3,
+      "source": "screenshots/2026-12-09/game-3-95ac2ebdbe555d5f22e5f4bb4e906911bd2e077dd979ad2e8b74251aa59d59a9.png",
+      "sha256": "95ac2ebdbe555d5f22e5f4bb4e906911bd2e077dd979ad2e8b74251aa59d59a9",
+      "screenshot_date": "2026-12-09",
+      "time": "22:41",
+      "duration_minutes": 31,
+      "winner": "月文队",
+      "mvp": "小陆",
+      "svp": "王硕",
+      "position_basis": {
+        "月文队": "小豪的艾克带惩戒，陈飞的洛持摩天雪橇。月文的克烈持中路升级鞋带链碾碎者，小陆的亚托克斯持多兰之刃、水银之靴走上，名宇的厄运小姐走下。",
+        "魏巍队": "王硕的魔腾带惩戒，马凯的蕾欧娜持星界据守。黄鑫的黛安娜持中路升级鞋装甲战靴，魏巍的霞持多兰之弓走下，金言的赛恩走上。"
+      }
+    },
+    {
+      "game_number": 4,
+      "source": "screenshots/2026-12-09/game-4-bd997b4f92e76cb0521a23b00015e7b7f2c4777a923cb42c86950bbcd7af0f79.png",
+      "sha256": "bd997b4f92e76cb0521a23b00015e7b7f2c4777a923cb42c86950bbcd7af0f79",
+      "screenshot_date": "2026-12-09",
+      "time": "23:18",
+      "duration_minutes": 39,
+      "winner": "魏巍队",
+      "mvp": "魏巍",
+      "svp": "小陆",
+      "position_basis": {
+        "月文队": "小豪的泰隆带惩戒，陈飞的芮尔持摩天雪橇。月文的加里奥持中路升级鞋带链碾碎者，名宇的图奇持多兰之弓走下，小陆的永恩走上。",
+        "魏巍队": "王硕的塔莉垭带惩戒，马凯的璐璐持星界据守。黄鑫的乐芙兰持灵能使之靴走中，魏巍的薇恩持多兰之弓走下，金言的塔姆出前排装走上。"
+      }
+    }
+  ],
+  "recognition_basis": "逐人核对 K/D/A、评分、经济、英雄伤害和头像标示的 MVP/SVP，并将每队 K/D/A 与该队五人之和交叉核对。英雄头像与本地英雄参考图对照，末局薇恩头像还与 12 月 8 日第三局归档截图对照。分路结合惩戒、辅助任务装、中路升级鞋、其他出装与同局阵容判定。",
+  "scoreboard_notes": [
+    "第 3 局顶部为 26/41，月文队胜方栏为 41/28/86，五人合计死亡 28。",
+    "第 4 局顶部为 45/17，魏巍队胜方栏为 45/18/71，五人合计死亡 18。双方击杀及各自死亡按原图分别保留。"
+  ],
+  "pending_accounts": [],
+  "pending_positions": [],
+  "gold_display_differences": [
+    {
+      "game_number": 1,
+      "team": "魏巍队",
+      "team_gold_display": "69.87k",
+      "sum_of_player_displays": "69.86k"
+    },
+    {
+      "game_number": 2,
+      "team": "月文队",
+      "team_gold_display": "53.33k",
+      "sum_of_player_displays": "53.34k"
+    },
+    {
+      "game_number": 3,
+      "team": "魏巍队",
+      "team_gold_display": "60.78k",
+      "sum_of_player_displays": "60.77k"
+    },
+    {
+      "game_number": 4,
+      "team": "月文队",
+      "team_gold_display": "69.49k",
+      "sum_of_player_displays": "69.50k"
+    }
+  ],
+  "gold_display_note": "队伍和各人经济均保留截图显示的精度。",
+  "validation": {
+    "status": "verified",
+    "archive_hashes_match": true,
+    "input_player_and_screenshot_fields_match_context": true,
+    "players_per_game": [
+      10,
+      10,
+      10,
+      10
+    ],
+    "positions_with_value": 40,
+    "appearances": {
+      "名宇": 4,
+      "小豪": 4,
+      "小陆": 3,
+      "月文": 4,
+      "王硕": 4,
+      "表弟": 1,
+      "金言": 4,
+      "陈飞": 4,
+      "马凯": 4,
+      "魏巍": 4,
+      "黄鑫": 4
+    },
+    "individual_stat_deltas_match": true,
+    "other_records_and_players_unchanged": true,
+    "reward_total": "500.00",
+    "repeat_entry": {
+      "registration": "unchanged",
+      "games": [
+        "unchanged",
+        "unchanged",
+        "unchanged",
+        "unchanged"
+      ],
+      "rewards_match": true
+    }
+  },
+  "local_saved": true,
+  "tencent_publication": {
+    "status": "published",
+    "receipt": {
+      "synced": true,
+      "file_id": "DBvLlfXzQoOz",
+      "rows": {
+        "个人统计": 27,
+        "比赛记录": 59,
+        "小局明细": 59,
+        "人员名单": 27
+      }
+    },
+    "sync_state_complete": true
+  },
+  "remote_readback": {
+    "status": "verified",
+    "checked_at": "2026-12-10T00:27:45+08:00",
+    "file_id": "DBvLlfXzQoOz",
+    "url": "https://docs.qq.com/sheet/DREJ2TGxmWHpRb096",
+    "cells_matched": 1456,
+    "by_sheet": {
+      "个人统计": 560,
+      "比赛记录": 480,
+      "小局明细": 360,
+      "人员名单": 56
+    },
+    "image_cells": {
+      "个人统计": 0,
+      "比赛记录": 0,
+      "小局明细": 232,
+      "人员名单": 0
+    },
+    "match_rows": {
+      "比赛记录": 1,
+      "小局明细": 1
+    },
+    "match_game_columns": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "match_image_cells": 4,
+    "mismatch_count": 0,
+    "mismatches": [],
+    "sync_state_complete": true,
+    "image_basis": "逐格核对文字、数值及图片链接。本场四个截图单元格有图片链接，原图字节在本地按 SHA-256 核对。"
+  },
+  "status": "verified"
+}
