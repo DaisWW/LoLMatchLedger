@@ -1,0 +1,215 @@
+{
+  "date": "2026-12-10",
+  "series_id": "2026-12-10",
+  "user_request": "12.10-100",
+  "formal_json": "input/records/2026-12-10.json",
+  "date_and_team_basis": "用户给出 12.10，四图均显示 12-10，依次为 21:17、21:55、22:44、23:21。四局中余武一方先取得三胜，按 BO5 登记。两队五人全程固定，第 4 局上下半区互换。参照 2026-11-28 的阵容称呼登记为月文队和余武队。",
+  "participant_basis": "逐行对照本地已登记账号。九人匹配完整账号；余武使用已确认别名 Sharonu，原始资料保留当局显示名。",
+  "account_confirmations": [
+    {
+      "source": "input/audits/2026-11-21.json",
+      "user_quote": "赏金是 沈新   另外一个是余武",
+      "accounts": {
+        "赏金亿点点#82063": "沈新",
+        "Sharonu丶#30442": "余武"
+      }
+    }
+  ],
+  "series": {
+    "format": "BO5",
+    "teams": {
+      "月文队": [
+        "月文",
+        "蔡刚",
+        "豪哥",
+        "陈翔",
+        "陈飞"
+      ],
+      "余武队": [
+        "余武",
+        "叶集",
+        "学艺",
+        "沈新",
+        "王硕"
+      ]
+    },
+    "winner": "余武队",
+    "score": "余武队 3 比 1 月文队"
+  },
+  "rewards": {
+    "per_person": "100.00",
+    "recipients": [
+      "余武",
+      "叶集",
+      "学艺",
+      "沈新",
+      "王硕"
+    ],
+    "total": "500.00"
+  },
+  "games": [
+    {
+      "game_number": 1,
+      "time": "21:17",
+      "duration_minutes": 27,
+      "winner": "余武队",
+      "mvp": "叶集",
+      "svp": "陈飞",
+      "source": "screenshots/2026-12-10/game-1-a178d972a2052af6d48f55eebbdde06b81df33a84c1a0a1cc828bb5c05c0a6e1.png",
+      "sha256": "a178d972a2052af6d48f55eebbdde06b81df33a84c1a0a1cc828bb5c05c0a6e1",
+      "position_basis": {
+        "余武队": "沈新的皇子带惩戒，学艺的牛头持星界据守。叶集的伊泽瑞尔出灵能使之靴走中，余武的盖伦带传送出战士装走上，王硕的斯维因带疾跑，与牛头搭下路。",
+        "月文队": "陈飞的莉莉娅带惩戒，陈翔的瑟提持血鸣。月文的永恩穿炮铜胫甲走中，豪哥的沃利贝尔持多兰之盾、心之钢走上，蔡刚的维克托与瑟提搭下路。"
+      }
+    },
+    {
+      "game_number": 2,
+      "time": "21:55",
+      "duration_minutes": 38,
+      "winner": "月文队",
+      "mvp": "月文",
+      "svp": "王硕",
+      "source": "screenshots/2026-12-10/game-2-ba29a089bf9adc0ffe838b5f7684266a76c9db5091f88b43c69ee216ef0c0f4b.png",
+      "sha256": "ba29a089bf9adc0ffe838b5f7684266a76c9db5091f88b43c69ee216ef0c0f4b",
+      "position_basis": {
+        "余武队": "沈新的蔚带惩戒，学艺的泰坦持星界据守。叶集的劫穿猩红明朗走中，余武的科加斯带传送，出心之钢走上，王硕的塔莉垭与泰坦搭下路。",
+        "月文队": "陈飞的艾克带惩戒，陈翔的加里奥持星界据守。月文的赛恩穿装甲战靴走中，豪哥的雷克顿持多兰之刃，出星蚀、黑色切割者走上，蔡刚的玛尔扎哈走下路。"
+      }
+    },
+    {
+      "game_number": 3,
+      "time": "22:44",
+      "duration_minutes": 25,
+      "winner": "余武队",
+      "mvp": "叶集",
+      "svp": "陈飞",
+      "source": "screenshots/2026-12-10/game-3-43a558a2f446aa9ec6881fde691ff14e1cf8d9511379f73aacb767dae920f7a4.png",
+      "sha256": "43a558a2f446aa9ec6881fde691ff14e1cf8d9511379f73aacb767dae920f7a4",
+      "position_basis": {
+        "余武队": "王硕的扎克带惩戒，学艺的蕾欧娜持星界据守。叶集的斯莫德穿猩红明朗走中，余武的蒙多带传送，出心之钢走上，沈新的婕拉持多兰之戒，与蕾欧娜搭下路。",
+        "月文队": "陈飞的贝蕾亚带惩戒，陈翔的俄洛伊持星界据守。月文的内瑟斯穿猩红明朗走中，豪哥的安蓓萨带传送，出多兰之刃、星蚀走上，蔡刚的拉克丝走下。"
+      }
+    },
+    {
+      "game_number": 4,
+      "time": "23:21",
+      "duration_minutes": 41,
+      "winner": "余武队",
+      "mvp": "王硕",
+      "svp": "陈飞",
+      "source": "screenshots/2026-12-10/game-4-a3f42879efd0ace00c1a0555843e0b01941fa780bc8415300aee5547c03c5a82.png",
+      "sha256": "a3f42879efd0ace00c1a0555843e0b01941fa780bc8415300aee5547c03c5a82",
+      "position_basis": {
+        "余武队": "王硕的魔腾带惩戒，学艺的塔姆持星界据守。叶集的辛德拉穿带链碾碎者走中，沈新的凯特琳持多兰之弓走下，余武的墨菲特带传送，出败魔和水银之靴走上。",
+        "月文队": "陈飞的拉莫斯带惩戒，陈翔的芮尔持星界据守。月文的塞拉斯穿灵能使之靴走中，豪哥的莫德凯撒带传送，出千变者贾修和裂隙制造者走上，蔡刚的泽拉斯与芮尔搭下路。"
+      }
+    }
+  ],
+  "recognition_basis": "按照每局胜方和败方栏核对全员 K/D/A、评分、经济和英雄伤害。MVP 与 SVP 取自头像角标。英雄头像比对本地图库，并对牛头酋长、德玛西亚皇子、虚空恐惧、亡灵战神、荒漠屠夫、皮城女警比对已归档的同英雄头像。分路结合惩戒、辅助装、中路任务鞋、其他装备及双方阵容推定。第 3 局放大复核蔡刚的 K/D/A 为 0/3/3。队伍经济、个人经济各自保留原始显示精度。",
+  "gold_display_differences": [
+    {
+      "game_number": 2,
+      "team": "余武队",
+      "team_display": "66.30k",
+      "individual_displays_sum": "66.29k"
+    },
+    {
+      "game_number": 3,
+      "team": "月文队",
+      "team_display": "36.44k",
+      "individual_displays_sum": "36.43k"
+    },
+    {
+      "game_number": 4,
+      "team": "月文队",
+      "team_display": "67.27k",
+      "individual_displays_sum": "67.26k"
+    }
+  ],
+  "pending_accounts": [],
+  "pending_positions": [],
+  "validation": {
+    "archive_hashes_match": true,
+    "gameplay_and_screenshot_fields_match": true,
+    "players_per_game": [
+      10,
+      10,
+      10,
+      10
+    ],
+    "appearances": {
+      "学艺": 4,
+      "叶集": 4,
+      "沈新": 4,
+      "王硕": 4,
+      "余武": 4,
+      "豪哥": 4,
+      "月文": 4,
+      "蔡刚": 4,
+      "陈翔": 4,
+      "陈飞": 4
+    },
+    "positions_recorded": 40,
+    "team_kda_sums_match": true,
+    "player_stat_and_reward_deltas_match": true,
+    "repeat_preview": {
+      "registration": "unchanged",
+      "game_statuses": [
+        "unchanged",
+        "unchanged",
+        "unchanged",
+        "unchanged"
+      ],
+      "rewards_match": true
+    }
+  },
+  "local_saved": true,
+  "tencent_publication": {
+    "receipt": {
+      "synced": true,
+      "file_id": "DBvLlfXzQoOz",
+      "rows": {
+        "个人统计": 27,
+        "比赛记录": 60,
+        "小局明细": 60,
+        "人员名单": 27
+      }
+    },
+    "sync_state_complete": true
+  },
+  "remote_readback": {
+    "status": "verified",
+    "checked_at": "2026-12-11T10:43:34+08:00",
+    "url": "https://docs.qq.com/sheet/DREJ2TGxmWHpRb096",
+    "file_id": "DBvLlfXzQoOz",
+    "cells_matched": 1470,
+    "by_sheet": {
+      "个人统计": 560,
+      "比赛记录": 488,
+      "小局明细": 366,
+      "人员名单": 56
+    },
+    "image_cells": {
+      "个人统计": 0,
+      "比赛记录": 0,
+      "小局明细": 236,
+      "人员名单": 0
+    },
+    "match_rows": {
+      "比赛记录": 1,
+      "小局明细": 1
+    },
+    "match_game_columns": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "match_image_cells": 4,
+    "mismatch_count": 0,
+    "mismatches": [],
+    "sync_state_complete": true,
+    "image_basis": "逐格比对文字、数值和图片链接。本场四张原图在本地按 SHA-256 核对。"
+  },
+  "status": "verified"
+}
