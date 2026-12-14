@@ -1,0 +1,209 @@
+{
+  "date": "2026-12-13",
+  "series_id": "2026-12-13",
+  "user_request": "12.13-200",
+  "formal_json": "input/records/2026-12-13.json",
+  "date_and_team_basis": "三张原图均显示 12-13，按 21:15、21:58、22:37 的顺序登记为 12 月 13 日晚的一场 BO5。12 月 13 日凌晨的比赛已归入 2026-12-12-2，开局时间、原图和阵容均与本场不同。三局均为魏巍一方在上方胜方栏，沿用魏巍队和月文队的称呼。",
+  "participant_basis": "每局双方各五人，三局未换人。八人对应完整账号，黄鑫和波波的游戏 ID 被截图截断，采用已登记的菩提树下的回眸、无敌可爱软萌影酱别名，原始显示名保留省略号。",
+  "series": {
+    "format": "BO5",
+    "teams": {
+      "月文队": [
+        "唐伟",
+        "月文",
+        "波波",
+        "表弟",
+        "陈飞"
+      ],
+      "魏巍队": [
+        "叶集",
+        "新展",
+        "王硕",
+        "魏巍",
+        "黄鑫"
+      ]
+    },
+    "winner": "魏巍队",
+    "score": "魏巍队 3 比 0 月文队"
+  },
+  "rewards": {
+    "per_person": "200.00",
+    "recipients": [
+      "叶集",
+      "新展",
+      "王硕",
+      "魏巍",
+      "黄鑫"
+    ],
+    "total": "1000.00"
+  },
+  "games": [
+    {
+      "game_number": 1,
+      "date": "2026-12-13",
+      "time": "21:15",
+      "duration_minutes": 33,
+      "winner": "魏巍队",
+      "mvp": "新展",
+      "svp": "波波",
+      "source": "screenshots/2026-12-13/game-1-f22624df7adf1de9416d993efdee993c86cd59be4ef66baea67bbcc44fd01fbc.png",
+      "sha256": "f22624df7adf1de9416d993efdee993c86cd59be4ef66baea67bbcc44fd01fbc",
+      "position_basis": {
+        "魏巍队": "王硕的魔腾带惩戒，魏巍的阿利斯塔持星界据守。新展的莫德凯撒穿猩红明朗走中，叶集的菲奥娜带点燃、出三相之力和铁板靴走上。黄鑫的霞带屏障、持多兰之弓走下。",
+        "月文队": "唐伟的扎克带惩戒，陈飞的诺提勒斯持星界据守。月文的泽拉斯穿灵能使之靴走中。表弟的亚托克斯带点燃、穿铁板靴走上，波波的库奇带屏障、出夺萃之镰和收集者走下。"
+      }
+    },
+    {
+      "game_number": 2,
+      "date": "2026-12-13",
+      "time": "21:58",
+      "duration_minutes": 27,
+      "winner": "魏巍队",
+      "mvp": "王硕",
+      "svp": "月文",
+      "source": "screenshots/2026-12-13/game-2-d91725e57a56e7bdfaaa6a66004cc67aa9b3f872d88f8ed040e1cc8771ed134e.png",
+      "sha256": "d91725e57a56e7bdfaaa6a66004cc67aa9b3f872d88f8ed040e1cc8771ed134e",
+      "position_basis": {
+        "魏巍队": "王硕的贝蕾亚带惩戒，魏巍的锤石持星界据守。新展的崔斯特穿迅速进军走中，叶集的卡蜜尔带点燃、出贪欲九头蛇和三相之力走上。黄鑫的希维尔带屏障、持多兰之弓走下。",
+        "月文队": "唐伟的黛安娜带惩戒，陈飞的蕾欧娜持星界据守。月文的赛恩穿带链碾碎者走中。表弟的亚恒带点燃、出三相之力和水银之靴走上，波波的劫出穿甲装，常规装备栏未显示鞋子，与蕾欧娜搭下路。"
+      }
+    },
+    {
+      "game_number": 3,
+      "date": "2026-12-13",
+      "time": "22:37",
+      "duration_minutes": 26,
+      "winner": "魏巍队",
+      "mvp": "新展",
+      "svp": "唐伟",
+      "source": "screenshots/2026-12-13/game-3-41308f2e5d9f1c49ab7fe99e8f199518b4ea90ba5ebb593c441979dbb799e2c6.png",
+      "sha256": "41308f2e5d9f1c49ab7fe99e8f199518b4ea90ba5ebb593c441979dbb799e2c6",
+      "position_basis": {
+        "魏巍队": "王硕的塔莉垭带惩戒，魏巍的塔姆持摩天雪橇。新展的格温穿不朽之路走中。叶集的奎桑提带传送、出多兰之盔和铁板靴走上，黄鑫的卡莎带屏障、出海妖杀手和鬼索的狂暴之刃走下。",
+        "月文队": "唐伟的艾克带惩戒，陈飞的慎持星界据守。月文的雷克顿穿带链碾碎者走中，表弟的安蓓萨带点燃、出黑色切割者和星蚀走上。波波的伊泽瑞尔带屏障、持多兰之弓走下。"
+      }
+    }
+  ],
+  "recognition_basis": "逐行核对胜负、账号、英雄、K/D/A、评分、经济、伤害及 MVP 和 SVP 头像角标，四项目标计数按图标顺序保存。英雄头像与本地参考图比对，另用历史原图复核阿利斯塔、亚恒、赛恩、慎、雷克顿和伊泽瑞尔。分路根据惩戒、辅助装、中路任务鞋、其他装备和双方对位推定。各队总经济均比五人显示值之和少 0.01k，分别保留截图原值。",
+  "gold_display_differences": [
+    {
+      "game_number": 1,
+      "team": "魏巍队",
+      "team_display": "72.09k",
+      "individual_displays_sum": "72.10k"
+    },
+    {
+      "game_number": 1,
+      "team": "月文队",
+      "team_display": "61.99k",
+      "individual_displays_sum": "62.00k"
+    },
+    {
+      "game_number": 2,
+      "team": "魏巍队",
+      "team_display": "62.70k",
+      "individual_displays_sum": "62.71k"
+    },
+    {
+      "game_number": 2,
+      "team": "月文队",
+      "team_display": "43.38k",
+      "individual_displays_sum": "43.39k"
+    },
+    {
+      "game_number": 3,
+      "team": "魏巍队",
+      "team_display": "56.69k",
+      "individual_displays_sum": "56.70k"
+    },
+    {
+      "game_number": 3,
+      "team": "月文队",
+      "team_display": "50.94k",
+      "individual_displays_sum": "50.95k"
+    }
+  ],
+  "pending_accounts": [],
+  "pending_positions": [],
+  "validation": {
+    "archive_hashes_match": true,
+    "gameplay_and_screenshot_fields_match": true,
+    "players_per_game": [
+      10,
+      10,
+      10
+    ],
+    "appearances": {
+      "叶集": 3,
+      "新展": 3,
+      "王硕": 3,
+      "魏巍": 3,
+      "黄鑫": 3,
+      "唐伟": 3,
+      "月文": 3,
+      "波波": 3,
+      "表弟": 3,
+      "陈飞": 3
+    },
+    "positions_recorded": 30,
+    "team_kda_sums_match": true,
+    "player_stat_and_reward_deltas_match": true,
+    "repeat_preview": {
+      "registration": "unchanged",
+      "game_statuses": [
+        "unchanged",
+        "unchanged",
+        "unchanged"
+      ],
+      "rewards_match": true
+    }
+  },
+  "local_saved": true,
+  "tencent_publication": {
+    "receipt": {
+      "synced": true,
+      "file_id": "DBvLlfXzQoOz",
+      "rows": {
+        "个人统计": 27,
+        "比赛记录": 64,
+        "小局明细": 64,
+        "人员名单": 27
+      }
+    },
+    "sync_state_complete": true
+  },
+  "remote_readback": {
+    "status": "verified",
+    "checked_at": "2026-12-14T11:23:31+08:00",
+    "file_id": "DBvLlfXzQoOz",
+    "url": "https://docs.qq.com/sheet/DREJ2TGxmWHpRb096",
+    "sync_state_complete": true,
+    "cells_matched": 1526,
+    "by_sheet": {
+      "个人统计": 560,
+      "比赛记录": 520,
+      "小局明细": 390,
+      "人员名单": 56
+    },
+    "image_cells": {
+      "个人统计": 0,
+      "比赛记录": 0,
+      "小局明细": 250,
+      "人员名单": 0
+    },
+    "mismatch_count": 0,
+    "mismatches": [],
+    "match_rows": {
+      "比赛记录": 1,
+      "小局明细": 1
+    },
+    "match_game_columns": [
+      1,
+      2,
+      3
+    ],
+    "match_image_cells": 3,
+    "image_basis": "按本地预览逐格核对远端的文字、数字和图片链接。本场三张归档原图在本地核对 SHA-256，远端仅核验链接存在。"
+  },
+  "status": "verified"
+}
